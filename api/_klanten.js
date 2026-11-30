@@ -1,0 +1,6 @@
+// Koppeling previewmap -> ClickUp lijst "Design" van de klant.
+// Bestanden in /api met een _ ervoor worden niet gepubliceerd en zijn dus niet zichtbaar voor bezoekers.
+// Nieuwe klant: voeg een regel toe met de mapnaam (inclusief code) en het ID van de Design lijst in ClickUp.
+module.exports = {
+  "troostmaatje-ip32lb": { naam: "Troostmaatje", lijst: "901223222787" },
+};

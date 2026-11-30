@@ -224,9 +224,10 @@ Tip: kies er het pittenzakje bij. Even opwarmen en hij is heerlijk warm.
 <div class="fb" data-id="5.3" data-nr="5.3" data-kop="Pak je maatje erbij"><div class="fb-lab">Jouw reactie op 5.3</div><div class="fb-opts"><label><input type="radio" name="fb-5_3" value="akkoord">Akkoord</label><label><input type="radio" name="fb-5_3" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-5_3" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article></div></section>
 <section class="verzamel" id="feedback">
 <h2>Je reactie terugsturen</h2>
-<p>Je keuzes en opmerkingen blijven op deze pagina staan, ook als je hem sluit en later terugkomt. Ben je klaar? Dan zet één knop alles in je klembord en plak je het in je mail of WhatsApp.</p>
+<p>Je keuzes en opmerkingen blijven op deze pagina staan, ook als je hem sluit en later terugkomt. Ben je klaar? Klik dan op Verstuur naar MIJU en je feedback komt direct bij ons binnen. Liever zelf sturen? Kopieer het dan en plak het in je mail of WhatsApp.</p>
 <textarea id="algemeen" placeholder="Iets dat over de hele set gaat? (optioneel)"></textarea>
-<div class="verzamel-bar"><button class="knop" type="button" id="verzamel">Kopieer mijn feedback</button><button class="knop leeg" type="button" id="wissen">Wissen</button><span class="telling" id="telling"></span></div>
+<div class="verzamel-bar"><button class="knop" type="button" data-miju-verstuur>Verstuur naar MIJU</button><button class="knop leeg" type="button" id="verzamel">Kopieer mijn feedback</button><button class="knop leeg" type="button" id="wissen">Wissen</button><span class="telling" id="telling"></span></div>
+<p class="telling" data-miju-status style="margin:12px 0 0"></p>
 <div id="handmatig" hidden><p>Kopiëren lukte niet automatisch. Selecteer de tekst hieronder en kopieer hem zelf.</p><textarea id="handmatig-tekst" readonly></textarea></div>
 </section>
 <p class="foot"><span>Troostmaatje · Meta campagne 001 · batch 1 · 30-11-2026</span><span>MIJU Marketing</span></p></div><div id="lb" role="dialog" aria-modal="true" aria-label="Vergrote advertentie"><img alt=""></div><script>{var DOCID="troostmaatje-campagne-001-batch-1",DOCTITEL="Troostmaatje · Meta campagne 001 · batch 1 · 30-11-2026";
@@ -250,4 +251,6 @@ try{navigator.clipboard.writeText(tekst).then(function(){box.hidden=true;var o=k
 var wis=document.getElementById("wissen");
 wis.addEventListener("click",function(){if(!wis.classList.contains("bevestig")){wis.classList.add("bevestig");wis.textContent="Klik nogmaals om alles te wissen";setTimeout(function(){wis.classList.remove("bevestig");wis.textContent="Wissen";},4000);return;}
 wis.classList.remove("bevestig");wis.textContent="Wissen";blokken.forEach(function(f){var c=f.querySelector("input:checked");if(c)c.checked=false;f.querySelector("textarea").value="";});var alg=document.getElementById("algemeen");if(alg)alg.value="";try{localStorage.removeItem(SLEUTEL);}catch(e){}tel();});}
-</script></body></html>
+</script><script>window.mijuFeedbackTekst=function(){var r=[],n=0;document.querySelectorAll(".fb").forEach(function(f){var s=f.querySelector("input:checked"),t=f.querySelector("textarea").value.trim();if(!s&&!t){r.push(f.dataset.nr+"  \u201c"+f.dataset.kop+"\u201d \u00b7 nog niet beoordeeld");return;}n++;var g=f.dataset.nr+"  \u201c"+f.dataset.kop+"\u201d \u00b7 "+(s?s.value.toUpperCase():"geen keuze");if(t)g+="\n    "+t.replace(/\n/g,"\n    ");r.push(g);});var a=document.getElementById("algemeen"),av=a?a.value.trim():"";if(!n&&!av)return "";if(av)r.push("","Algemene opmerkingen:",av);return r.join("\n");};</script>
+<script src="/_miju/feedback.js"></script>
+</body></html>
