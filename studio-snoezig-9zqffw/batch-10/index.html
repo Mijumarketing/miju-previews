@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Studio Snoezig · Batch 10</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"><style>
+:root{--ground:#F4F1EA;--raise:#FBFAF6;--sunk:#EBE6DA;--ink:#241D11;--ink-2:#5B5241;--ink-3:#8B8069;--line:#DDD4C8;--line-soft:#E7E0D4;--olive:#6C7733;--mof:#8A5A2B;--shadow:0 1px 2px rgba(52,43,26,.05),0 12px 32px -18px rgba(52,43,26,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#1C1710;--raise:#262018;--sunk:#151009;--ink:#F1EBDF;--ink-2:#BCB19C;--ink-3:#8C826E;--line:#3A3226;--line-soft:#2F2820;--olive:#A3B25A;--mof:#C99155;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -18px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--ground:#1C1710;--raise:#262018;--sunk:#151009;--ink:#F1EBDF;--ink-2:#BCB19C;--ink-3:#8C826E;--line:#3A3226;--line-soft:#2F2820;--olive:#A3B25A;--mof:#C99155}
+*{box-sizing:border-box}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--ground);color:var(--ink);font-family:"Public Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:"Familjen Grotesk","Public Sans",sans-serif;text-wrap:balance}
+.mast{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin:0 0 18px}
+.mast h1{font-size:clamp(38px,6vw,60px);line-height:1.02;font-weight:700;letter-spacing:-.022em;margin:0 0 20px;max-width:17ch}
+.mast .lede{font-size:19px;color:var(--ink-2);max-width:64ch;margin:0 0 30px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px}
+.facts span{font-family:"DM Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:flex;flex-direction:column;gap:4px}
+.facts b{font-family:"Public Sans",sans-serif;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:500}
+.aanleiding{padding:52px 0;border-bottom:1px solid var(--line-soft)}
+.aanleiding h3{font-size:clamp(23px,3vw,30px);font-weight:700;letter-spacing:-.018em;margin:0 0 18px}
+.aanleiding p{max-width:68ch;margin:0 0 14px;color:var(--ink-2)}
+.leren{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.leren div{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.leren b{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:16px;font-weight:600;margin:0 0 6px}
+.leren span{display:block;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.deel{padding:64px 0 0}.deel>.kicker{margin:0 0 10px}
+.deel>h2{font-size:clamp(30px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;padding-bottom:22px;border-bottom:3px solid var(--ink)}
+.angle{padding:56px 0;border-bottom:1px solid var(--line-soft)}.angle-head{margin:0 0 26px}
+.setno{font-family:"DM Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);border:1px solid var(--olive);padding:4px 11px;border-radius:999px;display:inline-block;margin:0 0 14px}
+.angle-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
+.tax{display:flex;flex-wrap:wrap;gap:8px}.tax span{font-family:"DM Mono",monospace;font-size:11.5px;background:var(--sunk);border-radius:6px;padding:5px 10px;color:var(--ink-2)}.tax i{font-style:normal;color:var(--ink-3);margin-right:7px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.grid2>*{min-width:0}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.cre{background:var(--raise);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px}
+.cre-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.num{font-family:"DM Mono",monospace;font-size:12px;color:var(--olive);font-weight:500}
+.fmtlab{font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--sunk);color:var(--ink-3)}
+.badge{margin-left:auto;font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:color-mix(in srgb,var(--olive) 14%,transparent);color:var(--olive)}
+.shots3{display:grid;grid-template-columns:1fr .8fr .5625fr;gap:8px;align-items:start}
+.shots2{display:grid;grid-template-columns:.8fr .5625fr;gap:8px;align-items:start;max-width:78%}
+.shots3 figure,.shots2 figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.shots2 video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--sunk)}
+figcaption{font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+button.shot{padding:0;border:1px solid var(--line);background:var(--sunk);border-radius:10px;overflow:hidden;cursor:zoom-in;display:block;width:100%}
+button.shot img{display:block;width:100%;height:auto}button.shot:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.onimage{margin:0;font-family:"Familjen Grotesk",sans-serif;font-weight:600;font-size:17px;letter-spacing:-.012em;line-height:1.3}
+.onimage span{display:block;font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400;margin:0 0 6px}
+.vnote{margin:0;font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mof)}
+.cp{background:var(--ground);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--sunk);border-bottom:1px solid var(--line)}
+.cp-label{font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.cpy{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;cursor:pointer;border:1px solid var(--line);background:var(--raise);color:var(--ink-2);padding:4px 10px;border-radius:6px}
+.cpy:hover{border-color:var(--olive);color:var(--olive)}.cpy.ok{background:var(--olive);color:#fff;border-color:var(--olive)}
+.cp-body{padding:13px 14px}.cp-body p{white-space:pre-line;margin:0 0 9px;font-size:14.5px;color:var(--ink-2);line-height:1.58;overflow-wrap:anywhere}.cp-body p:last-child{margin:0}
+.cp-body p.big{font-family:"Familjen Grotesk",sans-serif;font-size:15.5px;font-weight:600;color:var(--ink)}
+.cp-body .lead{font-family:"Familjen Grotesk",sans-serif;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.raw{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.hl3{display:grid;grid-template-columns:1fr;gap:10px}
+.fb{padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.fb-lab{display:block;font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
+.fb-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fb-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;color:var(--ink-2);background:var(--raise);border:1px solid var(--line);border-radius:100px;padding:5px 13px}
+.fb-opts label:hover{border-color:var(--olive)}.fb-opts input{accent-color:var(--olive);margin:0}.fb-opts label:has(input:checked){border-color:var(--olive);color:var(--ink);font-weight:600}
+.fb textarea{width:100%;min-height:62px;resize:vertical;font:inherit;font-size:14px;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.fb textarea:focus{outline:2px solid var(--olive);outline-offset:1px}
+.verzamel{margin:56px 0 0;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:28px 30px}
+.verzamel h2{font-size:24px;font-weight:700;letter-spacing:-.018em;margin:0 0 12px}.verzamel p{margin:0 0 16px;color:var(--ink-2);max-width:74ch}
+#algemeen{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:15px;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.verzamel-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.knop{font-family:"DM Mono",monospace;font-size:13px;cursor:pointer;background:var(--olive);color:var(--raise);border:1px solid var(--olive);border-radius:100px;padding:9px 20px}
+.knop.leeg{background:transparent;color:var(--ink-3);border-color:var(--line)}.knop.bevestig{color:var(--mof);border-color:var(--mof)}
+.telling{font-family:"DM Mono",monospace;font-size:12.5px;color:var(--ink-3);margin-left:4px}.telling b{color:var(--ink-2);font-weight:500}
+#handmatig-tekst{width:100%;min-height:160px;font:inherit;font-size:14px;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;margin-top:40px;border-top:1px solid var(--line);font-family:"DM Mono",monospace;font-size:11.5px;color:var(--ink-3)}
+#lb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(28,23,16,.88);padding:32px;z-index:99;cursor:zoom-out}#lb.on{display:flex}
+#lb img{max-width:min(92vw,1100px);max-height:90vh;border-radius:12px;display:block}
+@media(max-width:600px){.shots2{max-width:100%}.verzamel{padding:22px 16px}}
+</style></head><body><div class="wrap"><header class="mast">
+<p class="kicker">Studio Snoezig · feestdagen · batch 10 · versie 2 · 01-12-2026</p>
+<h1>Na Black Friday: collega's en de feestdagen</h1>
+<p class="lede">Hier staan de tien nieuwe advertenties die direct na Black Friday live gaan, met de tekst, headline en description die erbij horen. Vijf zijn voor wie het cadeau voor het team regelt, vijf voor de feestdagen met familie en vriendinnen. Dit is de aangepaste versie met je feedback verwerkt. Ze hebben allemaal nog je akkoord nodig.</p>
+<div class="facts"><span>Live <b>dinsdag 1 december</b></span><span>Advertenties <b>10, waarvan 2 video's</b></span><span>Collega's <b>vanaf 4 tegeltjes, mini-ezeltje cadeau</b></span><span>Feestdagen <b>Mix &amp; Match, hoe meer je kiest hoe voordeliger</b></span></div>
+</header>
+<section class="aanleiding"><h3>Waarom deze advertenties</h3>
+<p>Met Black Friday zagen we dat mensen meer tegeltjes in één keer kopen als het aanbod duidelijk in beeld staat. Daar bouwen we nu op verder, met de twee nieuwe acties die vanaf 1 december lopen.</p>
+<div class="leren"><div><b>Wat we zien</b><span>Teams bestellen nu al vaak 10 tot 45 tegeltjes in één keer, meestal hetzelfde tegeltje voor iedereen. En in december kopen mensen voor de hele familie.</span></div>
+<div><b>Wat we denken</b><span>Met de staffelprijs voor teams en de Mix &amp; Match voor de feestdagen bestellen mensen meerdere tegeltjes tegelijk in plaats van één.</span></div>
+<div><b>Waar we het aan afmeten</b><span>Of ze genoeg verkopen om de advertentiekosten en productkosten terug te verdienen. Rond 10 december weten we het.</span></div></div>
+</section>
+<section class="deel"><p class="kicker">Graag je akkoord</p><h2>Nieuw</h2></section>
+<section class="angle"><header class="angle-head"><div class="setno">Nieuw</div><h2>Voor collega&#x27;s: het hele team in één bestelling</h2><div class="tax"><span><i>wat we testen</i>Het cadeau voor het team, met de nieuwe staffelprijs en een mini-ezeltje bij elk tegeltje</span></div></header><div class="grid2"><article class="cre"><div class="cre-top"><span class="num">15.1</span><span class="fmtlab">Dit jaar krijg jij de leuke reacties</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-1_1x1.jpg" alt="Creative 15.1 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-1_4x5.jpg" alt="Creative 15.1 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-1_9x16.jpg" alt="Creative 15.1 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>Dit jaar krijg jij de leuke reacties · Vier tegeltjes, vier collega&#x27;s. Of acht. Of je hele team. · Bij elk tegeltje een mini-ezeltje cadeau · vanaf 20 stuks €9,95 per tegeltje</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.</p><p>Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.</p><p>Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.</p><p>&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings</p><p>Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk</p><p>Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.</p><p>Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</p></div><textarea class="raw" readonly>Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.
+
+Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.
+
+Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.
+
+&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings
+
+Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk
+
+Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.
+
+Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Regel het voor het hele team</p></div><textarea class="raw" readonly>Regel het voor het hele team</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mini-ezeltje cadeau bij elk tegeltje</p></div><textarea class="raw" readonly>Mini-ezeltje cadeau bij elk tegeltje</textarea></div>
+<div class="fb" data-id="15.1" data-nr="15.1" data-kop="Dit jaar krijg jij de leuke reacties"><div class="fb-lab">Jouw reactie op 15.1</div><div class="fb-opts"><label><input type="radio" name="fb-15_1" value="akkoord">Akkoord</label><label><input type="radio" name="fb-15_1" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-15_1" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">15.2</span><span class="fmtlab">Iets dat écht blijft</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-2_1x1.jpg" alt="Creative 15.2 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-2_4x5.jpg" alt="Creative 15.2 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-2_9x16.jpg" alt="Creative 15.2 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>Dit jaar iets dat écht blijft. · Een persoonlijk bedankje voor iedere collega. · Vanaf 4 tegeltjes · mini-ezeltje cadeau bij elk tegeltje · Badge: Voor kerst? Adviesbesteldatum 14 december</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.</p><p>Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.</p><p>Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.</p><p>&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings</p><p>Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk</p><p>Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.</p><p>Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</p></div><textarea class="raw" readonly>Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.
+
+Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.
+
+Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.
+
+&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings
+
+Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk
+
+Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.
+
+Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Dit jaar iets dat écht blijft</p></div><textarea class="raw" readonly>Dit jaar iets dat écht blijft</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mini-ezeltje cadeau bij elk tegeltje</p></div><textarea class="raw" readonly>Mini-ezeltje cadeau bij elk tegeltje</textarea></div>
+<div class="fb" data-id="15.2" data-nr="15.2" data-kop="Iets dat écht blijft"><div class="fb-lab">Jouw reactie op 15.2</div><div class="fb-opts"><label><input type="radio" name="fb-15_2" value="akkoord">Akkoord</label><label><input type="radio" name="fb-15_2" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-15_2" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">15.3</span><span class="fmtlab">De reacties van een team</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-3_1x1.jpg" alt="Creative 15.3 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-3_4x5.jpg" alt="Creative 15.3 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-3_9x16.jpg" alt="Creative 15.3 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>&quot;Collega&#x27;s waren erg ontroerd.&quot; S Kok-Overes · &quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; Linda Konings · 4,9 uit 5 · 77 reviews</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.</p><p>Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.</p><p>Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.</p><p>&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings</p><p>Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk</p><p>Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.</p><p>Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</p></div><textarea class="raw" readonly>Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.
+
+Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.
+
+Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.
+
+&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings
+
+Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk
+
+Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.
+
+Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Collega&#x27;s waren erg ontroerd</p></div><textarea class="raw" readonly>Collega&#x27;s waren erg ontroerd</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mini-ezeltje cadeau bij elk tegeltje</p></div><textarea class="raw" readonly>Mini-ezeltje cadeau bij elk tegeltje</textarea></div>
+<div class="fb" data-id="15.3" data-nr="15.3" data-kop="De reacties van een team"><div class="fb-lab">Jouw reactie op 15.3</div><div class="fb-opts"><label><input type="radio" name="fb-15_3" value="akkoord">Akkoord</label><label><input type="radio" name="fb-15_3" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-15_3" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">15.4</span><span class="fmtlab">Video: een tip voor wie het regelt</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots2"><figure><video controls playsinline loop preload="metadata" poster="/studio-snoezig-9zqffw/batch-10/img/15-4g_4x5.jpg"><source src="/studio-snoezig-9zqffw/batch-10/vid/15-4_4x5.mp4" type="video/mp4"></video><figcaption>4:5</figcaption></figure><figure><video controls playsinline loop preload="metadata" poster="/studio-snoezig-9zqffw/batch-10/img/15-4g_9x16.jpg"><source src="/studio-snoezig-9zqffw/batch-10/vid/15-4_9x16.mp4" type="video/mp4"></video><figcaption>9:16</figcaption></figure></div><p class="vnote">Met geluid, druk op play</p><p class="onimage"><span>Op beeld</span>AI UGC met ondertitels · hook &quot;Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.&quot; · B-roll kerstpakket, collega tegeltjes, rij Merry Xmas · eindbeeld &quot;Regel het voor het hele team&quot;</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.</p><p>Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.</p><p>Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.</p><p>&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings</p><p>Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk</p><p>Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.</p><p>Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</p></div><textarea class="raw" readonly>Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.
+
+Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.
+
+Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.
+
+&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings
+
+Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk
+
+Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.
+
+Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Ineens ben jij de collega die het goed regelde</p></div><textarea class="raw" readonly>Ineens ben jij de collega die het goed regelde</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mini-ezeltje cadeau bij elk tegeltje</p></div><textarea class="raw" readonly>Mini-ezeltje cadeau bij elk tegeltje</textarea></div>
+<div class="fb" data-id="15.4" data-nr="15.4" data-kop="Video: een tip voor wie het regelt"><div class="fb-lab">Jouw reactie op 15.4</div><div class="fb-opts"><label><input type="radio" name="fb-15_4" value="akkoord">Akkoord</label><label><input type="radio" name="fb-15_4" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-15_4" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">15.5</span><span class="fmtlab">Het aanbod</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-5_1x1.jpg" alt="Creative 15.5 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-5_4x5.jpg" alt="Creative 15.5 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/15-5_9x16.jpg" alt="Creative 15.5 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>4 tegeltjes + 4 mini-ezeltjes cadeau · per tegeltje €11,95 · vanaf 12: €10,95 · vanaf 20: €9,95 · Badge: Voor kerst? Bestel uiterlijk 14 december · Regel het voor het hele team</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.</p><p>Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.</p><p>Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.</p><p>&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings</p><p>Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk</p><p>Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.</p><p>Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</p></div><textarea class="raw" readonly>Wie regelt dit jaar het cadeau voor de collega&#x27;s? Precies. Jij.
+
+Je wilt iets geven waar het team echt blij van wordt. Iets wat na een week niet al vergeten is.
+
+Dit jaar zet je iets op ieders bureau dat blijft staan. Een persoonlijk bedankje, met een zin die zegt wat je het hele jaar niet hardop zei.
+
+&quot;45 tegeltjes besteld voor onze personeelsvereniging. Krijg alleen maar hele leuke reacties van iedereen.&quot; | Linda Konings
+
+Kies voor iedereen een eigen tekst, of geef het hele team hetzelfde tegeltje. Hoe meer je bestelt, hoe voordeliger:
+4 en 8 tegeltjes: €11,95 per stuk
+12 en 16 tegeltjes: €10,95 per stuk
+Vanaf 20 tegeltjes: €9,95 per stuk
+
+Bij elk tegeltje krijg je een mini-ezeltje cadeau. Een eigen tekst kan ook, voor €3 extra per tegeltje. Gratis verzending binnen Nederland vanaf €50.
+
+Door Tessa bedrukt en met de hand afgewerkt. Voor kerst? Adviesbesteldatum 14 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Mini-ezeltje cadeau bij elk tegeltje</p></div><textarea class="raw" readonly>Mini-ezeltje cadeau bij elk tegeltje</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mini-ezeltje cadeau bij elk tegeltje</p></div><textarea class="raw" readonly>Mini-ezeltje cadeau bij elk tegeltje</textarea></div>
+<div class="fb" data-id="15.5" data-nr="15.5" data-kop="Het aanbod"><div class="fb-lab">Jouw reactie op 15.5</div><div class="fb-opts"><label><input type="radio" name="fb-15_5" value="akkoord">Akkoord</label><label><input type="radio" name="fb-15_5" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-15_5" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article></div></section><section class="angle"><header class="angle-head"><div class="setno">Nieuw</div><h2>Voor de feestdagen: voor iedereen die je lief is</h2><div class="tax"><span><i>wat we testen</i>Cadeaus voor familie en vriendinnen, met de Mix &amp; Match: hoe meer je kiest, hoe voordeliger</span></div></header><div class="grid2"><article class="cre"><div class="cre-top"><span class="num">16.1</span><span class="fmtlab">Voor iedereen die je lief is</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-1_1x1.jpg" alt="Creative 16.1 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-1_4x5.jpg" alt="Creative 16.1 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-1_9x16.jpg" alt="Creative 16.1 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>Voor iedereen die je lief is · Zeg dit jaar wat je nooit hardop zegt. · Hoe meer je kiest, hoe voordeliger · Mix &amp; Match vanaf 2 tegeltjes · Gratis verzending binnen Nederland vanaf €50</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.</p><p>Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.</p><p>Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.</p><p>&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole</p><p>Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk</p><p>Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.</p><p>Voor kerst? Adviesbesteldatum 16 december.</p></div><textarea class="raw" readonly>Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.
+
+Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.
+
+Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.
+
+&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole
+
+Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk
+
+Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.
+
+Voor kerst? Adviesbesteldatum 16 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Kies wat je ze wilt zeggen</p></div><textarea class="raw" readonly>Kies wat je ze wilt zeggen</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mix &amp; Match vanaf 2 tegeltjes</p></div><textarea class="raw" readonly>Mix &amp; Match vanaf 2 tegeltjes</textarea></div>
+<div class="fb" data-id="16.1" data-nr="16.1" data-kop="Voor iedereen die je lief is"><div class="fb-lab">Jouw reactie op 16.1</div><div class="fb-opts"><label><input type="radio" name="fb-16_1" value="akkoord">Akkoord</label><label><input type="radio" name="fb-16_1" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-16_1" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">16.2</span><span class="fmtlab">De reactie bij het uitpakken</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-2_1x1.jpg" alt="Creative 16.2 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-2_4x5.jpg" alt="Creative 16.2 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-2_9x16.jpg" alt="Creative 16.2 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; Nicole · &quot;Honderd punten!&quot; Ilse van Hugten · 4,9 uit 5 · 77 reviews · Hoe meer je kiest, hoe voordeliger · Mix &amp; Match vanaf 2 tegeltjes · Gratis verzending binnen Nederland vanaf €50</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.</p><p>Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.</p><p>Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.</p><p>&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole</p><p>Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk</p><p>Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.</p><p>Voor kerst? Adviesbesteldatum 16 december.</p></div><textarea class="raw" readonly>Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.
+
+Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.
+
+Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.
+
+&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole
+
+Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk
+
+Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.
+
+Voor kerst? Adviesbesteldatum 16 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Honderd punten, zei ze</p></div><textarea class="raw" readonly>Honderd punten, zei ze</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mix &amp; Match vanaf 2 tegeltjes</p></div><textarea class="raw" readonly>Mix &amp; Match vanaf 2 tegeltjes</textarea></div>
+<div class="fb" data-id="16.2" data-nr="16.2" data-kop="De reactie bij het uitpakken"><div class="fb-lab">Jouw reactie op 16.2</div><div class="fb-opts"><label><input type="radio" name="fb-16_2" value="akkoord">Akkoord</label><label><input type="radio" name="fb-16_2" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-16_2" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">16.3</span><span class="fmtlab">Bewegend beeld: dit jaar zeg je het wel</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots2"><figure><video controls playsinline loop preload="metadata" poster="/studio-snoezig-9zqffw/batch-10/img/16-3g_4x5.jpg"><source src="/studio-snoezig-9zqffw/batch-10/vid/16-3_4x5.mp4" type="video/mp4"></video><figcaption>4:5</figcaption></figure><figure><video controls playsinline loop preload="metadata" poster="/studio-snoezig-9zqffw/batch-10/img/16-3g_9x16.jpg"><source src="/studio-snoezig-9zqffw/batch-10/vid/16-3_9x16.mp4" type="video/mp4"></video><figcaption>9:16</figcaption></figure></div><p class="vnote">Zonder geluid, druk op play</p><p class="onimage"><span>Op beeld</span>Ze heeft alles al. · Ze zegt dat ze niks nodig heeft. · Maar dit heeft ze nog nooit gehoord. · Dit jaar zeg je het wel. · Mix &amp; Match: hoe meer je kiest, hoe voordeliger · Vanaf 2 tegeltjes · gratis verzending binnen Nederland vanaf €50 · Kies wat je ze wilt zeggen</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.</p><p>Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.</p><p>Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.</p><p>&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole</p><p>Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk</p><p>Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.</p><p>Voor kerst? Adviesbesteldatum 16 december.</p></div><textarea class="raw" readonly>Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.
+
+Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.
+
+Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.
+
+&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole
+
+Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk
+
+Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.
+
+Voor kerst? Adviesbesteldatum 16 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Dit jaar zeg je het wel</p></div><textarea class="raw" readonly>Dit jaar zeg je het wel</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mix &amp; Match vanaf 2 tegeltjes</p></div><textarea class="raw" readonly>Mix &amp; Match vanaf 2 tegeltjes</textarea></div>
+<div class="fb" data-id="16.3" data-nr="16.3" data-kop="Bewegend beeld: dit jaar zeg je het wel"><div class="fb-lab">Jouw reactie op 16.3</div><div class="fb-opts"><label><input type="radio" name="fb-16_3" value="akkoord">Akkoord</label><label><input type="radio" name="fb-16_3" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-16_3" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">16.4</span><span class="fmtlab">Een klein gebaar</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-4_1x1.jpg" alt="Creative 16.4 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-4_4x5.jpg" alt="Creative 16.4 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-4_9x16.jpg" alt="Creative 16.4 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>Een klein gebaar. Een blijvende herinnering. · labels voor mama, voor Lot, voor oma, voor papa, voor mij · Hoe meer je kiest, hoe voordeliger · Mix &amp; Match vanaf 2 tegeltjes · Gratis verzending binnen Nederland vanaf €50</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.</p><p>Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.</p><p>Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.</p><p>&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole</p><p>Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk</p><p>Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.</p><p>Voor kerst? Adviesbesteldatum 16 december.</p></div><textarea class="raw" readonly>Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.
+
+Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.
+
+Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.
+
+&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole
+
+Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk
+
+Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.
+
+Voor kerst? Adviesbesteldatum 16 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Een blijvende herinnering</p></div><textarea class="raw" readonly>Een blijvende herinnering</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mix &amp; Match vanaf 2 tegeltjes</p></div><textarea class="raw" readonly>Mix &amp; Match vanaf 2 tegeltjes</textarea></div>
+<div class="fb" data-id="16.4" data-nr="16.4" data-kop="Een klein gebaar"><div class="fb-lab">Jouw reactie op 16.4</div><div class="fb-opts"><label><input type="radio" name="fb-16_4" value="akkoord">Akkoord</label><label><input type="radio" name="fb-16_4" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-16_4" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article><article class="cre"><div class="cre-top"><span class="num">16.5</span><span class="fmtlab">Het aanbod</span><span class="badge">Graag je akkoord</span></div>
+<div class="shots3"><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-5_1x1.jpg" alt="Creative 16.5 1:1" loading="lazy"></button><figcaption>1:1</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-5_4x5.jpg" alt="Creative 16.5 4:5" loading="lazy"></button><figcaption>4:5</figcaption></figure><figure><button class="shot" type="button"><img src="/studio-snoezig-9zqffw/batch-10/img/16-5_9x16.jpg" alt="Creative 16.5 9:16" loading="lazy"></button><figcaption>9:16</figcaption></figure></div><p class="onimage"><span>Op beeld</span>Badge: Voor kerst? Adviesbesteldatum 16 december · Hoe meer je kiest, hoe voordeliger · Vanaf 5 tegeltjes: €10,69 per tegeltje · 2 voor €22,95 · 3 voor €33,95 · 4 voor €43,95 · Gratis verzending binnen Nederland vanaf €50 · Kies wat je ze wilt zeggen</p>
+<div class="cp cp-hero"><div class="cp-top"><span class="cp-label">Primary text</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="lead">Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.</p><p>Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.</p><p>Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.</p><p>&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole</p><p>Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk</p><p>Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.</p><p>Voor kerst? Adviesbesteldatum 16 december.</p></div><textarea class="raw" readonly>Er zijn mensen die je het hele jaar dankbaar bent. En je zegt het bijna nooit.
+
+Je moeder, je zus, oma, die ene vriendin. Dit jaar zeg je het wel.
+
+Een tegeltje zegt het voor je. Een klein gebaar, en daarna blijft het gewoon staan.
+
+&quot;Ik én de ontvanger van dit tegeltje zijn er ontzettend blij mee&quot; | Nicole
+
+Met de Mix &amp; Match geldt: hoe meer je kiest, hoe voordeliger.
+2 tegeltjes voor €22,95
+3 tegeltjes voor €33,95
+4 tegeltjes voor €43,95
+Vanaf 5 tegeltjes €10,69 per stuk
+
+Gratis verzending binnen Nederland vanaf €50. Geldt voor alle tegeltjes met bestaande tekst. Door Tessa bedrukt en met de hand afgewerkt.
+
+Voor kerst? Adviesbesteldatum 16 december.</textarea></div><div class="hl3"><div class="cp"><div class="cp-top"><span class="cp-label">Headline</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="big">Hoe meer je kiest, hoe voordeliger</p></div><textarea class="raw" readonly>Hoe meer je kiest, hoe voordeliger</textarea></div></div><div class="cp"><div class="cp-top"><span class="cp-label">Description</span><button class="cpy" type="button">Kopieer</button></div><div class="cp-body"><p class="">Mix &amp; Match vanaf 2 tegeltjes</p></div><textarea class="raw" readonly>Mix &amp; Match vanaf 2 tegeltjes</textarea></div>
+<div class="fb" data-id="16.5" data-nr="16.5" data-kop="Het aanbod"><div class="fb-lab">Jouw reactie op 16.5</div><div class="fb-opts"><label><input type="radio" name="fb-16_5" value="akkoord">Akkoord</label><label><input type="radio" name="fb-16_5" value="aanpassen">Aanpassen</label><label><input type="radio" name="fb-16_5" value="eraf">Eraf</label></div><textarea placeholder="Wat zou je anders willen zien? (optioneel)"></textarea></div></article></div></section>
+<section class="verzamel">
+<h2>Je reactie terugsturen</h2>
+<p>Je keuzes en opmerkingen blijven op deze pagina staan, ook als je hem sluit en later terugkomt. Ben je klaar? Verstuur je feedback met de knop hieronder, dan komt hij direct bij ons binnen. Lukt dat niet, kopieer hem dan en stuur hem via mail.</p>
+<textarea id="algemeen" placeholder="Iets dat over de hele set gaat? (optioneel)"></textarea>
+<div class="verzamel-bar"><button class="knop" type="button" data-miju-verstuur>Verstuur naar MIJU</button><button class="knop leeg" type="button" id="verzamel">Kopieer mijn feedback</button><button class="knop leeg" type="button" id="wissen">Wissen</button><span class="telling" id="telling"></span></div>
+<p class="telling" data-miju-status style="margin:12px 0 0"></p><div id="handmatig" hidden><p>Kopiëren lukte niet automatisch. Selecteer de tekst hieronder en kopieer hem zelf.</p><textarea id="handmatig-tekst" readonly></textarea></div>
+</section>
+<p class="foot"><span>Studio Snoezig · feestdagen · batch 10 · versie 2 · 01-12-2026</span><span>MIJU Marketing</span></p></div><div id="lb" role="dialog" aria-modal="true" aria-label="Vergrote creative"><img alt=""></div><script>{var DOCID="studio-snoezig-feestdagen-batch-10-v2",DOCTITEL="Studio Snoezig · feestdagen · batch 10 · versie 2 · 01-12-2026";
+document.querySelectorAll(".cpy").forEach(function(b){b.addEventListener("click",function(){var t=b.closest(".cp").querySelector(".raw");function klaar(){var o=b.textContent;b.textContent="Gekopieerd";b.classList.add("ok");setTimeout(function(){b.textContent=o;b.classList.remove("ok");},1600);}try{navigator.clipboard.writeText(t.value).then(klaar,function(){b.textContent="Selecteer de tekst";});}catch(e){b.textContent="Selecteer de tekst";}});});
+var lb=document.getElementById("lb"),lbi=lb.querySelector("img");
+document.querySelectorAll("button.shot").forEach(function(s){s.addEventListener("click",function(){lbi.src=s.querySelector("img").src;lb.classList.add("on");});});
+lb.addEventListener("click",function(){lb.classList.remove("on");lbi.src="";});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){lb.classList.remove("on");lbi.src="";}});
+var SLEUTEL="miju-review-"+DOCID,blokken=Array.prototype.slice.call(document.querySelectorAll(".fb"));
+function lees(){try{return JSON.parse(localStorage.getItem(SLEUTEL)||"{}");}catch(e){return {};}}
+function bewaar(){var s={};blokken.forEach(function(f){var r=f.querySelector("input:checked");s[f.dataset.id]={o:r?r.value:"",n:f.querySelector("textarea").value};});var alg=document.getElementById("algemeen");if(alg)s._algemeen=alg.value;try{localStorage.setItem(SLEUTEL,JSON.stringify(s));}catch(e){}tel();}
+function herstel(){var s=lees();blokken.forEach(function(f){var v=s[f.dataset.id];if(!v)return;if(v.o){var r=f.querySelector('input[value="'+v.o+'"]');if(r)r.checked=true;}if(v.n)f.querySelector("textarea").value=v.n;});var alg=document.getElementById("algemeen");if(alg&&s._algemeen)alg.value=s._algemeen;tel();}
+function tel(){var n=blokken.filter(function(f){return f.querySelector("input:checked");}).length;var el=document.getElementById("telling");if(el)el.innerHTML="<b>"+n+"</b> van <b>"+blokken.length+"</b> beoordeeld";}
+blokken.forEach(function(f){f.addEventListener("change",bewaar);f.querySelector("textarea").addEventListener("input",bewaar);});
+var algEl=document.getElementById("algemeen");if(algEl)algEl.addEventListener("input",bewaar);herstel();
+var kn=document.getElementById("verzamel");
+window.mijuFeedbackTekst=function(){var r=[],iets=false;blokken.forEach(function(f){var s=f.querySelector("input:checked"),n=f.querySelector("textarea").value.trim();var kop=f.dataset.nr+"  “"+f.dataset.kop+"”";if(!s&&!n){r.push(kop+" · nog niet beoordeeld");return;}iets=true;var reg=kop+" · "+(s?s.value.toUpperCase():"geen keuze");if(n)reg+="\n    "+n.replace(/\n/g,"\n    ");r.push(reg);});var alg=document.getElementById("algemeen");if(alg&&alg.value.trim()){iets=true;r.push("","Algemene opmerkingen:",alg.value.trim());}return iets?r.join("\n"):"";};
+kn.addEventListener("click",function(){var r=["Feedback · "+DOCTITEL,""];blokken.forEach(function(f){var s=f.querySelector("input:checked"),n=f.querySelector("textarea").value.trim();var kop=f.dataset.nr+"  “"+f.dataset.kop+"”";if(!s&&!n){r.push(kop+" · nog niet beoordeeld");return;}var reg=kop+" · "+(s?s.value.toUpperCase():"geen keuze");if(n)reg+="\n    "+n.replace(/\n/g,"\n    ");r.push(reg);});
+var alg=document.getElementById("algemeen");if(alg&&alg.value.trim())r.push("","Algemene opmerkingen:",alg.value.trim());var tekst=r.join("\n"),box=document.getElementById("handmatig"),ta=document.getElementById("handmatig-tekst");
+function handmatig(){ta.value=tekst;box.hidden=false;ta.focus();ta.select();}
+try{navigator.clipboard.writeText(tekst).then(function(){box.hidden=true;var o=kn.textContent;kn.textContent="Gekopieerd, plak het in je mail";setTimeout(function(){kn.textContent=o;},2600);},handmatig);}catch(e){handmatig();}});
+var wis=document.getElementById("wissen");
+wis.addEventListener("click",function(){if(!wis.classList.contains("bevestig")){wis.classList.add("bevestig");wis.textContent="Klik nogmaals om alles te wissen";setTimeout(function(){wis.classList.remove("bevestig");wis.textContent="Wissen";},4000);return;}
+wis.classList.remove("bevestig");wis.textContent="Wissen";blokken.forEach(function(f){var c=f.querySelector("input:checked");if(c)c.checked=false;f.querySelector("textarea").value="";});var alg=document.getElementById("algemeen");if(alg)alg.value="";try{localStorage.removeItem(SLEUTEL);}catch(e){}tel();});}
+</script><script src="/_miju/feedback.js"></script>
+</body></html>

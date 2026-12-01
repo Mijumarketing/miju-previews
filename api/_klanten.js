@@ -3,4 +3,5 @@
 // Nieuwe klant: voeg een regel toe met de mapnaam (inclusief code) en het ID van de Design lijst in ClickUp.
 module.exports = {
   "troostmaatje-ip32lb": { naam: "Troostmaatje", lijst: "901223222787" },
+  "studio-snoezig-9zqffw": { naam: "Studio Snoezig", lijst: "901220538461" },
 };
