@@ -39,10 +39,11 @@ module.exports = async (req, res) => {
     method: "POST",
     headers: { Authorization: token, "Content-Type": "application/json" },
     body: JSON.stringify({
-      name: "Klantfeedback | " + klant.naam + " | " + pagina + " | " + datum,
+      name: "Feedback | " + klant.naam + " | " + pagina + " | " + datum,
       description: beschrijving,
       markdown_content: beschrijving,
       assignees: klant.toewijzen || STANDAARD_TOEWIJZEN,
+      tags: ["feedback"],
     }),
   });
   if (!r.ok) {
