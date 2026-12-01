@@ -34,5 +34,6 @@ vercel.json                  noindex, trailingSlash, / stuurt door. Ongemoeid la
 
 - Nooit mappen van andere pagina's wijzigen of verwijderen zonder akkoord. Bij aanpassen van een bestaande pagina eerst laten zien wat er verandert.
 - Geen externe afhankelijkheden behalve Google Fonts en het eigen `/_miju/feedback.js`.
+- Adblockers: geen class-namen, id's of alt-teksten die op advertenties lijken, want adblockers verbergen die bij de klant. Dus niet `ad`, `ads`, `adset`, `adkop`, `advert`, `advertentie`, `sponsor`, `banner`, `promo` in class, id of alt. Gebruik bijvoorbeeld `angle`, `angle-kop`, `creakop`, en alt "Creative 1.1 1:1". Zichtbare tekst mag gewoon "ad set" of "advertentie" zeggen.
 - Feedback komt als nieuwe taak "Feedback | <klant> | <pagina> | <datum>" met tag `feedback` in de Design lijst van de klant, toegewezen aan Juliette. Overzicht van alle inzendingen: ClickUp weergave "Feedback" in de space Klanten.
 - Vercel heeft de omgevingsvariabele `CLICKUP_TOKEN` nodig. Nooit een token in de repo zetten.
