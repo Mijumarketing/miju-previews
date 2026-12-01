@@ -44,6 +44,8 @@ module.exports = async (req, res) => {
       markdown_content: beschrijving,
       assignees: klant.toewijzen || STANDAARD_TOEWIJZEN,
       tags: ["feedback"],
+      due_date: Date.now(), // deadline = dag van indienen
+      due_date_time: false,
     }),
   });
   if (!r.ok) {
