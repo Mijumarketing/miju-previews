@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="/nordic-boost-6sjais/homepage/assets/products/ultimate-front.webp">
 
 <!--
-  NORDIC BOOST - HOMEPAGE PROTOTYPE v2 (MIJU klantwerk)
+  NORDIC BOOST - HOMEPAGE PROTOTYPE v9 (MIJU klantwerk). index.html = licht, index-dark.html = donker (eigen ontwerp via data-nb-theme="dark"; zelfde CSS/JS, markup verschilt alleen in usp vs dark-ticker, hero-feiten en keurmerk-paden)
   Header + footer: de Dawn header/footer blijven in Shopify. De replica hieronder is THEME-ONLY (class th-, geen nb-).
   Elke nb-sectie staat tussen de markers NB-SECTION: naam en /NB-SECTION en wordt later 1 Shopify-section (sections/nb-naam.liquid).
   CSS onder .nb-root / .nb-<sectie>, JS: 1 init-functie per sectie. Data in NB_DATA onderaan. Zie SHOPIFY-HANDOFF.md.
@@ -34,7 +34,7 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
   --nb-cream:#F7F3E9; --nb-cream-2:#FAF8F2; --nb-mint:#E7EEE6; --nb-white:#fff;
   --nb-orange:#FF6602; --nb-amber:#FFB254; --nb-muted:#4C5E51;
   /* semantische tokens: licht (standaard). Donker = .nb-root[data-nb-theme="dark"] verderop */
-  --nb-ink:#173B2A; --nb-bg:#F7F3E9; --nb-bg2:#fff; --nb-surface:#fff; --nb-faq-item:#F7F3E9; --nb-eyebrow:#215B32; --nb-line:var(--nb-line); --nb-sub-card:#173B2A;
+  --nb-ink:#173B2A; --nb-bg:#F7F3E9; --nb-bg2:#fff; --nb-surface:#fff; --nb-faq-item:#F7F3E9; --nb-eyebrow:#215B32; --nb-line:rgba(23,59,42,.16); --nb-sub-card:#173B2A;
   --nb-font-h:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --nb-font-b:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --nb-ease:cubic-bezier(.2,.7,.2,1);
@@ -76,7 +76,8 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 /* v8: layout = v6 (tekst links, foto rechts, zelfde hoogte). Alleen de foto is gewisseld: 5 flessen op een rots (1800x1395).
    Het fotovlak krijgt precies de verhouding van de foto (--pw = breedte, hoogte = breedte/1.2903) zodat NIETS wordt afgesneden:
    alle 5 flessen + bekertjes altijd volledig zichtbaar. De fade links (6%) valt vóór de eerste fles; tekst eindigt altijd links van de foto. */
-.nb-hero{--hh:clamp(600px,calc(100svh - 168px),820px);--pw:min(66vw,calc(var(--hh)*1.2903));position:relative;height:calc(var(--pw)/1.2903);background:linear-gradient(100deg,#F7F3E9 0%,#EEF2E3 60%,#DCE8CE 100%);border-radius:0 0 72px 72px;overflow:hidden;z-index:2}
+/* v9: hero lager (100svh - 300px), zodat de USP-rij op 1440x900 boven de vouw valt. Verhouding foto blijft exact 1800:1395 (geen crop). */
+.nb-hero{--hh:clamp(520px,calc(100svh - 300px),760px);--pw:min(66vw,calc(var(--hh)*1.2903));position:relative;height:calc(var(--pw)/1.2903);background:linear-gradient(100deg,#F7F3E9 0%,#EEF2E3 60%,#DCE8CE 100%);border-radius:0 0 72px 72px;overflow:hidden;z-index:2}
 .nb-hero__bg{position:absolute;top:0;bottom:0;right:0;width:var(--pw);z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%);mask-image:linear-gradient(90deg,transparent 0,#000 6%)}
 .nb-hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center}
 .nb-hero__in{position:relative;z-index:2;height:100%;display:flex;align-items:center}
@@ -111,19 +112,53 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 }
 
 /* =====================================================================
-   NB-SECTION: marquee   -> assets/nb-marquee.css
+   NB-SECTION: usp   -> assets/nb-usp.css   (v9, alleen licht: rustige USP-rij direct onder de hero, Colleins-stijl)
+   Dun lijnicoon + korte vette titel + 1 subregel, gescheiden door haarlijnen. Geen tegels, geen icoon-in-rondje.
    ===================================================================== */
-.nb-marquee{position:relative;z-index:5;margin-top:-20px;padding:78px 0 88px;overflow:hidden}
-/* beide linten: zelfde breedte (overhang links/rechts), zelfde hoogte, zelfde typografie; kruisen als een losse X */
-.nb-marquee__row{position:relative;width:116%;left:-8%;height:64px}
-.nb-marquee__band{display:flex;align-items:center;width:max-content;height:100%;will-change:transform;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.nb-marquee__row--a{background:var(--nb-green);color:#fff;transform:rotate(-3.5deg);z-index:2;box-shadow:0 14px 28px -12px rgba(0,0,0,.45)}
-.nb-marquee__row--b{background:var(--nb-orange);color:#fff;transform:rotate(3.5deg);margin-top:-64px;z-index:1}
-@media (max-width:600px){.nb-marquee{padding:46px 0 96px}.nb-marquee__row--a{transform:rotate(-2.5deg)}.nb-marquee__row--b{transform:rotate(2.5deg);margin-top:-4px}}
-.nb-marquee__grp{display:flex;align-items:center;flex:none}
-.nb-marquee__grp span{padding:0 26px;display:flex;align-items:center;gap:26px}
-.nb-marquee__grp span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--nb-orange);flex:none}
-.nb-marquee__row--b .nb-marquee__grp span::after{background:#173B2A}
+.nb-usp{background:var(--nb-bg);position:relative;z-index:1;padding:26px 0 50px}
+.nb-usp__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nb-usp__i{display:flex;align-items:center;gap:16px;padding:4px clamp(14px,2vw,30px);border-left:1px solid var(--nb-line);min-width:0}
+.nb-usp__i:first-child{border-left:0;padding-left:0}
+.nb-usp__i .nb-ico{width:30px;height:30px;flex:none;stroke-width:1.5;color:var(--nb-green-2)}
+.nb-usp__i b{display:block;font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.005em}
+.nb-usp__i span{display:block;font-size:13.5px;line-height:1.35;color:var(--nb-muted);margin-top:2px}
+@media (max-width:899px){
+  .nb-usp{padding:18px 0 40px}
+  .nb-usp__list{grid-template-columns:1fr 1fr}
+  .nb-usp__i{padding:16px 0 16px 16px;gap:8px;flex-direction:column;align-items:flex-start}
+  .nb-usp__i:nth-child(odd){border-left:0;padding-left:0}
+  .nb-usp__i:nth-child(n+3){border-top:1px solid var(--nb-line)}
+  .nb-usp__i .nb-ico{width:26px;height:26px}
+  .nb-usp__i b{font-size:13.5px}
+  .nb-usp__i span{font-size:12px}
+}
+
+/* =====================================================================
+   NB-SECTION: dark-ticker   -> assets/nb-dark-ticker.css   (v9, alleen donker: 1 rechte, rustige tekstband onder de hero)
+   Grote regel die langzaam doorschuift (CSS-animatie, 80 s per ronde, pauzeert bij hover). Reduced motion = stil.
+   ===================================================================== */
+.nb-ticker{position:relative;z-index:1;overflow:hidden;border-top:1px solid var(--nb-line);border-bottom:1px solid var(--nb-line);padding:clamp(18px,2.2vw,30px) 0}
+.nb-ticker__band{display:flex;width:max-content;animation:nbTick 80s linear infinite}
+.nb-ticker:hover .nb-ticker__band{animation-play-state:paused}
+.nb-ticker__grp{display:flex;align-items:center;flex:none}
+.nb-ticker__grp span{display:flex;align-items:center;gap:.55em;padding-right:.55em;white-space:nowrap;font-size:clamp(2.1rem,5vw,4.8rem);font-weight:600;line-height:1.05;letter-spacing:-.035em}
+.nb-ticker__grp span:nth-child(even){color:var(--nb-sage)}
+.nb-ticker__grp span::after{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--nb-orange);flex:none}
+@keyframes nbTick{to{transform:translateX(-50%)}}
+
+/* =====================================================================
+   NB-SECTION: usp-bar   -> assets/nb-usp-bar.css   (v9: volle oranje band met USP's op 1 regel, boven de nieuwsbrief/footer)
+   ===================================================================== */
+.nb-uspbar{background:var(--nb-orange);color:#0F2C19;position:relative;z-index:11;padding:17px 0}
+.nb-uspbar__list{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.nb-uspbar__list li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:700;white-space:nowrap}
+.nb-uspbar__list .nb-ico{width:22px;height:22px;flex:none;stroke-width:1.7}
+@media (max-width:899px){
+  .nb-uspbar{padding:14px 0}
+  .nb-uspbar__list{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  .nb-uspbar__list li{font-size:12.5px;white-space:normal;line-height:1.25;gap:8px}
+  .nb-uspbar__list .nb-ico{width:18px;height:18px}
+}
 
 /* =====================================================================
    NB-SECTION: ugc   -> assets/nb-ugc.css
@@ -224,7 +259,7 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
    ===================================================================== */
 /* v8: sectie = lichte pagina-achtergrond, het groen zit in 1 afgeronde kaart (zelfde breedte/radius/padding als de abonnement-kaart). Pin/scrub (v6) blijft ongewijzigd, nu binnen de kaart. */
 .nb-routine{background:var(--nb-bg);color:var(--nb-cream);position:relative;z-index:5;margin-top:-56px;border-radius:56px 56px 0 0;padding:clamp(40px,5vw,70px) 0 clamp(70px,8vw,110px)}
-.nb-routine__card{background:var(--nb-green);color:var(--nb-cream);border-radius:56px;padding:clamp(34px,5vw,64px) clamp(34px,5vw,80px);position:relative;overflow:hidden}
+.nb-routine__card{--rc-py:clamp(32px,4vw,56px);--rc-px:clamp(34px,5vw,80px);background:var(--nb-green);color:var(--nb-cream);border-radius:56px;padding:var(--rc-py) var(--rc-px);position:relative;overflow:hidden}
 .nb-routine__intro .nb-h2{font-size:clamp(1.9rem,3.2vw,2.7rem)}
 .nb-routine__intro p{margin-top:8px;font-size:clamp(1rem,1.3vw,1.2rem);color:#cfdcd3}
 .nb-routine__bar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,3vw,44px)}
@@ -258,11 +293,16 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 .nb-routine.is-pin{padding:24px 0;min-height:100svh;border-radius:0;display:flex;flex-direction:column;justify-content:center}
 /* kop vlak boven de stappen (gat ~56px), hele groep verticaal gecentreerd; tekst van de stap start bovenaan */
 .nb-routine.is-pin .nb-routine__bar{margin-bottom:36px;align-items:flex-end}
-.nb-routine.is-pin .nb-step__txt{align-self:start}
-.nb-routine.is-pin .nb-routine__stack{display:block;position:relative;height:min(520px,calc(100svh - 330px))}
+.nb-routine.is-pin .nb-step__txt{align-self:center}
+/* v9: kaart lager (stack 400 i.p.v. 520), knop 'Kies jouw shot' staat linksonder in de kaart op de onderlijn van de foto: geen lege vlakte meer onder de tekst */
+.nb-routine.is-pin .nb-routine__stack{display:block;position:relative;height:min(380px,calc(100svh - 400px))}
 .nb-routine.is-pin .nb-step{position:absolute;inset:0}
 .nb-routine.is-pin .nb-step:not(:first-child){opacity:0;visibility:hidden}
+/* v9 fix: knop direct onder de staptekst, tekst verticaal gecentreerd naast de foto (geen lege vlakte) */
+.nb-step__cta{display:none}
 .nb-routine.is-pin .nb-routine__cta{display:none}
+.nb-routine.is-pin .nb-step__cta{display:inline-flex;margin-top:clamp(22px,2.4vw,34px)}
+.nb-routine.is-pin .nb-routine__bar{margin-bottom:30px}
 @media (max-width:899px){
   .nb-routine{border-radius:36px 36px 0 0;margin-top:-30px}
   .nb-routine__card{border-radius:36px;padding:34px 22px}
@@ -275,7 +315,7 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 /* =====================================================================
    NB-SECTION: trust   -> assets/nb-trust.css   (editorial: foto + 3 kolommen + keurmerken)
    ===================================================================== */
-.nb-trust{background:var(--nb-bg2);position:relative;z-index:6;margin-top:-56px;border-radius:56px 56px 0 0;overflow:hidden}
+.nb-trust{background:var(--nb-bg2);position:relative;z-index:8;margin-top:-56px;border-radius:56px 56px 0 0;overflow:hidden}
 .nb-trust__photo{position:relative;height:clamp(460px,64vh,680px);overflow:hidden;background:var(--nb-green)}
 .nb-trust__photo img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
 .nb-trust__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,38,27,.78) 0%,rgba(14,38,27,.35) 55%,rgba(14,38,27,.05) 100%)}
@@ -307,14 +347,14 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 /* =====================================================================
    NB-SECTION: reviews   -> assets/nb-reviews.css   (slider, Judge.me-ready, leeg = verborgen)
    ===================================================================== */
-.nb-reviews{background:var(--nb-mint);padding:clamp(70px,8vw,120px) 0 clamp(60px,7vw,100px);position:relative;z-index:7;margin-top:-56px;border-radius:56px 56px 0 0;overflow:hidden}
+.nb-reviews{background:var(--nb-bg);padding:clamp(70px,8vw,120px) 0 clamp(60px,7vw,100px);position:relative;z-index:7;margin-top:-56px;border-radius:56px 56px 0 0;overflow:hidden}
 .nb-reviews[hidden]{display:none}
 .nb-reviews__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(28px,4vw,48px)}
 .nb-reviews__head .nb-h2{margin-top:14px}
 .nb-reviews__arrows{display:flex;gap:10px;flex:none}
 .nb-reviews__arrow{width:54px;height:54px;border-radius:50%;border:2px solid var(--nb-green);background:transparent;display:grid;place-items:center;font-size:22px;transition:background .25s,color .25s}
 .nb-reviews__arrow:hover{background:var(--nb-green);color:var(--nb-cream)}
-.nb-reviews__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px var(--nb-pad) 8px;cursor:grab;-webkit-overflow-scrolling:touch}
+.nb-reviews__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--nb-pad);scrollbar-width:none;padding:6px var(--nb-pad) 8px;cursor:grab;-webkit-overflow-scrolling:touch}
 .nb-reviews__track::-webkit-scrollbar{display:none}
 .nb-reviews__track.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .nb-reviews__track::before{content:"";flex:0 0 max(0px,calc((100vw - var(--nb-max))/2 - var(--nb-pad)))}
@@ -340,7 +380,7 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 /* =====================================================================
    NB-SECTION: subscription   -> assets/nb-subscription.css
    ===================================================================== */
-.nb-sub{background:var(--nb-bg);padding:clamp(60px,8vw,110px) 0;position:relative;z-index:8;margin-top:-56px;border-radius:56px 56px 0 0}
+.nb-sub{background:var(--nb-bg);padding:clamp(48px,6vw,84px) 0;position:relative;z-index:9;margin-top:-56px;border-radius:56px 56px 0 0}
 .nb-sub__card{background:var(--nb-sub-card);color:var(--nb-cream);border-radius:56px;padding:clamp(34px,5vw,80px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center;overflow:hidden;position:relative}
 .nb-sub .nb-eyebrow{color:var(--nb-amber)}
 .nb-sub__card .nb-h2{margin:16px 0 18px}
@@ -389,10 +429,34 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
   .nb-sub__badge{right:2%}
 }
 
+/* v9: abonnement compacter ("groot blok, iets kleiner"): minder padding/hoogte, kleinere ring + fles, stappen strakker. Inhoud ongewijzigd. */
+.nb-sub__card{padding:clamp(28px,3.4vw,50px) clamp(28px,4vw,60px);gap:clamp(20px,3vw,44px) clamp(24px,4vw,60px);grid-template-columns:1.3fr .7fr}
+.nb-sub__card .nb-h2{margin:12px 0 12px;font-size:clamp(1.6rem,2.5vw,2.2rem)}
+.nb-sub__card .nb-lead{font-size:clamp(.95rem,1.1vw,1.05rem);max-width:46ch}
+.nb-sub__price{margin:18px 0 18px;padding:12px 18px;border-radius:20px}
+.nb-sub__now{font-size:clamp(1.9rem,3vw,2.5rem)}
+.nb-sub__fine{margin-top:12px;font-size:12.5px}
+.nb-sub__ring{max-width:290px}
+.nb-sub__badge{width:clamp(70px,6.4vw,92px);box-shadow:0 0 0 5px rgba(255,102,2,.25)}
+.nb-sub__badge b{font-size:clamp(1.3rem,2.2vw,1.85rem)}
+.nb-sub__badge span{font-size:clamp(.62rem,.8vw,.78rem)}
+.nb-sub__day{font-size:13px;padding:6px 14px}
+.nb-sub__steps{margin-top:0;padding-top:clamp(18px,2vw,24px)}
+.nb-sub__steps h3{font-size:1.05rem;margin-bottom:14px}
+.nb-sub__steps ol{gap:clamp(14px,2.4vw,36px)}
+.nb-sub__steps li{font-size:14px;gap:12px;line-height:1.4}
+.nb-sub__steps li::before{width:30px;height:30px;font-size:14px}
+.nb-sub__steps li b{font-size:15px}
+@media (max-width:899px){
+  .nb-sub__card{grid-template-columns:1fr}
+  .nb-sub__ring{max-width:230px}
+  .nb-sub__steps ol{gap:12px}
+}
+
 /* =====================================================================
    NB-SECTION: story   -> assets/nb-story.css   (v8: Ons verhaal, rustig 2-koloms blok: foto links, tekstkaart rechts, gelijke hoogte, verticaal gecentreerd)
    ===================================================================== */
-.nb-story{background:var(--nb-mint);position:relative;z-index:9;margin-top:-56px;border-radius:56px 56px 0 0;padding:clamp(60px,8vw,110px) 0 clamp(80px,9vw,130px)}
+.nb-story{background:var(--nb-mint);position:relative;z-index:6;margin-top:-56px;border-radius:56px 56px 0 0;padding:clamp(60px,8vw,110px) 0 clamp(80px,9vw,130px)}
 .nb-story__in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,2.4vw,32px);align-items:stretch}
 .nb-story__photo{position:relative;min-width:0;border-radius:56px;overflow:hidden;background:var(--nb-surface)}
 /* foto vult de rij (= hoogte van de tekstkaart), geen eigen verhouding: kaart en foto zijn dus altijd even hoog */
@@ -438,60 +502,216 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 .nb-root .nb-step h3,.nb-root .nb-story__card h2{font-weight:900}
 
 /* =====================================================================
-   THEMA: donker  (.nb-root[data-nb-theme="dark"]) - kleurtokens + component-overrides.
-   Balans: hero, linten, UGC, routine, reviews = donker; range, Over-ons-tekstband, abonnement-kaart en FAQ-kaarten = licht.
-   In Shopify: section-setting "Kleurschema: licht / donker" zet dit attribuut op .nb-root. Header/footer (THEME-ONLY) blijven licht.
+   THEMA: donker v9  (.nb-root[data-nb-theme="dark"]) = EIGEN ONTWERP, niet de lichte pagina in andere kleuren.
+   Richting (Loom 4 dec, Elvou/Waterdrop): donkergroen redactioneel. Grote, strakke typografie (Montserrat 600/700, negatieve tracking),
+   full-bleed vlakken, scheiding met haarlijnen i.p.v. afgeronde kaarten, rechthoekige knoppen, andere hero-compositie (foto links, onaangesneden),
+   1 rustige tekstband (nb-dark-ticker). Uitzondering: abonnement = lichte creme kaart (klant: duidelijker).
+   In Shopify: section-setting "Kleurschema" zet data-nb-theme="dark" op .nb-root; CSS per sectie staat hieronder gegroepeerd.
    ===================================================================== */
 .nb-root[data-nb-theme="dark"]{
-  --nb-ink:#F7F3E9; --nb-bg:#0F2C19; --nb-bg2:#12321F; --nb-mint:#173B2A; --nb-surface:#1E4A33; --nb-faq-item:#F7F3E9; --nb-faq-open:#E9EEE3;
-  --nb-muted:#C9D3C6; --nb-sage-d:#A3C48F; --nb-eyebrow:#81AD66; --nb-line:rgba(247,243,233,.14); --nb-sub-card:#F7F3E9;
+  --nb-ink:#F7F3E9; --nb-bg:#0E2A18; --nb-bg2:#0E2A18; --nb-mint:#0E2A18; --nb-surface:#133420; --nb-faq-item:transparent;
+  --nb-muted:#B7C7BA; --nb-sage-d:#A3C48F; --nb-eyebrow:#FFB254; --nb-line:rgba(247,243,233,.16); --nb-sub-card:#F7F3E9;
+  --nb-dk:#0E2A18; background:var(--nb-dk);
 }
-[data-nb-theme="dark"] .nb-btn{background:var(--nb-cream);border-color:var(--nb-cream);color:#173B2A}
-[data-nb-theme="dark"] .nb-btn:hover{box-shadow:0 12px 28px -12px rgba(0,0,0,.7)}
-[data-nb-theme="dark"] .nb-btn--ghost{background:transparent;color:var(--nb-cream)}
-[data-nb-theme="dark"] .nb-btn--ghost:hover{background:var(--nb-cream);color:#173B2A}
-[data-nb-theme="dark"] .nb-btn--orange{background:var(--nb-orange);border-color:var(--nb-orange);color:#173B2A}
-[data-nb-theme="dark"] .nb-hero{background:linear-gradient(100deg,#0F2C19 0%,#123420 60%,#173B2A 100%)}
-[data-nb-theme="dark"] .nb-hero__facts .nb-ico{background:var(--nb-sage);color:#0F2C19}
-[data-nb-theme="dark"] .nb-marquee__row--a{background:#1E4A33;box-shadow:0 0 0 1px rgba(247,243,233,.4),0 14px 28px -12px rgba(0,0,0,.6)}
-[data-nb-theme="dark"] .nb-ugc__arrow,[data-nb-theme="dark"] .nb-reviews__arrow{border-color:var(--nb-cream)}
-[data-nb-theme="dark"] .nb-ugc__arrow:hover:not(:disabled),[data-nb-theme="dark"] .nb-reviews__arrow:hover{background:var(--nb-cream);color:#173B2A}
-[data-nb-theme="dark"] .nb-widget span{color:#53734D}
-/* v8: Zo werkt het = groene kaart op LICHTE achtergrond (zie groep range/routine/trust hierboven); kaart-tekst blijft crème */
-[data-nb-theme="dark"] .nb-routine__card{color:var(--nb-cream)}
-[data-nb-theme="dark"] .nb-routine__card .nb-btn{background:var(--nb-orange);border-color:var(--nb-orange);color:#173B2A}
-/* v8: Ons verhaal in donker = donkergroene band, crème kaart (licht accent, zelfde idee als de abonnement-kaart) */
-[data-nb-theme="dark"] .nb-story{background:#F7F3E9}
-[data-nb-theme="dark"] .nb-story__card{background:#173B2A;color:#F7F3E9;--nb-ink:#F7F3E9;--nb-muted:#D9E3D2}
-[data-nb-theme="dark"] .nb-story__card h2,[data-nb-theme="dark"] .nb-story__card .nb-story__sign{color:#F7F3E9}
-[data-nb-theme="dark"] .nb-story__card p{color:#D9E3D2}
-[data-nb-theme="dark"] .nb-story__card .nb-btn{background:#F7F3E9;border-color:#F7F3E9;color:#173B2A}
-[data-nb-theme="dark"] .nb-reviews__dots button{background:rgba(247,243,233,.3)}
-[data-nb-theme="dark"] .nb-reviews__dots button.is-on{background:var(--nb-orange)}
-[data-nb-theme="dark"] .nb-rev__stars{color:var(--nb-amber)}
-[data-nb-theme="dark"] .nb-rev--placeholder{background:rgba(247,243,233,.04);border-color:rgba(247,243,233,.3)}
-/* LICHT MOMENT 1: range (originele pastelkaarten op creme) */
-[data-nb-theme="dark"] .nb-range,[data-nb-theme="dark"] .nb-routine,[data-nb-theme="dark"] .nb-trust{--nb-ink:#173B2A;--nb-muted:#4C5E51;--nb-sage-d:#53734D;--nb-eyebrow:#215B32;--nb-line:rgba(23,59,42,.22);color:#173B2A;background:#F7F3E9}
-[data-nb-theme="dark"] .nb-trust__photo{background:#173B2A}
-/* LICHT MOMENT 2: Over-ons tekstkolommen + keurmerken op creme onder de fjordfoto (zelfde band, groene keurmerken) */
-/* LICHT MOMENT 3: abonnement-kaart creme met oranje gloed */
-[data-nb-theme="dark"] .nb-sub__card{color:#173B2A;box-shadow:inset 0 0 0 1.5px rgba(255,102,2,.6),0 0 90px -20px rgba(255,102,2,.5)}
-[data-nb-theme="dark"] .nb-sub .nb-eyebrow{color:#B84600}
-[data-nb-theme="dark"] .nb-sub__card .nb-lead,[data-nb-theme="dark"] .nb-sub__per,[data-nb-theme="dark"] .nb-sub__steps li{color:#3C5646}
-[data-nb-theme="dark"] .nb-sub__fine{color:#4C5E51}
-[data-nb-theme="dark"] .nb-sub__was{color:#5E7164}
-[data-nb-theme="dark"] .nb-sub__now{color:#E35A00}
-[data-nb-theme="dark"] .nb-sub__price{border-color:rgba(23,59,42,.28)}
-[data-nb-theme="dark"] .nb-sub__ring line{stroke:rgba(23,59,42,.16)}
-[data-nb-theme="dark"] .nb-sub__ring line.is-on{stroke:var(--nb-orange)}
-[data-nb-theme="dark"] .nb-sub__day{background:#173B2A;color:#F7F3E9}
-[data-nb-theme="dark"] .nb-sub__steps{border-top-color:rgba(23,59,42,.2)}
-[data-nb-theme="dark"] .nb-sub__steps li b{color:#173B2A}
-/* LICHT MOMENT 4: FAQ-kaarten creme op donkere pagina */
-[data-nb-theme="dark"] .nb-faq__item{color:#173B2A}
-[data-nb-theme="dark"] .nb-faq__a p{color:#4C5E51}
-[data-nb-theme="dark"] .nb-faq__plus{background:#173B2A;color:var(--nb-cream)}
-[data-nb-theme="dark"] .nb-faq__item.is-open .nb-faq__plus{background:var(--nb-orange);color:#173B2A}
+/* core: typografie + eyebrow + knoppen */
+.nb-root[data-nb-theme="dark"] :is(h1,h2,h3,h4){font-weight:700}
+.nb-root[data-nb-theme="dark"] .nb-h2{font-size:clamp(2.2rem,4.3vw,4rem);font-weight:700;line-height:1.02;letter-spacing:-.04em}
+.nb-root[data-nb-theme="dark"] .nb-lead{color:var(--nb-muted)}
+.nb-root[data-nb-theme="dark"] .nb-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;color:var(--nb-amber)}
+.nb-root[data-nb-theme="dark"] .nb-eyebrow::before{width:34px;height:1px;border-radius:0;background:currentColor}
+.nb-root[data-nb-theme="dark"] .nb-btn{border-radius:3px;border-width:1px;background:var(--nb-cream);border-color:var(--nb-cream);color:var(--nb-dk);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 6px 6px 22px;gap:18px}
+.nb-root[data-nb-theme="dark"] .nb-btn__dot{border-radius:2px;width:38px;height:38px;background:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-btn:hover{transform:none;box-shadow:none;background:#fff}
+.nb-root[data-nb-theme="dark"] .nb-btn:hover .nb-btn__dot{transform:translateX(3px)}
+.nb-root[data-nb-theme="dark"] .nb-btn--ghost{background:transparent;color:var(--nb-cream);border-color:rgba(247,243,233,.5);padding:15px 22px}
+.nb-root[data-nb-theme="dark"] .nb-btn--ghost:hover{background:var(--nb-cream);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-btn--orange{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-btn--orange .nb-btn__dot{background:var(--nb-dk);color:var(--nb-cream)}
+.nb-root[data-nb-theme="dark"] .nb-btn--orange:hover{background:#ff7a26}
+
+/* hero: andere compositie. Foto LINKS tegen de rand, rechte hoeken, geen fade, exact 1800:1395 (niets afgesneden); tekst rechts, groter */
+.nb-root[data-nb-theme="dark"] .nb-hero{background:var(--nb-dk);border-radius:0}
+.nb-root[data-nb-theme="dark"] .nb-hero__bg{left:0;right:auto;-webkit-mask-image:none;mask-image:none}
+.nb-root[data-nb-theme="dark"] .nb-hero__in{max-width:none;margin:0;padding:0 var(--nb-pad) 0 calc(var(--pw) + clamp(36px,4.4vw,84px))}
+.nb-root[data-nb-theme="dark"] .nb-hero__copy{max-width:540px;padding:0}
+.nb-root[data-nb-theme="dark"] .nb-hero h1{font-size:clamp(2.3rem,4.1vw,4.4rem);font-weight:700;line-height:1;letter-spacing:-.045em}
+.nb-root[data-nb-theme="dark"] .nb-hero h1 em{color:var(--nb-orange)}
+.nb-root[data-nb-theme="dark"] .nb-hero h1 em::after{display:none}
+.nb-root[data-nb-theme="dark"] .nb-hero__sub{color:var(--nb-muted);font-size:clamp(.98rem,1.1vw,1.1rem);margin-top:26px}
+.nb-root[data-nb-theme="dark"] .nb-hero__sub strong{color:var(--nb-cream)}
+.nb-root[data-nb-theme="dark"] .nb-hero__cta{margin-top:34px}
+.nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn{font-size:12.5px;padding-left:20px}
+.nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn--ghost{padding:15px 20px}
+.nb-root[data-nb-theme="dark"] .nb-hero__facts{display:block;margin-top:38px;font-weight:600;max-width:420px}
+.nb-root[data-nb-theme="dark"] .nb-hero__facts li{padding:12px 0;border-top:1px solid var(--nb-line);gap:12px}
+.nb-root[data-nb-theme="dark"] .nb-hero__facts li:last-child{border-bottom:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-hero__facts .nb-ico{background:none;padding:0;width:18px;height:18px;color:var(--nb-orange);stroke-width:2.4}
+@media (max-width:899px){
+  .nb-root[data-nb-theme="dark"] .nb-hero{border-radius:0}
+  .nb-root[data-nb-theme="dark"] .nb-hero__bg{order:0}
+  .nb-root[data-nb-theme="dark"] .nb-hero__in{order:1;padding:28px var(--nb-pad) 34px}
+  .nb-root[data-nb-theme="dark"] .nb-hero h1{font-size:clamp(2.2rem,10vw,2.9rem)}
+  .nb-root[data-nb-theme="dark"] .nb-hero__sub{display:block;margin-top:16px;font-size:.98rem}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta{margin-top:22px;flex-direction:column;flex-wrap:nowrap;gap:10px}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn{justify-content:space-between;width:100%}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn--ghost{justify-content:center}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn{font-size:11.5px;letter-spacing:.06em;padding:5px 5px 5px 14px;gap:10px}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn--ghost{padding:13px 14px}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn__dot{width:32px;height:32px}
+}
+
+/* ugc: zelfde muur en werking, andere vorm: rechte rij, rechte hoeken, geen stagger, vierkante pijlknoppen */
+.nb-root[data-nb-theme="dark"] .nb-ugc{background:var(--nb-dk);border-radius:0;margin-top:0;padding-top:clamp(70px,8vw,120px)}
+.nb-root[data-nb-theme="dark"] .nb-ugc__head{align-items:flex-end}
+.nb-root[data-nb-theme="dark"] .nb-ugc__head .nb-h2{max-width:14em}
+.nb-root[data-nb-theme="dark"] .nb-vid{border-radius:4px}
+.nb-root[data-nb-theme="dark"] .nb-vid:nth-child(even){margin-top:0}
+.nb-root[data-nb-theme="dark"] .nb-vid:hover{transform:translateY(-4px);box-shadow:0 30px 50px -26px rgba(0,0,0,.7)}
+.nb-root[data-nb-theme="dark"] .nb-vid__prod{border-radius:2px}
+.nb-root[data-nb-theme="dark"] .nb-vid__mute{border-radius:3px}
+.nb-root[data-nb-theme="dark"] .nb-ugc__arrow,.nb-root[data-nb-theme="dark"] .nb-reviews__arrow{border-radius:3px;border:1px solid rgba(247,243,233,.4);width:50px;height:50px}
+.nb-root[data-nb-theme="dark"] .nb-ugc__arrow:hover:not(:disabled),.nb-root[data-nb-theme="dark"] .nb-reviews__arrow:hover{background:var(--nb-cream);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-ugc__note{color:var(--nb-muted);font-weight:600}
+.nb-root[data-nb-theme="dark"] .nb-ugc__note svg{color:var(--nb-orange)}
+.nb-root[data-nb-theme="dark"] .nb-lightbox__stage{border-radius:6px}
+
+/* range: geen pastelkaarten maar een raster met haarlijnen; fles staat IN het vak op een zachte gloed van de etiketkleur */
+.nb-root[data-nb-theme="dark"] .nb-range{background:var(--nb-dk);border-radius:0;margin-top:0;border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-range__head{max-width:none;display:grid;grid-template-columns:1.1fr .9fr;column-gap:clamp(30px,6vw,100px);align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.nb-root[data-nb-theme="dark"] .nb-range__head .nb-eyebrow{grid-column:1/-1}
+.nb-root[data-nb-theme="dark"] .nb-range__head .nb-h2{margin:18px 0 0}
+.nb-root[data-nb-theme="dark"] .nb-range__head .nb-lead{margin:0 0 6px}
+.nb-root[data-nb-theme="dark"] .nb-range__grid{gap:0;border-top:1px solid var(--nb-line);border-left:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-card{background:transparent;border-radius:0;border-right:1px solid var(--nb-line);border-bottom:1px solid var(--nb-line);padding:0 26px 26px;min-height:0;overflow:hidden;transition:background .4s}
+.nb-root[data-nb-theme="dark"] .nb-card:hover{box-shadow:none;background:rgba(247,243,233,.035)}
+.nb-root[data-nb-theme="dark"] .nb-card__media{margin:0 -26px 18px;height:300px;padding-top:26px;background:radial-gradient(52% 48% at 50% 58%,color-mix(in srgb,var(--tint) 34%,transparent),transparent 72%)}
+.nb-root[data-nb-theme="dark"] .nb-card__media img{height:92%}
+.nb-root[data-nb-theme="dark"] .nb-card__media img.is-fruit{height:90%;margin-bottom:0}
+.nb-root[data-nb-theme="dark"] .nb-card__media--pack img{height:84%}
+.nb-root[data-nb-theme="dark"] .nb-card__shadow{background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+.nb-root[data-nb-theme="dark"] .nb-card__badge{border-radius:2px;background:var(--nb-orange);color:var(--nb-dk);top:18px;left:18px}
+.nb-root[data-nb-theme="dark"] .nb-card__label{color:var(--nb-sage);letter-spacing:.16em;font-weight:600}
+.nb-root[data-nb-theme="dark"] .nb-card__name{font-size:1.45rem;font-weight:700;letter-spacing:-.025em}
+.nb-root[data-nb-theme="dark"] .nb-card__foot{border-top:1px solid var(--nb-line);margin-top:auto;padding-top:16px}
+.nb-root[data-nb-theme="dark"] .nb-card__price{font-weight:600}
+.nb-root[data-nb-theme="dark"] .nb-card__go{border-radius:3px;background:transparent;border:1px solid rgba(247,243,233,.4);color:var(--nb-cream);width:42px;height:42px}
+.nb-root[data-nb-theme="dark"] .nb-card:hover .nb-card__go{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk);transform:none}
+.nb-root[data-nb-theme="dark"] .nb-card__link::after{inset:0;border-radius:0}
+.nb-root[data-nb-theme="dark"] .nb-card--cta{background:var(--nb-cream);color:var(--nb-dk);padding:34px 28px 26px;min-height:0}
+.nb-root[data-nb-theme="dark"] .nb-card--cta h3{font-size:clamp(1.8rem,2.4vw,2.4rem);letter-spacing:-.035em}
+.nb-root[data-nb-theme="dark"] .nb-card--cta p{color:#3C5646}
+.nb-root[data-nb-theme="dark"] .nb-card--cta .nb-card__foot{border-top-color:rgba(14,42,24,.15)}
+.nb-root[data-nb-theme="dark"] .nb-card--cta .nb-card__go{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-card--cta:hover{background:#fff}
+@media (max-width:820px){
+  .nb-root[data-nb-theme="dark"] .nb-range{border-radius:0;margin-top:0}
+  .nb-root[data-nb-theme="dark"] .nb-range__head{grid-template-columns:1fr;margin-bottom:28px}
+  .nb-root[data-nb-theme="dark"] .nb-range__head .nb-lead{margin-top:14px}
+  .nb-root[data-nb-theme="dark"] .nb-range__grid{border:0;gap:12px;padding:0 var(--nb-pad) 8px;margin:0 calc(var(--nb-pad)*-1)}
+  .nb-root[data-nb-theme="dark"] .nb-card{border:1px solid var(--nb-line);flex-basis:72vw}
+}
+
+/* routine (Zo werkt het): geen groene kaart, full-bleed met haarlijn; groot omlijnd stapnummer vult de tekstkolom. Pin/scrub ongewijzigd */
+.nb-root[data-nb-theme="dark"] .nb-routine{background:var(--nb-dk);color:var(--nb-cream);border-radius:0;margin-top:0;border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-routine__card{background:transparent;border-radius:0;--rc-px:0px;overflow:visible}
+.nb-root[data-nb-theme="dark"] .nb-routine__intro p{color:var(--nb-muted)}
+.nb-root[data-nb-theme="dark"] .nb-routine__prog i{height:2px;border-radius:0;width:56px}
+.nb-root[data-nb-theme="dark"] .nb-step__num{font-size:clamp(4.4rem,8vw,7.6rem);font-weight:700;line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px rgba(247,243,233,.42)}
+.nb-root[data-nb-theme="dark"] .nb-step__num::after{display:none}
+.nb-root[data-nb-theme="dark"] .nb-step h3{text-transform:none;font-weight:700;letter-spacing:-.04em;font-size:clamp(2.4rem,4.2vw,4rem);margin:22px 0 16px}
+.nb-root[data-nb-theme="dark"] .nb-step p{color:var(--nb-muted)}
+.nb-root[data-nb-theme="dark"] .nb-step__fig,.nb-root[data-nb-theme="dark"] .nb-step__fig .nb-step__img{border-radius:4px}
+.nb-root[data-nb-theme="dark"] .nb-widget{border-radius:4px;left:-28px}
+.nb-root[data-nb-theme="dark"] .nb-routine__card .nb-btn{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-routine.is-pin .nb-routine__stack{height:min(470px,calc(100svh - 350px))}
+@media (min-width:900px){.nb-root[data-nb-theme="dark"] .nb-step{grid-template-columns:1.1fr .9fr} .nb-root[data-nb-theme="dark"] .nb-step__fig{justify-self:center;margin-inline:auto}}
+@media (max-width:899px){
+  .nb-root[data-nb-theme="dark"] .nb-routine{border-radius:0;margin-top:0}
+  .nb-root[data-nb-theme="dark"] .nb-routine__card{padding:40px 0;border-radius:0}
+  .nb-root[data-nb-theme="dark"] .nb-step__num{font-size:4.2rem}
+  .nb-root[data-nb-theme="dark"] .nb-step h3{font-size:2.4rem}
+}
+
+/* story (Ons verhaal): full-bleed 50/50, foto tegen de linkerrand, tekst op donkergroen, grote kop */
+.nb-root[data-nb-theme="dark"] .nb-story{background:var(--nb-dk);border-radius:0;margin-top:0;padding:0;border-top:1px solid var(--nb-line);border-bottom:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-story__in{max-width:none;padding:0;grid-template-columns:1fr 1fr;gap:0}
+.nb-root[data-nb-theme="dark"] .nb-story__photo{border-radius:0;min-height:clamp(520px,44vw,700px)}
+.nb-root[data-nb-theme="dark"] .nb-story__card{background:transparent;color:var(--nb-cream);border-radius:0;padding:clamp(40px,6vw,110px);--nb-ink:#F7F3E9;--nb-muted:#B7C7BA}
+.nb-root[data-nb-theme="dark"] .nb-story__card h2{color:var(--nb-cream);text-transform:none;font-weight:700;letter-spacing:-.04em;font-size:clamp(2.4rem,4.4vw,4.2rem);line-height:1;margin-bottom:28px}
+.nb-root[data-nb-theme="dark"] .nb-story__card p{color:var(--nb-muted);max-width:34em}
+.nb-root[data-nb-theme="dark"] .nb-story__card .nb-story__sign{color:var(--nb-cream);padding-top:20px;border-top:1px solid var(--nb-line);margin-top:28px}
+.nb-root[data-nb-theme="dark"] .nb-story__card .nb-btn{background:var(--nb-cream);border-color:var(--nb-cream);color:var(--nb-dk)}
+@media (max-width:899px){
+  .nb-root[data-nb-theme="dark"] .nb-story{border-radius:0;margin-top:0}
+  .nb-root[data-nb-theme="dark"] .nb-story__in{grid-template-columns:1fr}
+  .nb-root[data-nb-theme="dark"] .nb-story__photo{border-radius:0;aspect-ratio:4/3;min-height:0}
+  .nb-root[data-nb-theme="dark"] .nb-story__card{border-radius:0;padding:36px var(--nb-pad) 48px}
+}
+
+/* reviews: geen kaarten maar citaten tussen verticale haarlijnen, groot aanhalingsteken; slider/placeholders ongewijzigd */
+.nb-root[data-nb-theme="dark"] .nb-reviews{background:var(--nb-dk);border-radius:0;margin-top:0}
+.nb-root[data-nb-theme="dark"] .nb-rev{background:transparent;border-radius:0;border-left:1px solid var(--nb-line);padding:6px 40px 6px 32px;min-height:250px}
+.nb-root[data-nb-theme="dark"] .nb-rev--placeholder{background:transparent;border:0;border-left:1px dashed rgba(247,243,233,.32)}
+.nb-root[data-nb-theme="dark"] .nb-rev__quote{font-size:1.3rem;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+.nb-root[data-nb-theme="dark"] .nb-rev__quote::before{content:"\201C";display:block;font-size:4.2rem;line-height:.7;height:.5em;color:var(--nb-orange);font-weight:700}
+.nb-root[data-nb-theme="dark"] .nb-rev--placeholder .nb-rev__quote{color:var(--nb-muted)}
+.nb-root[data-nb-theme="dark"] .nb-rev__stars{color:var(--nb-amber);font-size:16px}
+.nb-root[data-nb-theme="dark"] .nb-rev__av{border-radius:2px;background:transparent;border:1px solid var(--nb-line);color:var(--nb-cream)}
+.nb-root[data-nb-theme="dark"] .nb-reviews__dots button{height:2px;width:28px;border-radius:0;background:rgba(247,243,233,.3)}
+.nb-root[data-nb-theme="dark"] .nb-reviews__dots button.is-on{width:56px;background:var(--nb-orange)}
+@media (max-width:899px){.nb-root[data-nb-theme="dark"] .nb-reviews{border-radius:0;margin-top:0} .nb-root[data-nb-theme="dark"] .nb-rev{padding:4px 20px;min-height:220px}}
+
+/* trust (Gemaakt in Zweden): fjordfoto full-bleed die in de pagina overloopt, enorme kop, creme keurmerken (/nordic-boost-6sjais/homepage/assets/marks/dark/) */
+.nb-root[data-nb-theme="dark"] .nb-trust{background:var(--nb-dk);border-radius:0;margin-top:0;overflow:hidden}
+.nb-root[data-nb-theme="dark"] .nb-trust__photo{height:clamp(520px,70vh,760px);background:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-trust__photo::after{background:linear-gradient(0deg,#0E2A18 0%,rgba(14,42,24,.55) 38%,rgba(14,42,24,.05) 75%)}
+.nb-root[data-nb-theme="dark"] .nb-trust__cap .nb-h2{font-size:clamp(2.6rem,6.2vw,6.2rem);max-width:11em;letter-spacing:-.05em;line-height:.98}
+.nb-root[data-nb-theme="dark"] .nb-trust__cols{border-top:1px solid var(--nb-line);padding-top:clamp(34px,4vw,56px)}
+.nb-root[data-nb-theme="dark"] .nb-trust__no{color:var(--nb-orange)}
+.nb-root[data-nb-theme="dark"] .nb-trust__col h3{letter-spacing:-.025em}
+.nb-root[data-nb-theme="dark"] .nb-trust__marks ul{gap:clamp(22px,4vw,56px)}
+.nb-root[data-nb-theme="dark"] .nb-trust__marks li{width:clamp(88px,8.5vw,120px);height:clamp(88px,8.5vw,120px)}
+@media (max-width:899px){
+  .nb-root[data-nb-theme="dark"] .nb-trust{border-radius:0;margin-top:0}
+  .nb-root[data-nb-theme="dark"] .nb-trust__photo::after{background:linear-gradient(0deg,#0E2A18 0%,rgba(14,42,24,.4) 55%,transparent)}
+  .nb-root[data-nb-theme="dark"] .nb-trust__marks ul{gap:14px} .nb-root[data-nb-theme="dark"] .nb-trust__marks li{width:calc((100% - 42px)/4);height:auto}
+}
+
+/* abonnement: blijft een LICHTE creme kaart (klant: duidelijker), wel in de donkere vormtaal: rechte hoeken, haarlijnen */
+.nb-root[data-nb-theme="dark"] .nb-sub{background:var(--nb-dk);border-radius:0;margin-top:0;border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-sub__card{color:var(--nb-dk);border-radius:6px;box-shadow:none}
+.nb-root[data-nb-theme="dark"] .nb-sub .nb-eyebrow{color:#B84600}
+.nb-root[data-nb-theme="dark"] .nb-sub__card .nb-h2{letter-spacing:-.04em;font-size:clamp(1.8rem,2.8vw,2.6rem)}
+.nb-root[data-nb-theme="dark"] .nb-sub__card .nb-lead,.nb-root[data-nb-theme="dark"] .nb-sub__per,.nb-root[data-nb-theme="dark"] .nb-sub__steps li{color:#3C5646}
+.nb-root[data-nb-theme="dark"] .nb-sub__fine{color:#4C5E51}
+.nb-root[data-nb-theme="dark"] .nb-sub__was{color:#5E7164}
+.nb-root[data-nb-theme="dark"] .nb-sub__now{color:#E35A00}
+.nb-root[data-nb-theme="dark"] .nb-sub__price{border-color:rgba(14,42,24,.25);border-radius:3px}
+.nb-root[data-nb-theme="dark"] .nb-sub__ring line{stroke:rgba(14,42,24,.16)}
+.nb-root[data-nb-theme="dark"] .nb-sub__ring line.is-on{stroke:var(--nb-orange)}
+.nb-root[data-nb-theme="dark"] .nb-sub__day{background:var(--nb-dk);color:var(--nb-cream);border-radius:3px}
+.nb-root[data-nb-theme="dark"] .nb-sub__steps{border-top-color:rgba(14,42,24,.18)}
+.nb-root[data-nb-theme="dark"] .nb-sub__steps li b{color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-sub__steps li::before{border-radius:2px;background:var(--nb-dk);color:var(--nb-cream)}
+.nb-root[data-nb-theme="dark"] .nb-sub__badge{box-shadow:none}
+@media (max-width:899px){.nb-root[data-nb-theme="dark"] .nb-sub{border-radius:0;margin-top:0} .nb-root[data-nb-theme="dark"] .nb-sub__card{border-radius:6px}}
+
+/* faq: geen kaarten maar een lijst met haarlijnen, grotere vragen, vierkant plusje */
+.nb-root[data-nb-theme="dark"] .nb-faq{background:var(--nb-dk);border-radius:0;margin-top:0;border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-faq__list{gap:0;border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-faq__item,.nb-root[data-nb-theme="dark"] .nb-faq__item.is-open{background:transparent;border-radius:0;border-bottom:1px solid var(--nb-line);color:var(--nb-cream)}
+.nb-root[data-nb-theme="dark"] .nb-faq__q{padding:24px 0;font-size:clamp(1.05rem,1.4vw,1.3rem);font-weight:600;letter-spacing:-.015em}
+.nb-root[data-nb-theme="dark"] .nb-faq__plus{border-radius:2px;background:transparent;border:1px solid rgba(247,243,233,.4);color:var(--nb-cream)}
+.nb-root[data-nb-theme="dark"] .nb-faq__item.is-open .nb-faq__plus{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-faq__a p{padding:0 0 26px;color:var(--nb-muted)}
+@media (min-width:900px){.nb-root[data-nb-theme="dark"] .nb-faq__in>div:first-child{position:sticky;top:48px;align-self:start}}
+@media (max-width:899px){.nb-root[data-nb-theme="dark"] .nb-faq{border-radius:0;margin-top:0}}
+
+/* usp-bar: oranje band, in donker in de redactionele vorm (hoofdletters, haarlijnen tussen de items) */
+.nb-root[data-nb-theme="dark"] .nb-uspbar__list li{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+@media (min-width:900px){.nb-root[data-nb-theme="dark"] .nb-uspbar__list{justify-content:center;gap:0} .nb-root[data-nb-theme="dark"] .nb-uspbar__list li{padding:0 clamp(18px,2.6vw,40px);border-left:1px solid rgba(15,44,25,.3)} .nb-root[data-nb-theme="dark"] .nb-uspbar__list li:first-child{border-left:0}}
+@media (max-width:899px){.nb-root[data-nb-theme="dark"] .nb-uspbar__list li{font-size:11px;letter-spacing:.06em}}
+
 
 /* =====================================================================
    THEME-ONLY (prototype): replica van de huidige Dawn header + footer. NIET exporteren.
@@ -606,6 +826,10 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
   <symbol id="nb-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
   <symbol id="nb-i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/></symbol>
   <symbol id="nb-i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+  <!-- v9: lijniconen voor de USP-rij en USP-balk -->
+  <symbol id="nb-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="nb-i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="nb-i-repeat" viewBox="0 0 24 24"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.2L19.5 9M19.5 4.5V9H15M19.5 13a7.5 7.5 0 0 1-13 4.2L4.5 15M4.5 19.5V15H9"/></symbol>
 </svg>
 
 
@@ -671,17 +895,13 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 </section>
 <!-- /NB-SECTION -->
 
-<!-- NB-SECTION: marquee -->
-<section class="nb-marquee" data-nb-section="marquee" aria-label="Waarom Nordic Boost">
-  <!-- Loop: de groep staat bewust 2x in de markup (2e = aria-hidden kopie) voor de oneindige marquee -->
-  <div class="nb-marquee__row nb-marquee__row--a"><div class="nb-marquee__band" data-speed="-1">
-    <div class="nb-marquee__grp"><span>Gemaakt in Zweden</span><span>GMP &amp; HACCP gecertificeerd</span><span>Eén shot per dag</span><span>Inschenken. Drinken. Klaar.</span><span>Voor 23:59 besteld, morgen in huis</span><span>Abonnement altijd opzegbaar</span><span>Gratis verzending in NL</span></div>
-    <div class="nb-marquee__grp" aria-hidden="true"><span>Gemaakt in Zweden</span><span>GMP &amp; HACCP gecertificeerd</span><span>Eén shot per dag</span><span>Inschenken. Drinken. Klaar.</span><span>Voor 23:59 besteld, morgen in huis</span><span>Abonnement altijd opzegbaar</span><span>Gratis verzending in NL</span></div>
-  </div></div>
-  <div class="nb-marquee__row nb-marquee__row--b" aria-hidden="true"><div class="nb-marquee__band" data-speed="1">
-    <div class="nb-marquee__grp"><span>klein shot. groot gemak.</span><span>inschenken. drinken. klaar.</span><span>één shot per dag.</span><span>klein shot. groot gemak.</span><span>inschenken. drinken. klaar.</span><span>één shot per dag.</span></div>
-    <div class="nb-marquee__grp"><span>klein shot. groot gemak.</span><span>inschenken. drinken. klaar.</span><span>één shot per dag.</span><span>klein shot. groot gemak.</span><span>inschenken. drinken. klaar.</span><span>één shot per dag.</span></div>
-  </div></div>
+<!-- NB-SECTION: dark-ticker -->
+<section class="nb-ticker" data-nb-section="dark-ticker" aria-label="Inschenken. Drinken. Klaar. Eén shot per dag. Gemaakt in Zweden. Klein shot. Groot gemak.">
+  <!-- v9 donker: 1 rechte, rustige band (geen diagonalen, geen scroll-boost). De groep staat 2x in de markup voor de naadloze loop; tekst = bestaande merkzinnen. Shopify: blocks 'item' -->
+  <div class="nb-ticker__band" aria-hidden="true">
+    <div class="nb-ticker__grp"><span>Inschenken. Drinken. Klaar.</span><span>Eén shot per dag</span><span>Gemaakt in Zweden</span><span>Klein shot. Groot gemak.</span><span>Inschenken. Drinken. Klaar.</span><span>Eén shot per dag</span><span>Gemaakt in Zweden</span><span>Klein shot. Groot gemak.</span></div>
+    <div class="nb-ticker__grp"><span>Inschenken. Drinken. Klaar.</span><span>Eén shot per dag</span><span>Gemaakt in Zweden</span><span>Klein shot. Groot gemak.</span><span>Inschenken. Drinken. Klaar.</span><span>Eén shot per dag</span><span>Gemaakt in Zweden</span><span>Klein shot. Groot gemak.</span></div>
+  </div>
 </section>
 <!-- /NB-SECTION -->
 
@@ -737,7 +957,7 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
     <div class="nb-routine__stack" data-stack>
       <!-- stap 1 -->
       <article class="nb-step" data-step="0">
-        <div class="nb-step__txt"><div class="nb-step__num">01</div><h3>Inschen&shy;ken.</h3><p>Schenk je dagelijkse shot in het oranje maatcupje. Meer is het niet.</p></div>
+        <div class="nb-step__txt"><div class="nb-step__num">01</div><h3>Inschen&shy;ken.</h3><p>Schenk je dagelijkse shot in het oranje maatcupje. Meer is het niet.</p><a class="nb-btn nb-btn--orange nb-step__cta" href="#nb-range">Kies jouw shot <span class="nb-btn__dot"><svg class="nb-ico"><use href="#nb-i-arrow"/></svg></span></a></div>
         <figure class="nb-step__fig">
           <div class="nb-step__img"><img src="/nordic-boost-6sjais/homepage/assets/stills/pour.webp" alt="Nordic Boost wordt ingeschonken in het maatcupje" loading="lazy" width="900" height="1600"></div>
           <div class="nb-widget"><div class="nb-cup"><span class="nb-stream"></span><img src="/nordic-boost-6sjais/homepage/assets/products/cup.webp" alt="" loading="lazy"></div><div><span>Het oranje maatcupje</span><b data-cup-pct>0%</b></div></div>
@@ -745,7 +965,7 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
       </article>
       <!-- stap 2 -->
       <article class="nb-step" data-step="1">
-        <div class="nb-step__txt"><div class="nb-step__num">02</div><h3>Drinken.</h3><p>Eén shot per dag. In de badkamer, in de keuken, onderweg. Op jouw moment.</p></div>
+        <div class="nb-step__txt"><div class="nb-step__num">02</div><h3>Drinken.</h3><p>Eén shot per dag. In de badkamer, in de keuken, onderweg. Op jouw moment.</p><a class="nb-btn nb-btn--orange nb-step__cta" href="#nb-range">Kies jouw shot <span class="nb-btn__dot"><svg class="nb-ico"><use href="#nb-i-arrow"/></svg></span></a></div>
         <figure class="nb-step__fig">
           <div class="nb-step__img"><img src="/nordic-boost-6sjais/homepage/assets/stills/drink.webp" alt="Een shot Nordic Boost drinken" loading="lazy" width="900" height="1600"></div>
           <div class="nb-widget"><span style="font-size:1.8rem;font-weight:700;letter-spacing:-.01em;color:var(--nb-orange);display:block;text-transform:none;line-height:1">1&times;</span><div><span>Per dag</span><b>1 shot</b></div></div>
@@ -753,7 +973,7 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
       </article>
       <!-- stap 3 -->
       <article class="nb-step" data-step="2">
-        <div class="nb-step__txt"><div class="nb-step__num">03</div><h3>Klaar.</h3><p>Fles dicht, dag door. Een fles gaat 20 tot 33 dagen mee.</p></div>
+        <div class="nb-step__txt"><div class="nb-step__num">03</div><h3>Klaar.</h3><p>Fles dicht, dag door. Een fles gaat 20 tot 33 dagen mee.</p><a class="nb-btn nb-btn--orange nb-step__cta" href="#nb-range">Kies jouw shot <span class="nb-btn__dot"><svg class="nb-ico"><use href="#nb-i-arrow"/></svg></span></a></div>
         <figure class="nb-step__fig">
           <div class="nb-step__img"><img src="/nordic-boost-6sjais/homepage/assets/photos/bureau.webp" alt="Aan het werk met een eiken bureau, de dag kan beginnen" loading="lazy" width="900" height="1125"></div>
           <div class="nb-widget"><div class="nb-ring"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34"/></svg><em data-days>0</em></div><div><span>Een fles gaat</span><b style="font-size:1.15rem">20 tot 33 dagen</b></div></div>
@@ -763,6 +983,33 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
     <div class="nb-routine__cta"><a class="nb-btn nb-btn--orange" href="#nb-range">Kies jouw shot <span class="nb-btn__dot"><svg class="nb-ico"><use href="#nb-i-arrow"/></svg></span></a></div>
    </div><!-- /.nb-routine__card -->
   </div>
+</section>
+<!-- /NB-SECTION -->
+
+<!-- NB-SECTION: story -->
+<section class="nb-story" id="nb-story" data-nb-section="story" aria-labelledby="nb-story-h">
+  <div class="nb-container nb-story__in">
+    <figure class="nb-story__photo"><img src="/nordic-boost-6sjais/homepage/assets/photos/familie-zweden.webp" alt="Marvin Walter, oprichter van Nordic Boost, met zijn gezin" loading="lazy" width="1448" height="1086"></figure>
+    <div class="nb-story__card">
+      <h2 id="nb-story-h">Ons verhaal</h2>
+      <p>Als ouders van drie jonge kinderen merkten we hoe lastig het was om dagelijks vitamines vol te houden. Tussen werk, sport en het gezin door werden losse potjes al snel vergeten.</p>
+      <p>We ontdekten dat vloeibare multivitamines in Scandinavi&euml; al veel populairder waren, terwijl in Nederland vooral pillen en capsules werden aangeboden. Dat inspireerde ons om Nordic Boost op te richten.</p>
+      <p class="nb-story__sign"><b>Marvin Walter</b> - <em>oprichter van Nordic Boost</em></p>
+      <a class="nb-btn" href="#nb-range">Ontdek onze producten <span class="nb-btn__dot"><svg class="nb-ico"><use href="#nb-i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<!-- /NB-SECTION -->
+
+<!-- NB-SECTION: reviews -->
+<section class="nb-reviews" id="nb-reviews" data-nb-section="reviews" aria-labelledby="nb-rev-h">
+  <div class="nb-container nb-reviews__head">
+    <div><span class="nb-eyebrow">Reviews</span><h2 class="nb-h2" id="nb-rev-h">Wat klanten ervan vinden.</h2></div>
+    <div class="nb-reviews__arrows"><button class="nb-reviews__arrow" data-dir="-1" aria-label="Vorige review"><svg class="nb-ico"><use href="#nb-i-left"/></svg></button><button class="nb-reviews__arrow" data-dir="1" aria-label="Volgende review"><svg class="nb-ico"><use href="#nb-i-right"/></svg></button></div>
+  </div>
+  <!-- Slider rendert uit NB_DATA.reviews (leeg = sectie verborgen). JUDGE.ME: vervang de track door het Judge.me carousel-widget (zie SHOPIFY-HANDOFF.md). -->
+  <div class="nb-reviews__track" data-track tabindex="0" aria-label="Reviews"></div>
+  <div class="nb-reviews__dots" data-dots></div>
 </section>
 <!-- /NB-SECTION -->
 
@@ -781,25 +1028,13 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
     <div class="nb-trust__marks">
       <h4 class="nb-eyebrow">Keurmerken</h4>
       <ul>
-        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/GMP.svg" alt="GMP" loading="lazy"></li>
-        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/HACCP.svg" alt="HACCP" loading="lazy"></li>
-        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/Lab_tested.svg" alt="Lab tested" loading="lazy"></li>
-        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/Food_Grade.svg" alt="Food grade" loading="lazy"></li>
+        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/dark/GMP.svg" alt="GMP" loading="lazy"></li>
+        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/dark/HACCP.svg" alt="HACCP" loading="lazy"></li>
+        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/dark/Lab_tested.svg" alt="Lab tested" loading="lazy"></li>
+        <li><img src="/nordic-boost-6sjais/homepage/assets/marks/dark/Food_Grade.svg" alt="Food grade" loading="lazy"></li>
       </ul>
     </div>
   </div>
-</section>
-<!-- /NB-SECTION -->
-
-<!-- NB-SECTION: reviews -->
-<section class="nb-reviews" id="nb-reviews" data-nb-section="reviews" aria-labelledby="nb-rev-h">
-  <div class="nb-container nb-reviews__head">
-    <div><span class="nb-eyebrow">Reviews</span><h2 class="nb-h2" id="nb-rev-h">Wat klanten ervan vinden.</h2></div>
-    <div class="nb-reviews__arrows"><button class="nb-reviews__arrow" data-dir="-1" aria-label="Vorige review"><svg class="nb-ico"><use href="#nb-i-left"/></svg></button><button class="nb-reviews__arrow" data-dir="1" aria-label="Volgende review"><svg class="nb-ico"><use href="#nb-i-right"/></svg></button></div>
-  </div>
-  <!-- Slider rendert uit NB_DATA.reviews (leeg = sectie verborgen). JUDGE.ME: vervang de track door het Judge.me carousel-widget (zie SHOPIFY-HANDOFF.md). -->
-  <div class="nb-reviews__track" data-track tabindex="0" aria-label="Reviews"></div>
-  <div class="nb-reviews__dots" data-dots></div>
 </section>
 <!-- /NB-SECTION -->
 
@@ -839,26 +1074,24 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 </section>
 <!-- /NB-SECTION -->
 
-<!-- NB-SECTION: story -->
-<section class="nb-story" id="nb-story" data-nb-section="story" aria-labelledby="nb-story-h">
-  <div class="nb-container nb-story__in">
-    <figure class="nb-story__photo"><img src="/nordic-boost-6sjais/homepage/assets/photos/familie-zweden.webp" alt="Marvin Walter, oprichter van Nordic Boost, met zijn gezin" loading="lazy" width="1448" height="1086"></figure>
-    <div class="nb-story__card">
-      <h2 id="nb-story-h">Ons verhaal</h2>
-      <p>Als ouders van drie jonge kinderen merkten we hoe lastig het was om dagelijks vitamines vol te houden. Tussen werk, sport en het gezin door werden losse potjes al snel vergeten.</p>
-      <p>We ontdekten dat vloeibare multivitamines in Scandinavi&euml; al veel populairder waren, terwijl in Nederland vooral pillen en capsules werden aangeboden. Dat inspireerde ons om Nordic Boost op te richten.</p>
-      <p class="nb-story__sign"><b>Marvin Walter</b> - <em>oprichter van Nordic Boost</em></p>
-      <a class="nb-btn" href="#nb-range">Ontdek onze producten <span class="nb-btn__dot"><svg class="nb-ico"><use href="#nb-i-arrow"/></svg></span></a>
-    </div>
-  </div>
-</section>
-<!-- /NB-SECTION -->
-
 <!-- NB-SECTION: faq -->
 <section class="nb-faq" id="nb-faq" data-nb-section="faq" aria-labelledby="nb-faq-h">
   <div class="nb-container nb-faq__in">
     <div><span class="nb-eyebrow">FAQ</span><h2 class="nb-h2" id="nb-faq-h">Vragen? Dit horen we het meest.</h2><p class="nb-lead">Staat jouw vraag er niet bij? Stuur ons een berichtje, we helpen je graag.</p></div>
     <div class="nb-faq__list" data-faq><!-- gerenderd uit NB_DATA.faq --></div>
+  </div>
+</section>
+<!-- /NB-SECTION -->
+
+<!-- NB-SECTION: usp-bar -->
+<section class="nb-uspbar" data-nb-section="usp-bar" aria-label="Voordelen">
+  <div class="nb-container">
+    <ul class="nb-uspbar__list">
+      <li><svg class="nb-ico" aria-hidden="true"><use href="#nb-i-clock"/></svg>Voor 23:59 besteld, morgen in huis</li>
+      <li><svg class="nb-ico" aria-hidden="true"><use href="#nb-i-truck"/></svg>Gratis verzending in NL</li>
+      <li><svg class="nb-ico" aria-hidden="true"><use href="#nb-i-pin"/></svg>Gemaakt in Zweden</li>
+      <li><svg class="nb-ico" aria-hidden="true"><use href="#nb-i-repeat"/></svg>Abonnement altijd opzegbaar</li>
+    </ul>
   </div>
 </section>
 <!-- /NB-SECTION -->
@@ -971,7 +1204,7 @@ var NB = (function(){
       var y = el.getBoundingClientRect().top + window.scrollY - 20;
       if(lenis) lenis.scrollTo(y); else window.scrollTo({top:y, behavior: reduce?'auto':'smooth'});
     });
-    var map = { marquee:nbMarquee, ugc:nbUgc, range:nbRange, routine:nbRoutine, trust:nbTrust, reviews:nbReviews, subscription:nbSub, story:nbStory, faq:nbFaq };
+    var map = { usp:nbUsp, ugc:nbUgc, range:nbRange, routine:nbRoutine, trust:nbTrust, reviews:nbReviews, subscription:nbSub, story:nbStory, faq:nbFaq };
     root.querySelectorAll('[data-nb-section]').forEach(function(el){
       var f = map[el.getAttribute('data-nb-section')]; if(f){ try{ f(el); }catch(err){ console.error('NB section init failed', el.dataset.nbSection, err); } }
     });
@@ -979,25 +1212,6 @@ var NB = (function(){
   }
   return { init:init, reduce:reduce, desk:function(){return mqDesk.matches;}, hasG:hasG, ico:ico, reveal:reveal, lenis:function(){return lenis;} };
 })();
-
-/* ---------------------------------------------------------------------
-   marquee: oneindig, snelheid reageert op scroll
-   --------------------------------------------------------------------- */
-function nbMarquee(el){
-  if(!NB.hasG || NB.reduce) return;
-  var bands = [].slice.call(el.querySelectorAll('.nb-marquee__band')), pos = bands.map(function(){return 0;}), boost = 0, last = window.scrollY;
-  var base = [ -.9, .7 ];
-  gsap.ticker.add(function(){
-    var dy = window.scrollY - last; last = window.scrollY; boost += (Math.min(Math.abs(dy),60)/60*5 - boost)*.08;
-    bands.forEach(function(b,i){
-      var w = b.children[0].offsetWidth; if(!w) return;
-      var dir = base[i] < 0 ? -1 : 1;
-      pos[i] += base[i] + dir*boost*(dy<0?-1:1)*.8;
-      if(pos[i] <= -w) pos[i] += w; if(pos[i] > 0) pos[i] -= w;
-      b.style.transform = 'translate3d('+pos[i]+'px,0,0)';
-    });
-  });
-}
 
 /* ---------------------------------------------------------------------
    ugc: video-muur (Colleins-stijl) + lightbox
@@ -1199,6 +1413,10 @@ function nbSub(el){
 /* ---------------------------------------------------------------------
    faq
    --------------------------------------------------------------------- */
+function nbUsp(el){
+  NB.reveal(el.querySelectorAll('.nb-usp__i'), { trigger:el, y:14, s:.08, start:'top 98%' });
+}
+
 function nbStory(el){
   NB.reveal(el.querySelectorAll('.nb-story__photo'), { trigger:el, y:30 });
   NB.reveal(el.querySelectorAll('.nb-story__card > *'), { trigger:el.querySelector('.nb-story__card'), s:.09, y:22 });
