@@ -97,6 +97,14 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 @keyframes nbHeroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 /* v8.1: hero-tekst verder naar links (Xavi 3 dec) */
 @media (min-width:900px){.nb-hero__in{max-width:none;margin-inline:0;padding-left:clamp(36px,4.4vw,80px)}.nb-hero__copy{max-width:min(470px,calc(100vw - var(--pw) - clamp(36px,4.4vw,80px) + 10px))}}
+/* v10 (Juliette 4 dec): kop + tekst licht groter, kop vult de ruimte tot de foto (2 regels, kop is ca. 9em breed) */
+@media (min-width:900px){
+  .nb-root:not([data-nb-theme="dark"]) .nb-hero{--free:calc(100vw - var(--pw) - clamp(36px,4.4vw,80px))}
+  .nb-root:not([data-nb-theme="dark"]) .nb-hero__copy{max-width:calc(var(--free) - 10px)}
+  .nb-root:not([data-nb-theme="dark"]) .nb-hero h1{font-size:clamp(1.9rem,calc((var(--free) - 50px)/9),min(4.6vw,5.4rem));line-height:1.04}
+  .nb-root:not([data-nb-theme="dark"]) .nb-hero__sub{font-size:clamp(1rem,1.32vw,1.4rem)}
+}
+@media (min-width:1280px){.nb-root:not([data-nb-theme="dark"]) .nb-hero__cta .nb-btn{font-size:15.5px}}
 @media (max-width:899px){
   .nb-hero{height:auto;display:flex;flex-direction:column;border-radius:0 0 40px 40px}
   .nb-hero__in{order:1;height:auto;padding:26px var(--nb-pad) 20px;display:block}
@@ -533,8 +541,10 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 .nb-root[data-nb-theme="dark"] .nb-hero{background:var(--nb-dk);border-radius:0}
 .nb-root[data-nb-theme="dark"] .nb-hero__bg{left:0;right:auto;-webkit-mask-image:none;mask-image:none}
 .nb-root[data-nb-theme="dark"] .nb-hero__in{max-width:none;margin:0;padding:0 var(--nb-pad) 0 calc(var(--pw) + clamp(36px,4.4vw,84px))}
-.nb-root[data-nb-theme="dark"] .nb-hero__copy{max-width:540px;padding:0}
+.nb-root[data-nb-theme="dark"] .nb-hero__copy{max-width:680px;padding:0}
 .nb-root[data-nb-theme="dark"] .nb-hero h1{font-size:clamp(2.3rem,4.1vw,4.4rem);font-weight:700;line-height:1;letter-spacing:-.045em}
+/* v10 (Juliette 4 dec): meer ruimte boven en onder de tekst; hero hoger, foto groeit mee (niet gecropt) */
+@media (min-width:900px){.nb-root[data-nb-theme="dark"] .nb-hero{--hh:clamp(660px,calc(100svh - 270px),820px);--pw:min(57vw,calc(var(--hh)*1.2903))}}
 .nb-root[data-nb-theme="dark"] .nb-hero h1 em{color:var(--nb-orange)}
 .nb-root[data-nb-theme="dark"] .nb-hero h1 em::after{display:none}
 .nb-root[data-nb-theme="dark"] .nb-hero__sub{color:var(--nb-muted);font-size:clamp(.98rem,1.1vw,1.1rem);margin-top:26px}
@@ -546,6 +556,18 @@ body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Gran
 .nb-root[data-nb-theme="dark"] .nb-hero__facts li{padding:12px 0;border-top:1px solid var(--nb-line);gap:12px}
 .nb-root[data-nb-theme="dark"] .nb-hero__facts li:last-child{border-bottom:1px solid var(--nb-line)}
 .nb-root[data-nb-theme="dark"] .nb-hero__facts .nb-ico{background:none;padding:0;width:18px;height:18px;color:var(--nb-orange);stroke-width:2.4}
+/* v10: kleinere laptops: knoppen op 1 regel; tablet: feiten weg (staan ook in de USP-balk), zodat de tekst lucht houdt */
+@media (min-width:900px) and (max-width:1399px){
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta{flex-wrap:nowrap;gap:8px;margin-top:28px}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn{font-size:11px;letter-spacing:.04em;padding-left:14px;gap:10px;white-space:nowrap}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta .nb-btn--ghost{padding:15px 14px}
+  .nb-root[data-nb-theme="dark"] .nb-hero__sub{margin-top:20px}
+  .nb-root[data-nb-theme="dark"] .nb-hero__facts{margin-top:28px}
+}
+@media (min-width:900px) and (max-width:1179px){
+  .nb-root[data-nb-theme="dark"] .nb-hero__facts{display:none}
+  .nb-root[data-nb-theme="dark"] .nb-hero__cta{flex-wrap:wrap}
+}
 @media (max-width:899px){
   .nb-root[data-nb-theme="dark"] .nb-hero{border-radius:0}
   .nb-root[data-nb-theme="dark"] .nb-hero__bg{order:0}
@@ -1209,7 +1231,9 @@ var NB = (function(){
     root.querySelectorAll('[data-nb-section]').forEach(function(el){
       var f = map[el.getAttribute('data-nb-section')]; if(f){ try{ f(el); }catch(err){ console.error('NB section init failed', el.dataset.nbSection, err); } }
     });
-    if(hasG) window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+    if(hasG) window.addEventListener('load', function(){ ScrollTrigger.refresh();
+      /* v11: binnenkomen via index.html#sectie (vanaf de keuzehulp): opnieuw uitlijnen nadat de pin-ruimte bekend is */
+      var t = /^#nb-[\w-]+$/.test(location.hash) && document.querySelector(location.hash); if(t) setTimeout(function(){ if(lenis) lenis.resize(); var y = t.getBoundingClientRect().top + window.scrollY - 20; if(lenis) lenis.scrollTo(y, {immediate:true, force:true}); else window.scrollTo(0, y); }, 60); });
   }
   return { init:init, reduce:reduce, desk:function(){return mqDesk.matches;}, hasG:hasG, ico:ico, reveal:reveal, lenis:function(){return lenis;} };
 })();
@@ -1283,7 +1307,7 @@ function nbRange(el){
       '<span class="nb-card__label">'+p.label+'</span><h3 class="nb-card__name">'+p.name+'</h3>'+
       '<div class="nb-card__foot"><div class="nb-card__price">'+(p.price?p.price:'Bekijk prijs')+(p.price&&p.note?'<small>'+p.note+'</small>':'')+'</div>'+
       '<a class="nb-card__go nb-card__link" href="#" aria-label="Bekijk '+p.name+'">'+NB.ico('arrow')+'</a></div></article>';
-  }).join('') + '<article class="nb-card nb-card--cta"><div><h3>Niet zeker welke bij je past?</h3><p>Bekijk het hele assortiment.</p></div><div class="nb-card__foot" style="padding-top:0"><span style="font-weight:700">Alles bekijken</span><a class="nb-card__go nb-card__link" href="#" aria-label="Alles bekijken">'+NB.ico('arrow')+'</a></div></article>';
+  }).join('') + '<article class="nb-card nb-card--cta"><div><h3>Niet zeker welke bij je past?</h3><p>Beantwoord een paar korte vragen en ontdek jouw shot.</p></div><div class="nb-card__foot"><span style="font-weight:700">Doe de keuzehulp</span><a class="nb-card__go nb-card__link" href="/nordic-boost-6sjais/homepage/keuzehulp/" aria-label="Doe de keuzehulp">'+NB.ico('arrow')+'</a></div></article>';
   if(!NB.hasG || NB.reduce) return;
   var cards = [].slice.call(g.children);
   NB.reveal(el.querySelectorAll('.nb-range__head > *'), { trigger:el.querySelector('.nb-range__head') });

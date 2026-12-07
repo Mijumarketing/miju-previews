@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- v8: Montserrat = lettertype van de Klaviyo-mails (zie ook v7). In Shopify: theme-fontsetting of @font-face in nb-core.css -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow">
+<title>Keuzehulp | Nordic Boost</title>
+<meta name="description" content="Beantwoord een paar korte vragen en ontdek welk shot van Nordic Boost bij je past.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23173B2A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23FF6602%27/%3E%3C/svg%3E">
+<style>
+
+/* =====================================================================
+   PROTOTYPE-ONLY (niet meenemen naar Dawn): body reset zodat het bestand los werkt
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F7F3E9;font-family:var(--font-body-family,"Lucida Grande","Lucida Sans Unicode","Lucida Sans",Lucida,Helvetica,Arial,sans-serif)}
+
+/* =====================================================================
+   NB-CORE  -> assets/nb-core.css   (tokens + gedeelde componenten)
+   ===================================================================== */
+.nb-root{
+  --nb-green:#173B2A; --nb-green-2:#215B32; --nb-sage:#81AD66; --nb-sage-d:#53734D;
+  --nb-cream:#F7F3E9; --nb-cream-2:#FAF8F2; --nb-mint:#E7EEE6; --nb-white:#fff;
+  --nb-orange:#FF6602; --nb-amber:#FFB254; --nb-muted:#4C5E51;
+  /* semantische tokens: licht (standaard). Donker = .nb-root[data-nb-theme="dark"] verderop */
+  --nb-ink:#173B2A; --nb-bg:#F7F3E9; --nb-bg2:#fff; --nb-surface:#fff; --nb-faq-item:#F7F3E9; --nb-eyebrow:#215B32; --nb-line:rgba(23,59,42,.16); --nb-sub-card:#173B2A;
+  --nb-font-h:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --nb-font-b:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --nb-ease:cubic-bezier(.2,.7,.2,1);
+  --nb-pad:clamp(20px,5vw,72px); --nb-max:1320px; --nb-head:72px;
+  font-family:var(--nb-font-b);
+  color:var(--nb-ink); background:var(--nb-bg); line-height:1.55; font-size:16px;
+  overflow-x:clip; position:relative; -webkit-font-smoothing:antialiased;
+}
+.nb-root *,.nb-root *::before,.nb-root *::after{box-sizing:border-box}
+:where(.nb-root) :is(img,video,svg){display:block}
+:where(.nb-root) img{max-width:100%}
+:where(.nb-root) a{color:inherit;text-decoration:none}
+:where(.nb-root) button{font:inherit;color:inherit;cursor:pointer}
+:where(.nb-root) :is(h1,h2,h3,h4,p,ul,ol,figure){margin:0;padding:0}
+:where(.nb-root) :is(ul,ol){list-style:none}
+.nb-root :focus-visible{outline:3px solid var(--nb-orange);outline-offset:3px;border-radius:8px}
+:where(.nb-root) :is(h1,h2,h3,h4,h5){font-family:var(--nb-font-h)}
+.nb-ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb-container{width:100%;max-width:calc(var(--nb-max) + var(--nb-pad)*2);margin-inline:auto;padding-inline:var(--nb-pad)}
+.nb-eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--nb-eyebrow)}
+.nb-eyebrow::before{content:"";width:11px;height:11px;flex:none;border-radius:50%;background:var(--nb-orange)}
+.nb-h2{font-size:clamp(1.7rem,3.2vw,2.7rem);font-weight:800;line-height:1.1;letter-spacing:-.018em;text-wrap:balance}
+.nb-lead{font-size:clamp(1rem,1.3vw,1.18rem);color:var(--nb-muted);max-width:52ch}
+.nb-btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font-weight:700;font-size:15px;padding:8px 8px 8px 26px;border:2px solid var(--nb-green);background:var(--nb-green);color:var(--nb-cream);transition:transform .3s var(--nb-ease),background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.nb-btn__dot{width:40px;height:40px;border-radius:50%;background:var(--nb-orange);color:var(--nb-green);display:grid;place-items:center;font-size:18px;transition:transform .35s var(--nb-ease)}
+.nb-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(23,59,42,.55)}
+.nb-btn:hover .nb-btn__dot{transform:rotate(45deg)}
+.nb-btn--ghost{background:transparent;color:var(--nb-green);padding-right:26px}
+.nb-btn--ghost:hover{background:var(--nb-green);color:var(--nb-cream)}
+.nb-btn--orange{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-green)}
+.nb-btn--orange .nb-btn__dot{background:var(--nb-green);color:var(--nb-cream)}
+.nb-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;box-shadow:0 10px 30px -14px rgba(23,59,42,.35)}
+.nb-chip i{width:8px;height:8px;border-radius:50%;background:var(--nb-orange);flex:none}
+.nb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+.nb-root[data-nb-theme="dark"]{
+  --nb-ink:#F7F3E9; --nb-bg:#0E2A18; --nb-bg2:#0E2A18; --nb-mint:#0E2A18; --nb-surface:#133420; --nb-faq-item:transparent;
+  --nb-muted:#B7C7BA; --nb-sage-d:#A3C48F; --nb-eyebrow:#FFB254; --nb-line:rgba(247,243,233,.16); --nb-sub-card:#F7F3E9;
+  --nb-dk:#0E2A18; background:var(--nb-dk);
+}
+/* core: typografie + eyebrow + knoppen */
+.nb-root[data-nb-theme="dark"] :is(h1,h2,h3,h4){font-weight:700}
+.nb-root[data-nb-theme="dark"] .nb-h2{font-size:clamp(2.2rem,4.3vw,4rem);font-weight:700;line-height:1.02;letter-spacing:-.04em}
+.nb-root[data-nb-theme="dark"] .nb-lead{color:var(--nb-muted)}
+.nb-root[data-nb-theme="dark"] .nb-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;color:var(--nb-amber)}
+.nb-root[data-nb-theme="dark"] .nb-eyebrow::before{width:34px;height:1px;border-radius:0;background:currentColor}
+.nb-root[data-nb-theme="dark"] .nb-btn{border-radius:3px;border-width:1px;background:var(--nb-cream);border-color:var(--nb-cream);color:var(--nb-dk);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 6px 6px 22px;gap:18px}
+.nb-root[data-nb-theme="dark"] .nb-btn__dot{border-radius:2px;width:38px;height:38px;background:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-btn:hover{transform:none;box-shadow:none;background:#fff}
+.nb-root[data-nb-theme="dark"] .nb-btn:hover .nb-btn__dot{transform:translateX(3px)}
+.nb-root[data-nb-theme="dark"] .nb-btn--ghost{background:transparent;color:var(--nb-cream);border-color:rgba(247,243,233,.5);padding:15px 22px}
+.nb-root[data-nb-theme="dark"] .nb-btn--ghost:hover{background:var(--nb-cream);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-btn--orange{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-btn--orange .nb-btn__dot{background:var(--nb-dk);color:var(--nb-cream)}
+.nb-root[data-nb-theme="dark"] .nb-btn--orange:hover{background:#ff7a26}
+/* =====================================================================
+   NB-SECTION: quiz (keuzehulp)   -> assets/nb-quiz.css   (pagina /pages/keuzehulp)
+   ===================================================================== */
+.nb-quiz{padding:clamp(20px,2.6vw,40px) 0 clamp(48px,6vw,90px)}
+.nb-quiz button{background:none;border:0;padding:0;text-align:left}
+.nb-quiz [hidden]{display:none!important}
+.nb-quiz h1:focus{outline:none}
+.nb-quiz h1{font-weight:800;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;font-size:clamp(1.85rem,3.5vw,3.2rem)}
+/* vraag */
+.nb-q{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fff;border-radius:56px;overflow:hidden;min-height:clamp(540px,calc(100svh - 250px),680px)}
+.nb-q__main{padding:clamp(30px,4vw,60px) clamp(26px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+.nb-q__step{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:700;color:var(--nb-muted);margin-bottom:18px}
+.nb-q__mini{display:none}
+.nb-q__opts{display:grid;gap:12px;margin-top:clamp(24px,2.6vw,36px)}
+.nb-quiz .nb-q__opt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;width:100%;min-height:72px;padding:13px 16px 13px 26px;background:var(--nb-cream);border:2px solid transparent;border-radius:26px;transition:border-color .2s,background .2s,transform .3s var(--nb-ease)}
+.nb-q__opt b{display:block;font-size:1.06rem;font-weight:700;line-height:1.3}
+.nb-q__opt small{display:block;font-size:14px;line-height:1.4;color:var(--nb-muted);margin-top:2px}
+.nb-q__go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:17px;transition:background .2s,color .2s}
+@media (hover:hover){.nb-quiz .nb-q__opt:hover{border-color:var(--nb-green);transform:translateX(4px)}.nb-q__opt:hover .nb-q__go{background:var(--nb-orange)}}
+.nb-quiz .nb-q__opt.is-on{border-color:var(--nb-green)}.nb-q__opt.is-on .nb-q__go{background:var(--nb-orange)}
+.nb-quiz .nb-q__opt:focus-visible{border-radius:26px}
+.nb-q__foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-top:22px;min-height:44px;font-size:14px;color:var(--nb-muted)}
+.nb-quiz .nb-link{font-weight:700;font-size:14px;color:var(--nb-ink);text-decoration:underline;text-decoration-color:var(--nb-orange);text-decoration-thickness:2px;text-underline-offset:5px;padding:11px 0}
+/* maatcupje = voortgang */
+.nb-q__side{background:var(--nb-green);color:var(--nb-cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px}
+.nb-glass{width:min(250px,70%);height:auto;overflow:visible}
+.nb-glass__liq{transform:translateY(calc((1 - var(--fill,0))*208px));transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.nb-q__side p{font-weight:700;font-size:1.12rem;text-align:center;min-height:1.6em}
+.nb-q__anim>*{animation:nbQIn .45s var(--nb-ease) both}
+.nb-q__anim>*:nth-child(2){animation-delay:.04s}.nb-q__anim>*:nth-child(3){animation-delay:.08s}
+@keyframes nbQIn{from{opacity:0;transform:translateY(14px)}}
+/* advies */
+.nb-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:#fff;border-radius:56px;overflow:hidden}
+.nb-r__media{background:var(--tint);display:grid;place-items:center;padding:44px 30px;min-height:420px}
+.nb-r__media img{height:min(520px,58svh);min-height:320px;width:auto;max-width:100%;object-fit:contain;animation:nbBottle .9s var(--nb-ease) both}
+@keyframes nbBottle{from{opacity:0;transform:translateY(40px) rotate(-4deg)}}
+.nb-r__main{padding:clamp(28px,3vw,46px) clamp(26px,4.4vw,68px)}
+.nb-r__kick{font-size:14px;font-weight:700;color:var(--nb-muted);margin-bottom:10px}
+.nb-r__why{margin-top:14px;font-size:1.06rem;max-width:34em}
+.nb-r__facts{display:grid;gap:9px;margin-top:20px;font-weight:600;font-size:15px}
+.nb-r__facts li{display:flex;gap:11px;align-items:flex-start;line-height:1.45}
+.nb-r__facts .nb-ico{flex:none;width:20px;height:20px;padding:4px;margin-top:1px;border-radius:50%;background:var(--nb-green);color:#fff;stroke-width:3.4}
+.nb-r__buy{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 0;padding:0;border:0;min-width:0}
+.nb-r__buy label{position:relative;display:flex;flex-direction:column;padding:13px 16px;border:2px solid var(--nb-line);border-radius:22px;cursor:pointer;transition:border-color .2s,background .2s}
+.nb-r__buy input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.nb-r__buy label:has(:checked){border-color:var(--nb-green);background:var(--nb-cream)}
+.nb-r__buy label:has(:focus-visible){outline:3px solid var(--nb-orange);outline-offset:3px}
+.nb-r__buy span{font-size:14px;font-weight:700}
+.nb-r__buy b{font-size:1.3rem;font-weight:800;line-height:1.35}
+.nb-r__buy small{font-size:12.5px;line-height:1.4;color:var(--nb-muted)}
+.nb-r__cta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:20px}
+.nb-r__cta .nb-btn{font-size:16px}
+.nb-r__note{margin-top:16px;font-size:13px;line-height:1.5;color:var(--nb-muted);max-width:52em}
+.nb-r__more{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 30px;margin-top:20px}
+.nb-r__alt{display:flex;align-items:center;gap:18px;background:var(--tint);border-radius:28px;padding:12px 28px 12px 18px;transition:transform .3s var(--nb-ease)}
+.nb-r__alt:hover{transform:translateY(-2px)}
+.nb-r__alt img{height:84px;width:auto}
+.nb-r__alt small{display:block;font-size:13px;color:var(--nb-muted)}.nb-r__alt b{display:block;font-size:1.08rem}
+.nb-r--none{display:block;text-align:center;padding:clamp(50px,8vw,110px) 26px}
+.nb-r--none .nb-r__why{margin-inline:auto}.nb-r--none .nb-r__cta{justify-content:center;margin-top:30px}
+@media (max-width:899px){
+  .nb-quiz{padding-top:14px}
+  .nb-q,.nb-r{grid-template-columns:1fr;border-radius:34px;min-height:0}
+  .nb-q__side{display:none}
+  .nb-q__main{padding:24px 20px 18px;justify-content:flex-start;min-height:calc(100svh - 150px)}
+  .nb-q__mini{display:block;width:46px;flex:none}
+  .nb-q__mini .nb-glass{width:100%}
+  .nb-quiz .nb-q__opt{padding:12px 12px 12px 20px;border-radius:22px;gap:10px}
+  .nb-q__foot{margin-top:auto;padding-top:14px}
+  .nb-r__media{min-height:0;padding:22px}.nb-r__media img{height:230px;min-height:0}
+  .nb-r__main{padding:24px 20px 26px}
+  .nb-r__buy{grid-template-columns:1fr;gap:8px}
+  .nb-r__buy label{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 18px}
+  .nb-r__buy b{grid-column:2;grid-row:1/3}
+  .nb-r__cta .nb-btn{width:100%;justify-content:space-between}
+  .nb-r__alt{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.nb-quiz *,.nb-quiz *::before{animation:none!important;transition:none!important}}
+/* lage laptopschermen: vraag en advies passen boven de vouw */
+@media (min-width:900px) and (max-height:920px){
+  .nb-quiz h1{font-size:clamp(1.8rem,2.9vw,2.6rem)}
+  .nb-quiz{padding-top:20px}
+  .nb-q{min-height:calc(100svh - 210px)}
+  .nb-q__main{padding-block:24px}.nb-q__step{margin-bottom:10px}
+  .nb-q__opts{gap:9px;margin-top:20px}.nb-quiz .nb-q__opt{min-height:62px;padding-block:8px}
+  .nb-q__foot{margin-top:10px}
+  .nb-glass{width:min(200px,60%)}
+  .nb-r__main{padding-block:24px}.nb-r__why{margin-top:8px;font-size:1rem}.nb-r__facts{margin-top:14px;gap:6px}.nb-r__buy{margin-top:16px}.nb-r__cta{margin-top:14px}.nb-r__note{margin-top:10px}
+  .nb-r__media{padding-block:24px;min-height:0}.nb-r__media img{height:min(460px,54svh)}
+}
+/* donker: full-bleed, haarlijnen, rechte hoeken */
+.nb-root[data-nb-theme="dark"] .nb-quiz{padding:0}
+.nb-root[data-nb-theme="dark"] .nb-quiz>.nb-container{max-width:none;padding:0}
+.nb-root[data-nb-theme="dark"] .nb-quiz h1{font-weight:700;letter-spacing:-.04em;line-height:1.02;font-size:clamp(2.1rem,4vw,3.9rem)}
+.nb-root[data-nb-theme="dark"] :is(.nb-q,.nb-r){background:var(--nb-dk);border-radius:0}
+.nb-root[data-nb-theme="dark"] .nb-q{min-height:clamp(560px,calc(100svh - 170px),820px)}
+.nb-root[data-nb-theme="dark"] :is(.nb-q__main,.nb-r__main){padding-left:var(--nb-pad)}
+.nb-root[data-nb-theme="dark"] .nb-q__side{background:#133420;border-left:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-q__opts{gap:0;border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-q__opt{background:transparent;border:0;border-bottom:1px solid var(--nb-line);border-radius:0;padding:14px 4px;min-height:78px}
+.nb-root[data-nb-theme="dark"] .nb-q__opt b{font-size:1.2rem;font-weight:600}
+.nb-root[data-nb-theme="dark"] .nb-q__go{background:transparent;border:1px solid rgba(247,243,233,.4);border-radius:3px}
+@media (hover:hover){.nb-root[data-nb-theme="dark"] .nb-q__opt:hover{transform:none;background:rgba(247,243,233,.04);border-color:var(--nb-line)}.nb-root[data-nb-theme="dark"] .nb-q__opt:hover .nb-q__go{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk)}}
+.nb-root[data-nb-theme="dark"] .nb-q__opt.is-on{border-color:var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-q__opt.is-on .nb-q__go{background:var(--nb-orange);border-color:var(--nb-orange);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-r__media{background:radial-gradient(58% 52% at 50% 54%,color-mix(in srgb,var(--tint) 38%,#133420),#133420 76%)}
+.nb-root[data-nb-theme="dark"] .nb-r__facts{gap:0;border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-r__facts li{padding:9px 0;border-bottom:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-r__facts .nb-ico{background:none;padding:0;color:var(--nb-orange);stroke-width:2.6}
+.nb-root[data-nb-theme="dark"] .nb-r__main{padding-left:clamp(26px,4.4vw,68px);padding-right:var(--nb-pad)}
+.nb-root[data-nb-theme="dark"] .nb-r__buy label{border-width:1px;border-radius:3px}
+.nb-root[data-nb-theme="dark"] .nb-r__buy label:has(:checked){background:var(--nb-cream);border-color:var(--nb-cream);color:var(--nb-dk)}
+.nb-root[data-nb-theme="dark"] .nb-r__buy label:has(:checked) small{color:#3C5646}
+.nb-root[data-nb-theme="dark"] .nb-r__cta .nb-btn{font-size:14px}
+.nb-root[data-nb-theme="dark"] .nb-r__more{margin:0;padding:22px var(--nb-pad);border-top:1px solid var(--nb-line)}
+.nb-root[data-nb-theme="dark"] .nb-r__alt{background:transparent;border-radius:0;padding:0}
+@media (min-width:900px) and (max-height:920px){
+  .nb-root[data-nb-theme="dark"] .nb-quiz h1{font-size:clamp(1.9rem,3.2vw,3rem)}
+  .nb-root[data-nb-theme="dark"] .nb-q{min-height:calc(100svh - 170px)}
+  .nb-root[data-nb-theme="dark"] .nb-q__opt{min-height:64px;padding-block:8px}
+  .nb-root[data-nb-theme="dark"] .nb-r__facts li{padding:6px 0}
+}
+@media (max-width:899px){
+  .nb-root[data-nb-theme="dark"] :is(.nb-q__main,.nb-r__main){padding-inline:20px}
+  .nb-root[data-nb-theme="dark"] .nb-q{min-height:0}
+}
+
+.th-menu a:first-child{border-bottom-color:transparent} /* THEME-ONLY */
+/* =====================================================================
+   THEME-ONLY (prototype): replica van de huidige Dawn header + footer. NIET exporteren.
+   In Shopify blijven Dawn's header-group en footer-group staan.
+   ===================================================================== */
+.th{font-family:var(--font-body-family,"Lucida Grande","Lucida Sans Unicode","Lucida Sans",Lucida,Helvetica,Arial,sans-serif);color:#242833;background:#fff;letter-spacing:.03em;font-size:14px;line-height:1.5}
+.th *,.th *::before,.th *::after{box-sizing:border-box}
+.th a{color:inherit;text-decoration:none}
+.th button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.th ul{list-style:none;margin:0;padding:0}
+.th svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.th-wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+.th-util{font-size:13px}
+.th-util .th-wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:40px}
+.th .th-fb{width:18px;height:18px;border-radius:50%;background:#242833;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;letter-spacing:0;justify-self:start}
+.th-car{display:flex;align-items:center;gap:56px}
+.th-car button{width:18px;height:18px}
+.th-car svg{width:100%;height:100%;stroke-width:1.2}
+.th-car__msg{min-width:230px;text-align:center}
+.th-sel{display:flex;gap:22px;justify-content:flex-end;align-items:center}
+.th-sel span{display:inline-flex;align-items:center;gap:8px}
+.th-sel svg{width:10px;height:10px}
+.th-main .th-wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.th-main__l svg{width:22px;height:22px;stroke-width:1.4}
+.th-logo img{height:76px;width:auto}
+.th-main__r{display:flex;justify-content:flex-end;align-items:center;gap:20px}
+.th-main__r .th-ico{width:26px;height:26px}
+.th-burger{display:none}
+.th-menu{display:flex;justify-content:center;gap:34px;padding:6px 20px 10px;font-size:14px;color:#242833}
+.th-menu a{padding:4px 0;border-bottom:1px solid transparent}
+
+.th-menu a:hover{border-bottom-color:#242833}
+.th-drawer{display:none}
+@media (max-width:989px){
+  .th-menu,.th-sel,.th-main__r .th-sel{display:none}
+  .th-wrap{padding:0 18px}
+  .th-util .th-wrap{grid-template-columns:1fr;justify-items:center;height:38px}
+  .th .th-fb{position:absolute;left:18px;top:11px}
+  .th-util{position:relative}
+  .th-car{gap:16px}.th-car__msg{min-width:0;font-size:12px}
+  .th-main .th-wrap{height:64px}
+  .th-logo img{height:50px}
+  .th-burger{display:block;width:26px;height:26px}
+  .th-main__l .th-search{display:none}
+  .th-drawer{position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px 24px 22px;box-shadow:0 30px 30px -24px rgba(0,0,0,.3);z-index:70}
+  .th-drawer.is-open{display:block}
+  .th-drawer a{display:block;padding:14px 0;border-bottom:1px solid rgba(36,40,51,.1);font-size:16px}
+  .th-header{position:relative}
+}
+.th-foot-news,.th-foot-news *{font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+.th-foot-news{text-align:center;padding:84px 20px 64px}
+.th-foot-news h2{font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:700;margin:0 0 20px;letter-spacing:.04em;color:#242833;line-height:1.2}
+.th-foot-news p{max-width:36em;margin:0 auto 28px;font-size:16px;color:#4a4f5a}
+.th-field{display:flex;align-items:center;justify-content:space-between;width:min(306px,100%);margin:0 auto;border:1px solid #242833;height:40px;padding:0 16px;font-size:15px;color:#4a4f5a;background:#fff}
+.th-field svg{width:18px;height:18px}
+.th-usp{background:#F7F3E9;border-top:1px solid rgba(23,59,42,.08);border-bottom:1px solid rgba(23,59,42,.08)}
+.th-usp .th-wrap{display:grid;grid-template-columns:repeat(3,1fr);max-width:1000px}
+.th-usp__i{display:flex;align-items:center;gap:12px;padding:16px 14px;justify-content:center;color:#173B2A;border-left:1px solid rgba(23,59,42,.1)}
+.th-usp__i:first-child{border-left:0}
+.th-usp__i b{display:block;font-size:13px}
+.th-usp__i small{display:block;font-size:11.5px;font-weight:700;opacity:.85}
+.th-round{width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(23,59,42,.1);display:grid;place-items:center;flex:none}
+.th-round svg{width:15px;height:15px}
+.th-cols{background:#F7F3E9;color:#173B2A;padding:34px 0 44px}
+.th-cols .th-wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;max-width:1100px}
+.th-cols img{height:76px;width:auto;margin-bottom:12px}
+.th-cols p{font-size:12.5px;margin:0 0 14px;max-width:24em}
+.th-cols h4{font-size:13px;font-weight:700;letter-spacing:.02em;margin:34px 0 16px;text-transform:uppercase}
+.th-cols li{margin-bottom:16px;font-size:12.5px;font-weight:700}
+.th-mail{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12.5px}
+.th-co{font-size:12px;display:grid;grid-template-columns:28px 1fr;gap:6px 6px;margin-bottom:8px}
+.th-co b{display:block;font-size:12px}
+.th-co .th-round{width:24px;height:24px}.th-co .th-round svg{width:11px;height:11px}
+.th-pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.th-pay span{border:1px solid rgba(23,59,42,.15);border-radius:4px;padding:3px 9px;font-size:10.5px;font-weight:700;background:#fff}
+.th-bot{background:#F7F3E9;border-top:1px solid rgba(23,59,42,.1);color:#173B2A;font-size:11.5px;font-weight:700}
+.th-bot .th-wrap{display:flex;justify-content:space-between;align-items:center;height:48px;max-width:1100px}
+.th-bot nav{display:flex;gap:26px}
+@media (max-width:760px){
+  .th-usp .th-wrap{grid-template-columns:1fr}
+  .th-usp__i{justify-content:flex-start;border-left:0;border-top:1px solid rgba(23,59,42,.1)}.th-usp__i:first-child{border-top:0}
+  .th-cols .th-wrap{grid-template-columns:1fr 1fr}.th-cols .th-wrap>div:first-child{grid-column:1/-1}
+  .th-bot .th-wrap{flex-direction:column;height:auto;padding:14px 18px;gap:8px}
+}
+
+/* reduced motion: geen scroll-effecten, alles direct in eindstaat */
+@media (prefers-reduced-motion:reduce){
+  .nb-root *,.nb-root *::before,.nb-root *::after{animation:none!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<!-- SVG sprite (icons, prefix nb-i-) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nb-i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="nb-i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+  <symbol id="nb-i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="nb-i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="nb-i-vol-off" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol>
+  <symbol id="nb-i-vol-on" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="nb-i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="nb-i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="nb-i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="nb-i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="nb-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="nb-i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></symbol>
+  <symbol id="nb-i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 9-5 15-13 15M5 19l8-8"/></symbol>
+  <symbol id="nb-i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="nb-i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 6.6 6.5 11A6.5 6.5 0 0 1 5.5 14C5.5 9.6 12 3 12 3z"/></symbol>
+  <symbol id="nb-i-sliders" viewBox="0 0 24 24"><path d="M5 5v14M12 5v14M19 5v14"/><circle cx="5" cy="9" r="2" fill="#173B2A"/><circle cx="12" cy="15" r="2" fill="#173B2A"/><circle cx="19" cy="8" r="2" fill="#173B2A"/></symbol>
+  <symbol id="nb-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="nb-i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/></symbol>
+  <symbol id="nb-i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+  <!-- v9: lijniconen voor de USP-rij en USP-balk -->
+  <symbol id="nb-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="nb-i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="nb-i-repeat" viewBox="0 0 24 24"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.2L19.5 9M19.5 4.5V9H15M19.5 13a7.5 7.5 0 0 1-13 4.2L4.5 15M4.5 19.5V15H9"/></symbol>
+</svg>
+
+
+
+<!-- THEME-ONLY: niet exporteren, Dawn header/footer blijft (replica van de huidige nordicboost.shop header, alleen voor deze prototype-weergave) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="th-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="th-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="th-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="th-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="th-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="th-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="th-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="th-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></symbol>
+  <symbol id="th-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></symbol>
+  <symbol id="th-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="th-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="th-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="th-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="th-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="th-building" viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></symbol>
+</svg>
+<header class="th th-header" id="th-header">
+  <div class="th-util"><div class="th-wrap">
+    <a class="th-fb" href="#" aria-label="Facebook">f</a>
+    <div class="th-car"><button aria-label="Vorige" data-th-prev><svg><use href="#th-left"/></svg></button><div class="th-car__msg" data-th-msg>Gratis verzending in Nederland</div><button aria-label="Volgende" data-th-next><svg><use href="#th-right"/></svg></button></div>
+    <div class="th-sel"><span>Nederland | EUR &euro; <svg><use href="#th-chev"/></svg></span><span>Nederlands <svg><use href="#th-chev"/></svg></span></div>
+  </div></div>
+  <div class="th-main"><div class="th-wrap">
+    <div class="th-main__l"><button class="th-burger" aria-label="Menu" aria-expanded="false" data-th-burger><svg width="26" height="26"><use href="#th-menu"/></svg></button><svg class="th-search" aria-label="Zoeken"><use href="#th-search"/></svg></div>
+    <a class="th-logo" href="/nordic-boost-6sjais/homepage/"><img src="/nordic-boost-6sjais/homepage/assets/products/logo.webp" alt="Nordic Boost Vitamins" width="300" height="146"></a>
+    <div class="th-main__r"><div class="th-sel"><span>Nederland | EUR &euro; <svg><use href="#th-chev"/></svg></span><span>Nederlands <svg><use href="#th-chev"/></svg></span></div><svg class="th-ico" width="26" height="26" aria-label="Account"><use href="#th-user"/></svg><svg class="th-ico" width="26" height="26" aria-label="Winkelwagen"><use href="#th-bag"/></svg></div>
+  </div></div>
+  <nav class="th-menu" aria-label="Hoofdmenu"><a href="/nordic-boost-6sjais/homepage/">Home</a><a href="/nordic-boost-6sjais/homepage/#nb-range">Assortiment</a><a href="/nordic-boost-6sjais/homepage/#nb-sub">Abonnement</a><a href="#">Verkooppunten</a><a href="#">Contact</a><a href="/nordic-boost-6sjais/homepage/#nb-trust">Voordelen Vloeibare Multivitaminen</a><a href="/nordic-boost-6sjais/homepage/#nb-faq">FAQ</a><a href="/nordic-boost-6sjais/homepage/#nb-trust">Over ons</a></nav>
+  <nav class="th-drawer" data-th-drawer aria-label="Mobiel menu"><a href="/nordic-boost-6sjais/homepage/">Home</a><a href="/nordic-boost-6sjais/homepage/#nb-range">Assortiment</a><a href="/nordic-boost-6sjais/homepage/#nb-sub">Abonnement</a><a href="#">Verkooppunten</a><a href="#">Contact</a><a href="/nordic-boost-6sjais/homepage/#nb-trust">Voordelen Vloeibare Multivitaminen</a><a href="/nordic-boost-6sjais/homepage/#nb-faq">FAQ</a><a href="/nordic-boost-6sjais/homepage/#nb-trust">Over ons</a></nav>
+</header>
+<!-- /THEME-ONLY -->
+
+<div class="nb-root" id="nb-root">
+<main id="top">
+<!-- NB-SECTION: quiz -->
+<section class="nb-quiz" data-nb-section="quiz" aria-label="Keuzehulp">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="nb-g-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB254"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+      <clipPath id="nb-g-clip"><path d="M14 22V222Q14 246 110 246T206 222V22Z"/></clipPath>
+    </defs>
+    <symbol id="nb-i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </svg>
+  <div class="nb-container" data-quiz></div>
+  <noscript><div class="nb-container"><p>Zet JavaScript aan om de keuzehulp te gebruiken, of <a href="/nordic-boost-6sjais/homepage/#nb-range">bekijk het assortiment</a>.</p></div></noscript>
+</section>
+<!-- /NB-SECTION -->
+</main>
+</div><!-- /.nb-root -->
+
+<!-- THEME-ONLY: niet exporteren, Dawn header/footer blijft (replica van de huidige footer) -->
+<footer class="th th-footer">
+  <div class="th-foot-news"><h2>Een kleine boost in je inbox</h2><p>Ontvang tips voor je dagelijkse vitamineroutine en hoor als eerste over nieuwe producten en aanbiedingen.</p><div class="th-field"><span>E-mail</span><svg><use href="#th-arrow"/></svg></div></div>
+  <div class="th-usp"><div class="th-wrap">
+    <div class="th-usp__i"><span class="th-round"><svg><use href="#th-truck"/></svg></span><div><b>Altijd gratis verzending in Nederland</b><small>Belgi&euml; &amp; Duitsland: gratis vanaf &euro;60</small></div></div>
+    <div class="th-usp__i"><span class="th-round"><svg><use href="#th-clock"/></svg></span><div><b>Voor 23:59 besteld</b><small>De volgende dag in huis</small></div></div>
+    <div class="th-usp__i"><span class="th-round"><svg><use href="#th-lock"/></svg></span><div><b>Veilig en vertrouwd betalen</b><small>Met jouw favoriete betaalmethode</small></div></div>
+  </div></div>
+  <div class="th-cols"><div class="th-wrap">
+    <div><img src="/nordic-boost-6sjais/homepage/assets/products/logo.webp" alt="Nordic Boost Vitamins" width="300" height="146"><p>Zorgvuldig samengestelde vloeibare voedingssupplementen voor eenvoudige dagelijkse ondersteuning van binnenuit.</p><div class="th-mail"><span class="th-round"><svg><use href="#th-mail"/></svg></span>info@nordicboost.shop</div></div>
+    <div><h4>Klantenservice</h4><ul><li><a href="#">Contact opnemen</a></li><li><a href="/nordic-boost-6sjais/homepage/#nb-faq">Veelgestelde vragen</a></li><li><a href="#">Verzending</a></li><li><a href="#">Retourneren</a></li></ul></div>
+    <div><h4>Informatie</h4><ul><li><a href="#">Privacybeleid</a></li><li><a href="#">Algemene voorwaarden</a></li><li><a href="#">Retourbeleid</a></li><li><a href="#">Verzendbeleid</a></li></ul></div>
+    <div><h4>Bedrijfsgegevens</h4>
+      <div class="th-co"><span class="th-round"><svg><use href="#th-building"/></svg></span><div><b>Nordic Boost Vitamins</b>KvK-nummer: 74365398<br>BTW-nummer: NL002195425B51</div></div>
+      <div class="th-co"><span class="th-round"><svg><use href="#th-pin"/></svg></span><div><b>Retouradres</b>Lipstraat 50 F<br>5151 RP Drunen<br>Nederland</div></div>
+      <div class="th-co"><span class="th-round"><svg><use href="#th-globe"/></svg></span><div><b>Website</b>www.nordicboost.shop</div></div>
+      <div class="th-pay"><span>iDEAL</span><span>Klarna</span><span>PayPal</span><span>Apple Pay</span></div></div>
+  </div></div>
+  <div class="th-bot"><div class="th-wrap"><span>&copy; 2026 Nordic Boost Vitamins. Alle rechten voorbehouden.</span><nav><a href="#">Privacy</a><a href="#">Voorwaarden</a><a href="#">Retourbeleid</a></nav></div></div>
+</footer>
+<!-- /THEME-ONLY -->
+
+<script>
+/* =====================================================================
+   NB-QUIZ (keuzehulp)  -> assets/nb-quiz.js
+   Prijzen, dagen, variant-ID's en het abonnement komen uit nordicboost.shop/products/<handle>.js (7 dec 2026).
+   In Shopify: product picker per advies, prijzen uit Liquid. SHOP wordt dan '' (zelfde domein).
+   ===================================================================== */
+(function(){
+  var SHOP = 'https://www.nordicboost.shop', PLAN = 691827048771, HOME = '/nordic-boost-6sjais/homepage/';
+  /* p = prijs in centen: [1 fles, 2-pack, abonnement]; id = variant [1 fles, 2-pack]; d = dagen per fles */
+  var P = {
+    ultimate:{ n:'Ultimate+', tint:'#E2EFD6', h:'ultimate-multivitamin-33-dagen-kopie', id:[54392723276099,53792378650947], p:[2495,4590,2246], d:33,
+      f:['Meer dan 60 voedingsstoffen in één shot van 15 ml','Vitaminen, mineralen, aminozuren en plantenextracten','Frisse sinaasappelsmaak'] },
+    woman:{ n:'Woman Active 50+', tint:'#F6E3E8', h:'woman-multivitamin-33-day-supply-500ml-kopie', id:[52685133414723,53710103183683], p:[2595,4790,2336], d:33,
+      f:['Meer dan 140 voedingsstoffen in één shot van 15 ml','Met vitamine A, C, D, E en alle B-vitamines','Frisse sinaasappelsmaak'], note:'Bevat collageen en cafeïne.' },
+    man:{ n:'Man 50+', tint:'#E0E5F3', h:'man-50-multivitamin-33-day-supply-500ml', id:[52620255691075,54201162170691], p:[2595,4790,2336], d:33,
+      f:['Meer dan 140 voedingsstoffen in één shot van 15 ml','Met vitamine A, C, D, E, K en alle B-vitamines','Frisse sinaasappelsmaak'], note:'Bevat cafeïne.' },
+    kids:{ n:'Super Kids', tint:'#FDEAD2', h:'super-kids-multivitamin-33-day-supply-500ml', id:[52620271321411,54201169314115], p:[2395,4390,2156], d:33,
+      f:['Speciaal voor kinderen vanaf 3 jaar','Met vitamine A, C, D en E, calcium, magnesium en zink','Frisse sinaasappelsmaak, één shot van 15 ml'] },
+    hsn:{ n:'Hair, Skin & Nails', tint:'#EBE0F1', h:'hair-skin-nails-33-dagen', id:[53792137511235,53792193511747], p:[2595,4790,2336], d:33,
+      f:['Biotine helpt normaal haar en een normale huid te behouden','Zink helpt normale nagels te behouden','Meer dan 20 voedingsstoffen in één shot van 15 ml'], note:'Bevat collageen van rund.' },
+    collagen:{ n:'Collagen 10.000 Marine', tint:'#E3EBF6', h:'collagen-5000-marine-sugar-free-33-day-supply-500ml', id:[52620286361923,53713545888067], p:[3295,6190,2966], d:20,
+      f:['10.000 mg viscollageen in één shot van 25 ml','Met vitamine C, biotine en hyaluronzuur','Frisse bessensmaak'], note:'Bevat vis.' },
+    menoplus:{ n:'Menoplus+ Collagen', tint:'#F3DCE2', h:'collagen-menoplus-20-dagen', id:[53861258625347,53861378720067], p:[4495,8490,4046], d:20,
+      f:['10.000 mg viscollageen in één shot van 25 ml','Met rode klaver, maca en ashwagandha','Vrij van suiker, gluten en lactose'], note:'Bevat vis en soja.' }
+  };
+  var START = { k:'start', q:'Hoe wil je beginnen?', o:[ ['fles','Met één fles','Eerst rustig proberen'], ['pack','Met een 2-pack','Voordeliger dan twee losse flessen'], ['abo','Met een abonnement','Elke maand in huis, 10% korting en altijd opzegbaar'] ] };
+  var Q = {
+    wie:{ k:'wie', q:'Voor wie zoek je een shot?', o:[ ['vrouw','Voor mezelf (vrouw)'], ['man','Voor mezelf (man)'], ['kind','Voor mijn kind'] ] },
+    kind:{ k:'kind', q:'Hoe oud is je kind?', o:[ ['onder3','Jonger dan 3 jaar'], ['vanaf3','3 jaar of ouder'] ] },
+    leeftijd:{ k:'leeftijd', q:'Hoe oud ben je?', o:[ ['onder50','Jonger dan 50'], ['vanaf50','50 of ouder'] ] },
+    doel:{ k:'doel', q:'Waar ben je naar op zoek?', o:[ ['multi','Een complete multivitamine','Je dagelijkse vitaminen en mineralen in één shot'], ['huid','Iets voor haar, huid en nagels','Met biotine en zink'], ['collageen','Collageen','Zoveel mogelijk collageen per shot'], ['overgang','Iets voor tijdens de overgang','Gemaakt voor vrouwen in deze fase'] ] },
+    vis:{ k:'vis', q:'Is collageen van vis oké voor jou?', o:[ ['ja','Ja, prima'], ['nee','Liever niet van vis'] ] },
+    soort:{ k:'soort', q:'Wat past het best bij je?', o:[ ['metcollageen','Een shot met collageen','10.000 mg viscollageen en plantenextracten'], ['multi','Een complete multivitamine','Veel verschillende vitaminen en mineralen'] ] }
+  };
+  /* volgende vraag op basis van de antwoorden; null = advies */
+  function next(a){
+    if(!a.wie) return Q.wie;
+    if(a.wie==='kind'){ if(!a.kind) return Q.kind; if(a.kind==='onder3') return null; }
+    else {
+      if(!a.leeftijd) return Q.leeftijd;
+      if(!a.doel) return a.wie==='vrouw' ? Q.doel : { k:'doel', q:Q.doel.q, o:Q.doel.o.slice(0,3) };
+      if(a.doel==='collageen' && !a.vis) return Q.vis;
+      if(a.doel==='overgang' && !a.soort) return Q.soort;
+    }
+    return a.start ? null : START;
+  }
+  function advice(a){
+    if(a.wie==='kind') return a.kind==='onder3' ? null : { p:'kids', alt:'ultimate', altT:'Ook een shot voor jezelf?', why:'Super Kids is de multivitamine voor kinderen vanaf 3 jaar. Vloeibaar, dus geen pillen om door te slikken.' };
+    var old = a.leeftijd==='vanaf50', w = a.wie==='vrouw', multi = old ? (w?'woman':'man') : 'ultimate';
+    if(a.doel==='huid') return { p:'hsn', alt:'collagen', why:'Je zoekt iets voor haar, huid en nagels. Daar is dit shot speciaal voor samengesteld.' };
+    if(a.doel==='collageen') return a.vis==='ja'
+      ? { p:'collagen', alt:'hsn', why:'Je zoekt vooral collageen. Dit shot bevat 10.000 mg per dag en viscollageen is voor jou geen probleem.' }
+      : { p:'hsn', alt:multi, why:'Je wilt collageen, maar liever niet van vis. In dit shot zit 1.000 mg collageen van rund, samen met biotine en zink.' };
+    if(a.doel==='overgang' && a.soort==='metcollageen') return { p:'menoplus', alt:old?'woman':'hsn', why:'Menoplus+ is ontwikkeld voor vrouwen in de overgang en combineert collageen met plantenextracten.' };
+    if(a.doel==='overgang') return old
+      ? { p:'woman', alt:'menoplus', why:'Je kiest liever een complete multivitamine. Woman Active 50+ is speciaal samengesteld voor vrouwen vanaf 50.' }
+      : { p:'ultimate', alt:'menoplus', why:'Je kiest liever een complete multivitamine. Ultimate+ is onze meest complete voor volwassenen onder de 50.' };
+    return { p:multi, alt:old&&w?'menoplus':(w?'hsn':'collagen'), why: old
+      ? 'Je zoekt een complete multivitamine en bent 50 of ouder. Dit shot is speciaal samengesteld voor '+(w?'vrouwen':'mannen')+' vanaf 50.'
+      : 'Je zoekt alles in één shot. Ultimate+ is de meest complete vloeibare multivitamine van Nordic Boost.' };
+  }
+
+  var el = document.querySelector('[data-quiz]'), lastFill = 0, first = true;
+  function ico(i){ return '<svg class="nb-ico" aria-hidden="true"><use href="#nb-i-'+i+'"/></svg>'; }
+  function esc(s){ return s.replace(/&/g,'&amp;'); }
+  function eur(c){ return '€'+(c/100).toFixed(2).replace('.',','); }
+  function glass(){ return '<svg class="nb-glass" viewBox="0 0 220 262" aria-hidden="true"><path d="M14 22V222Q14 246 110 246T206 222V22Z" fill="currentColor" opacity=".09"/><g clip-path="url(#nb-g-clip)"><g class="nb-glass__liq"><rect x="10" y="50" width="200" height="420" fill="url(#nb-g-liq)"/><ellipse cx="110" cy="50" rx="97" ry="11" fill="#FFD08F"/></g></g><path d="M34 46V206" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".26"/><path d="M14 22V222Q14 246 110 246T206 222V22" fill="none" stroke="currentColor" stroke-width="4" opacity=".75"/><ellipse cx="110" cy="22" rx="96" ry="12" fill="none" stroke="currentColor" stroke-width="4" opacity=".75"/></svg>'; }
+  /* antwoorden staan in de hash: terugknop van de browser werkt en een advies is te delen */
+  function read(){
+    var a = {}, keys = [], parts = location.hash.replace(/^#/,'').split('.').filter(Boolean);
+    for(var i=0;i<parts.length;i++){ var q = next(a); if(!q || !q.o.some(function(o){ return o[0]===parts[i]; })) break; a[q.k] = parts[i]; keys.push(parts[i]); }
+    return { a:a, keys:keys };
+  }
+  function go(keys){ var h = keys.join('.'); if(h) location.hash = h; else { history.pushState(null,'',location.pathname+location.search); render(); } }
+  function left(a){ /* langste resterende route, voor de vulling van het cupje */
+    var q = next(a); if(!q) return 0; return 1 + Math.max.apply(null, q.o.map(function(o){ var b = {}; for(var k in a) b[k]=a[k]; b[q.k]=o[0]; return left(b); })); }
+
+  function render(){
+    var s = read(), q = next(s.a), n = s.keys.length;
+    if(q) question(q, s, n); else result(advice(s.a), s);
+    if(!first){ var h = el.querySelector('h1'); h.focus({preventScroll:true}); var y = el.getBoundingClientRect().top + scrollY - 20; if(scrollY > y || innerWidth < 900) scrollTo(0, Math.max(0,y)); }
+    first = false;
+  }
+  function question(q, s, n){
+    var fill = n/(n+left(s.a)), say = n===0 ? 'Elk antwoord vult je shot.' : (left(s.a)===1 ? 'Nog één vraag.' : 'Je shot vult zich.');
+    el.innerHTML = '<div class="nb-q" style="--fill:'+lastFill+'"><div class="nb-q__main nb-q__anim"><div><div class="nb-q__step"><span class="nb-q__mini">'+glass()+'</span><span>Vraag '+(n+1)+'</span></div><h1 tabindex="-1">'+q.q+'</h1></div><div class="nb-q__opts">'+
+      q.o.map(function(o){ return '<button type="button" class="nb-q__opt" data-v="'+o[0]+'"><span><b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')+'</span><span class="nb-q__go">'+ico('right')+'</span></button>'; }).join('')+
+      '</div><div class="nb-q__foot">'+(n?'<button type="button" class="nb-link" data-back>Vorige vraag</button>':'<span>Hooguit vijf korte vragen. Je e-mailadres is niet nodig.</span>')+'</div></div><div class="nb-q__side" aria-hidden="true">'+glass()+'<p>'+say+'</p></div></div>';
+    var box = el.firstChild; box.offsetWidth; requestAnimationFrame(function(){ box.style.setProperty('--fill', fill); }); lastFill = fill;
+    var busy = false;
+    box.addEventListener('click', function(e){
+      if(busy) return;
+      if(e.target.closest('[data-back]')) return go(s.keys.slice(0,-1));
+      var b = e.target.closest('[data-v]'); if(!b) return; busy = true; b.classList.add('is-on');
+      setTimeout(function(){ go(s.keys.concat(b.dataset.v)); }, 180);
+    });
+  }
+  function result(r, s){
+    lastFill = 0;
+    if(!r){
+      el.innerHTML = '<div class="nb-r nb-r--none"><h1 tabindex="-1">Nog even wachten met een shot</h1><p class="nb-r__why">Super Kids is gemaakt voor kinderen vanaf 3 jaar. Voor jongere kinderen hebben we geen passend product.</p><div class="nb-r__cta"><button type="button" class="nb-link" data-again>Zoek een shot voor jezelf</button><a class="nb-link" href="'+HOME+'#nb-range">Bekijk het assortiment</a></div></div>';
+    } else {
+      var p = P[r.p], alt = P[r.alt], sel = { fles:0, pack:1, abo:2 }[s.a.start], save = p.p[0]*2-p.p[1];
+      var opts = [ ['1 fles', p.d+' dagen, '+eur(Math.round(p.p[0]/p.d))+' per dag'], ['2-pack', (p.d*2)+' dagen, '+eur(save).replace(',00','')+' voordeel'], ['Abonnement', '1 fles per maand, 10% korting'] ];
+      var url = function(i){ return SHOP+'/cart/add?id='+p.id[i===1?1:0]+'&quantity=1'+(i===2?'&selling_plan='+PLAN:''); };
+      var page = function(x){ return SHOP+'/products/'+x.h; };
+      el.innerHTML = '<div class="nb-r" style="--tint:'+p.tint+'"><div class="nb-r__media"><img src="/nordic-boost-6sjais/homepage/assets/quiz/'+r.p+'.webp" alt="Fles '+esc(p.n)+'"></div><div class="nb-r__main nb-q__anim"><div><p class="nb-r__kick">Dit past bij jou</p><h1 tabindex="-1">'+esc(p.n)+'</h1><p class="nb-r__why">'+r.why+'</p></div>'+
+        '<ul class="nb-r__facts">'+p.f.map(function(f){ return '<li>'+ico('check')+'<span>'+f+'</span></li>'; }).join('')+'</ul>'+
+        '<div><fieldset class="nb-r__buy"><legend class="nb-sr">Kies je verpakking</legend>'+opts.map(function(o,i){ return '<label><input type="radio" name="nb-buy" value="'+i+'"'+(i===sel?' checked':'')+'><span>'+o[0]+'</span><b>'+eur(p.p[i])+'</b><small>'+o[1]+'</small></label>'; }).join('')+'</fieldset>'+
+        '<div class="nb-r__cta"><a class="nb-btn nb-btn--orange" data-cart href="'+url(sel)+'"><span>In winkelmand</span><span class="nb-btn__dot">'+ico('arrow')+'</span></a><a class="nb-link" href="'+page(p)+'">Meer over dit product</a></div>'+
+        '<p class="nb-r__note">'+(p.note?p.note+' ':'')+'Zwanger, medicijngebruik of een allergie? Lees het etiket en overleg eerst met je arts of apotheker.</p></div></div></div>'+
+        '<div class="nb-r__more"><a class="nb-r__alt" style="--tint:'+alt.tint+'" href="'+page(alt)+'"><img src="/nordic-boost-6sjais/homepage/assets/quiz/'+r.alt+'.webp" alt=""><span><small>'+(r.altT||'Ook interessant voor jou')+'</small><b>'+esc(alt.n)+'</b></span></a><button type="button" class="nb-link" data-again>Opnieuw doen</button></div>';
+      el.querySelector('.nb-r__buy').addEventListener('change', function(e){ el.querySelector('[data-cart]').href = url(+e.target.value); });
+    }
+    el.querySelector('[data-again]').addEventListener('click', function(){ go([]); });
+  }
+  window.addEventListener('popstate', render);
+  render();
+})();
+
+/* THEME-ONLY: gedrag van de header-replica (in Shopify doet Dawn dit zelf) */
+(function(){
+  var h = document.getElementById('th-header'); if(!h) return;
+  var msgs = ['Gratis verzending in Nederland','Voor 23:59 besteld, de volgende dag in huis'], i = 0, m = h.querySelector('[data-th-msg]');
+  function show(d){ i = (i+d+msgs.length)%msgs.length; m.textContent = msgs[i]; }
+  h.querySelector('[data-th-prev]').addEventListener('click', function(){ show(-1); });
+  h.querySelector('[data-th-next]').addEventListener('click', function(){ show(1); });
+  var b = h.querySelector('[data-th-burger]'), d = h.querySelector('[data-th-drawer]');
+  b.addEventListener('click', function(){ var o = d.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('.th a[href^="#"]'); if(!a) return; var id = a.getAttribute('href'); if(id.length<2) return; d.classList.remove('is-open');
+    var t = document.querySelector(id); if(!t) return; e.preventDefault(); var y = t.getBoundingClientRect().top + window.scrollY - 20;
+    if(window.NB && NB.lenis()) NB.lenis().scrollTo(y); else window.scrollTo({top:y, behavior:'smooth'});
+  });
+})();
+</script>
+<script src="/_miju/feedback.js"></script>
+</body>
+</html>
