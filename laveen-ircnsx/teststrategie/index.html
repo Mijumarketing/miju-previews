@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laveen | Teststrategie Meta | MIJU Marketing</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Playwrite+TZ:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, rustig, persoonlijk; een pitch die voelt als Laveen zelf, door vrouwen voor vrouwen.
+   IDEA: een testplan dat leest als een Laveen nieuwsbrief: zachte salie vlakken, olijfgroene koppen, handschrift als accent.
+   PICTURE: de testmatrix zelf: 3 angles x 3 content types, de echte statics in een raster.
+   COLOUR and TYPE: crème #F9F8F0, salie #ECF3E7 en #BDD5AE, olijf #524F24, accent #838C36, roze van het etiket #D9607A; Raleway + Playwrite TZ.
+   LAYOUT: documentvorm, conclusie eerst, per angle een band met feed-previews van de ads. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FDFDFB,#1E1D14);--cream:light-dark(#F9F8F0,#26251A);--sage:light-dark(#ECF3E7,#2B3024);--sage2:light-dark(#BDD5AE,#4A5A3C);
+--ink:light-dark(#3B3A22,#ECEBDD);--olive:light-dark(#524F24,#D9D6A8);--acc:light-dark(#838C36,#B7C26A);--pink:light-dark(#C94F6B,#F09AAE);
+--line:light-dark(#E2E4D6,#3A3A2A);--card:light-dark(#FFFFFF,#22211A);--muted:light-dark(#6B6A55,#B5B3A0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Raleway,"Helvetica Neue",Arial,sans-serif;font-weight:500;overflow-x:clip}
+h1,h2,h3{color:var(--olive);font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+.script{font-family:"Playwrite TZ",cursive;font-weight:300;color:var(--acc)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+p{margin:0 0 1em;max-width:68ch}.muted{color:var(--muted);font-size:14px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sage);padding-bottom:clamp(36px,5vw,64px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.logo{height:44px;width:auto}
+:root[data-theme=dark] .logo{filter:brightness(2.6) saturate(.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:brightness(2.6) saturate(.6)}}
+.x{font-size:14px;color:var(--olive);font-weight:600}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:.35em}
+.hero .script{font-size:clamp(20px,2.4vw,28px);display:block;margin-bottom:14px}
+.lead{font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.fact{background:var(--card);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:22px;color:var(--olive)}.fact span{font-size:13px;color:var(--muted)}
+.matrix{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+.matrix img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;box-shadow:0 6px 18px rgb(60 60 20 / .12)}
+.mh{font-size:12px;font-weight:700;color:var(--olive);text-align:center;line-height:1.2}
+.ml{font-size:13px;font-weight:700;color:var(--olive);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top"><img class="logo" src="/laveen-ircnsx/teststrategie/img/logo.png" alt="Laveen"><span class="x">Teststrategie Meta · MIJU Marketing · december 2026</span></div>
+  <div class="hgrid">
+   <div>
+    <span class="script">Eén product, één vrouw, drie verhalen</span>
+    <h1>De eerste test voor de Vega Mama Multi: drie hypotheses, negen ads, en daarna bouwen we door op de data</h1>
+    <p class="lead">We testen drie angles voor de vrouw met kinderwens, elk in drie content types die in de moeder en baby niche het langst blijven draaien. Achter elke advertentie zit een hypothese, zodat we na deze eerste ronde niet alleen weten <em>wat</em> werkt, maar ook <em>waarom</em>. Daarop bouwen we verder met iteraties, variaties en nieuwe ideeën, en wat we leren nemen we mee naar de website en de flows in Klaviyo.</p>
+    <div class="facts">
+     <div class="fact"><b>9</b><span>statics, klaar om te lanceren</span></div>
+     <div class="fact"><b>3</b><span>hypotheses over haar grootste twijfel</span></div>
+     <div class="fact"><b>€100</b><span>per dag op één product</span></div>
+    </div>
+   </div>
+   <div class="matrix" aria-label="Testmatrix: drie angles maal drie content types">
+    <span></span><span class="mh">Social proof</span><span class="mh">Lifestyle</span><span class="mh">Product demo</span>
+    <span class="ml">Overzicht</span><img src="/laveen-ircnsx/teststrategie/img/1-1.jpg" alt="#1.1"><img src="/laveen-ircnsx/teststrategie/img/1-2.jpg" alt="#1.2"><img src="/laveen-ircnsx/teststrategie/img/1-3.jpg" alt="#1.3">
+    <span class="ml">Zuiver</span><img src="/laveen-ircnsx/teststrategie/img/2-1.jpg" alt="#2.1"><img src="/laveen-ircnsx/teststrategie/img/2-2b.jpg" alt="#2.2"><img src="/laveen-ircnsx/teststrategie/img/2-3.jpg" alt="#2.3">
+    <span class="ml">Slikken</span><img src="/laveen-ircnsx/teststrategie/img/3-1.jpg" alt="#3.1"><img src="/laveen-ircnsx/teststrategie/img/3-2.jpg" alt="#3.2"><img src="/laveen-ircnsx/teststrategie/img/3-3.jpg" alt="#3.3">
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;color:var(--olive);font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--sage);outline:none}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="scroll">
+ <a href="#waarom">Waarom dit product</a><a href="#persona">Voor wie</a><a href="#markt">De markt</a><a href="#opzet">Testopzet</a>
+ <a href="#overzicht">1 Overzicht</a><a href="#zuiver">2 Zuiver</a><a href="#slikken">3 Slikken</a><a href="#daarna">Daarna</a>
+</div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.list{list-style:none;padding:0;margin:0}.list li{padding:12px 0;border-bottom:1px solid var(--line)}.list li b{color:var(--olive)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="waarom"><div class="wrap two">
+ <div>
+  <span class="script">Waarom de Vega Mama Multi</span>
+  <h2>Wie hier binnenkomt, blijft jaren klant</h2>
+  <p>De Vega Mama Multi is het vroegste instapmoment in jullie klantreis. Eén potje van kinderwens tot en met borstvoeding, en daarna volgt de vitamine D voor de baby vanzelf. Precies de route uit ons groeiplan: eerder in de funnel binnenkomen, zodat de klant niet pas bij het schap van de drogist voor het eerst van Laveen hoort.</p>
+ </div>
+ <ul class="list">
+  <li><b>Al bewezen in jullie account.</b> De Mama Multi static haalde 204 aankopen voor €7,96 per aankoop, ROAS 5,14 (Meta-attributie, €1.624 spend).</li>
+  <li><b>Past bij jullie eigen focus.</b> Meta richt zich sinds december op kinderwens en zwanger.</li>
+  <li><b>Herhaalaankoop zit erin.</b> Een potje is 30 dagen, met navulverpakking en herhaalservice.</li>
+  <li><b>Sterke bewijslast.</b> 4,94 op de productpagina en 4,92 uit 988 reviews merkbreed.</li>
+ </ul>
+</div></section>
+
+<style>
+.pband{background:var(--cream)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.q{background:var(--card);border-radius:16px;padding:18px 18px 14px;border:1px solid var(--line)}
+.q p{font-size:16px;margin-bottom:8px;color:var(--ink)}.q span{font-size:13px;color:var(--muted)}
+</style>
+<section class="band pband" id="persona"><div class="wrap">
+ <span class="script">Voor wie</span>
+ <h2>De vrouw met kinderwens wil het goed doen, maar ziet door de bomen het bos niet meer</h2>
+ <p>27 tot 37 jaar, net gestopt met de pil of al een tijdje aan het proberen. Ze leest etiketten en wil vanaf dag één het beste voor haar toekomstige kindje. Zwanger worden kan ze niet sturen. Wat ze in haar lichaam stopt wel. Dit is hoe ze het zelf zegt:</p>
+ <div class="quotes">
+  <div class="q"><p>"uiteindelijk is het moeilijk om het bos door de bomen nog te zien"</p><span>Forum Ouders van Nu, kinderwens</span></div>
+  <div class="q"><p>"ergens is er natuurlijk ook altijd de angst dat we te lang hebben gewacht"</p><span>Forum Ouders van Nu, kinderwens</span></div>
+  <div class="q"><p>"voelde me niet prettig bij de vitamine A die eraan is toegevoegd"</p><span>Forum Ouders van Nu, over een andere mama multi</span></div>
+  <div class="q"><p>"ik vind de tabletten erg groot om doorgeslikt te krijgen. en breken lukt mij helaas niet"</p><span>Review van een andere mama multi, Superfoodstore</span></div>
+ </div>
+ <p class="muted" style="margin-top:14px">Klanttaal letterlijk overgenomen uit fora en reviews. De reviews op de advertenties zelf komen alleen van Vega Mama Multi kopers (Junip).</p>
+</div></section>
+
+<style>
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.m{background:var(--sage);border-radius:18px;padding:20px}
+.m h3{margin-bottom:.3em}.m .tag{font-size:12px;font-weight:700;color:var(--acc);display:block;margin-bottom:6px}
+.m p{font-size:15px;margin-bottom:.6em}.m em{color:var(--olive);font-style:normal;font-weight:600}
+</style>
+<section class="band" id="markt"><div class="wrap">
+ <span class="script">Wat we zien in de markt</span>
+ <h2>De markt bevestigt alle drie de angles, en laat zien hoe de tekst moet klinken</h2>
+ <p>We hebben de Meta Ads Library en Trendtrack doorzocht op Nederlandse advertenties rond kinderwens en zwangerschapsvitamines, plus de langstlopende statics van internationale prenatal merken via Konvert.</p>
+ <div class="mk">
+  <div class="m"><span class="tag">Laveen nu</span><h3>De keuzehulp en een warme toon</h3><p>Jullie actieve ads openen met herkenning: <em>"Bewust kiezen kan best overweldigend zijn."</em> Dat is precies onze angle Overzicht. Wij koppelen dat gevoel direct aan één product.</p></div>
+  <div class="m"><span class="tag">MOM PWDR, preconceptie</span><h3>Gevoel eerst, product daarna</h3><p>Hun statics draaiden 140 tot 160 dagen met een opbouw die we overnemen: eerst haar gevoel, dan <em>"er is iets wat je wél kunt doen"</em>, dan het product. Of een klantquote als eerste regel.</p></div>
+  <div class="m"><span class="tag">Yummygums</span><h3>Slikken is een levend pijnpunt</h3><p>Ruim vijftien actieve varianten met de kop <em>"Geen grote pillen"</em>, voor mama gummies. De vraag is er dus. Laveen geeft hetzelfde antwoord zonder over te stappen op een snoepje: open de capsule.</p></div>
+  <div class="m"><span class="tag">Internationale prenatal merken</span><h3>Drie formats winnen</h3><p>Lifestyle met moeder en product (Moom Health, 7 tot 10 maanden), alles voor elke fase in één beeld (Perelel, nog actief) en klantverhalen in een chatbubbel (Bird &amp; Be, 16 maanden).</p></div>
+ </div>
+ <p class="muted" style="margin-top:14px">Bronnen: Meta Ads Library en Trendtrack (actieve en recente Nederlandse ads, 7 december 2026), Konvert (looptijd van statics). Looptijd zegt iets over volhouden, niet gegarandeerd over winst.</p>
+</div></section>
+
+<style>
+.oband{background:var(--sage)}
+.tree{display:grid;gap:10px}
+.node{background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
+.node code{font:600 14px/1.5 Raleway,sans-serif;color:var(--olive);overflow-wrap:anywhere}
+.node small{display:block;color:var(--muted);font-size:13px}
+.kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-left:22px;border-left:2px solid var(--sage2);margin-left:10px}
+@media(max-width:760px){.kids{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--olive);font-weight:700;background:var(--cream)}
+</style>
+<section class="band oband" id="opzet"><div class="wrap">
+ <span class="script">De testopzet</span>
+ <h2>Eén campagne, drie ad sets, negen ads: elke angle krijgt een eerlijke kans</h2>
+ <p>Een angle testen we nooit met één advertentie. Daarom krijgt elke angle drie content types. Werkt een angle in alle drie, dan weten we dat het de boodschap is en niet het plaatje.</p>
+ <div class="tree">
+  <div class="node"><code>001 | MI | Vega Mama Multi | startdatum</code><small>Campagne · CBO · €100 per dag · alleen nieuwe klanten, bestaande klanten uitgesloten · landingspagina: productpagina Vega Mama Multi</small></div>
+  <div class="kids">
+   <div class="node"><code>01 | Overzicht | NEW | Static | Geen offer | datum</code><small>#1.1 · #1.2 · #1.3</small></div>
+   <div class="node"><code>02 | Zuiver | NEW | Static | Geen offer | datum</code><small>#2.1 · #2.2 · #2.3</small></div>
+   <div class="node"><code>03 | Slikken | NEW | Static | Geen offer | datum</code><small>#3.1 · #3.2 · #3.3</small></div>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">Hoe we beslissen</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Moment</th><th>Waar we naar kijken</th><th>Beslissing</th></tr></thead>
+  <tbody>
+   <tr><td>Dag 1 tot 3</td><td>CTR, CPC en klikken naar de productpagina per ad</td><td>Niets uitzetten, Meta laten leren</td></tr>
+   <tr><td>Per ad set bij 5x de doel-CPA aan spend</td><td>Kosten per aankoop en ROAS, met Shopify als leidende bron</td><td>Onder de doel-CPA: houden. Ruim erboven: uit en de learning vastleggen</td></tr>
+   <tr><td>Na de eerste testronde</td><td>Welke angle en welk content type het best presteren, en waarom</td><td>Input voor de volgende ronde: iteraties, variaties en nieuwe angles</td></tr>
+  </tbody>
+ </table></div>
+ <p class="muted" style="margin-top:12px">De doel-CPA en break-even ROAS (volgens jullie rond 2,3) leggen we per product vast in de onboarding. Bij een product van €18,99 testen we tot 5x de doel-CPA, omdat de uitkomst dan betrouwbaarder is.</p>
+</div></section>
+
+<style>
+.angle{border-top:1px solid var(--line)}
+.akop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-bottom:28px}
+.hyp{background:var(--sage);border-radius:18px;padding:18px 20px}
+.hyp b{color:var(--olive);display:block;margin-bottom:4px}.hyp p{margin:0;font-size:15px}
+.creas{display:grid;gap:22px}
+.crea{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;padding:22px;background:var(--cream);border-radius:22px}
+.post{background:var(--card);border-radius:14px;border:1px solid var(--line);overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:400;color:var(--ink)}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--sage) url(/laveen-ircnsx/teststrategie/img/logo.png) center/78% no-repeat;flex:none}
+.ph b{font-size:14px;display:block;line-height:1.2}.ph small{font-size:12px;color:var(--muted)}
+.pt{padding:0 12px 10px;font-size:14px;line-height:1.45;white-space:pre-line}
+.post img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:light-dark(#F2F3EE,#2A2920)}
+.pf small{font-size:11px;color:var(--muted);display:block}.pf b{font-size:14px;line-height:1.3}
+.cta{flex:none;font-size:13px;font-weight:600;background:light-dark(#E4E6DC,#3A3A2C);border-radius:6px;padding:8px 10px}
+.meta .name{font:600 13px/1.4 Raleway,sans-serif;color:var(--acc);overflow-wrap:anywhere;margin-bottom:6px}
+.meta h3{font-size:22px}
+.meta dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:14px 0 0;font-size:15px}
+.meta dt{font-weight:700;color:var(--olive)}.meta dd{margin:0}
+.copy{margin-top:14px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--sage2);background:var(--card);color:var(--olive);font:600 14px Raleway,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:820px){.akop,.crea{grid-template-columns:1fr}.post{max-width:420px}}
+.alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.alt figure{margin:0}.alt img{width:100%;border-radius:10px;display:block}.alt figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+</style>
+<div id="angles"></div>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.st{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.st b{display:block;color:var(--olive);font-size:18px;margin-bottom:4px}.st p{font-size:15px;margin:0}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+.end{background:var(--sage)}
+</style>
+<section class="band end" id="daarna"><div class="wrap">
+ <span class="script">Na de eerste test</span>
+ <h2>Dit is het begin: elke week testen we verder op wat de data laat zien</h2>
+ <p>Deze negen ads zijn de eerste ronde. Daarna draait het testen door, op basis van de cijfers:</p>
+ <ul class="list" style="margin-bottom:26px">
+  <li><b>Iteraties.</b> Wat werkt, maken we beter: nieuwe headlines, hooks en beelden op dezelfde angle.</li>
+  <li><b>Variaties.</b> Dezelfde boodschap in andere formats, zoals video, UGC en carrousels.</li>
+  <li><b>Nieuwe ideeën.</b> Nieuwe angles en persona's uit de research, en wat de test ons leert over haar twijfels.</li>
+ </ul>
+ <p>En het stopt niet bij Meta. Zegt de advertentie A, dan zegt de pagina A en de welkomstflow ook A.</p>
+ <div class="flow">
+  <div class="st"><b>Advertentie</b><p>De winnende angle krijgt iteraties: nieuwe headlines, video en UGC op dezelfde boodschap.</p></div>
+  <div class="st"><b>Pagina</b><p>Per winnende angle een landingspagina die hetzelfde verhaal vertelt, met de bundel en het abonnement als voordeel dat retail niet heeft.</p></div>
+  <div class="st"><b>Klaviyo</b><p>Wie binnenkomt op "wat er niet in zit", krijgt een welkomstflow die daarover gaat. Daarna de vitamine D voor de baby.</p></div>
+ </div>
+ <p>Na de eerste ronde delen we per angle wat werkte en waarom, en wat we daarna gaan testen. Zo groeit er elke week een sterkere set, gebouwd op data in plaats van gevoel.</p>
+ <p class="muted">MIJU Marketing · Juliette Gootzen · info@miju-marketing.com</p>
+</div></section>
+
+<script>
+{
+const A=[
+{id:'overzicht',n:1,tag:'Overzicht',title:'Eén ding minder om over na te denken',
+ feel:'Rust. Eén simpele keuze in een fase vol vragen.',
+ hyp:'Als we de overweldiging rond supplementen benoemen en de Vega Mama Multi neerzetten als één keuze voor de hele reis, dan klikken en kopen vrouwen met kinderwens meer. In een proces dat ze niet kunnen sturen, willen ze iets wat ze wél kunnen regelen.',
+ proof:'Laveen opent nu al met "Bewust kiezen kan best overweldigend zijn". Op het forum: "moeilijk om het bos door de bomen nog te zien".',
+ ads:[
+ {v:1,type:'Social proof',img:'1-1',on:'Van kinderwens tot borstvoeding. Eén potje.',hl:'Eén potje, van kinderwens tot borstvoeding',cta:'Nu kopen',
+  pt:'"Een betrouwbare, pure aanvulling die ik al jaren gebruik tijdens kinderwens, zwangerschap en borstvoeding." ⭐⭐⭐⭐⭐ Marisya E.\n\nJe hoeft niet in elke fase opnieuw uit te zoeken welke vitamines je nodig hebt. 🤍\n\nDe Vega Mama Multi gaat met je mee van kinderwens tot en met borstvoeding:\n🌿 1 capsule per dag\n🌿 Met actief folaat\n🌿 28 vitamines, mineralen en kruidenextracten\n🌿 0% toevoegingen\n\nLaveen scoort een 4,92 uit 988 reviews.',
+  why:'Een klantquote als eerste regel, zoals de langstlopende statics van MOM PWDR. Marisya zegt precies wat onze hypothese belooft: één potje voor de hele reis.'},
+ {v:2,type:'Lifestyle',img:'1-2',on:'Eén ding minder om over na te denken.',hl:'Eén ding minder om over na te denken',cta:'Meer informatie',
+  pt:'Foliumzuur, vitamine D, ijzer, jodium… en dan nog de vraag welke dosering. Als je zwanger wilt worden, komt er ineens een hoop op je af. 🤍\n\nEén ding kun je alvast van je lijstje strepen.\n\nDe Vega Mama Multi: 1 capsule per dag, met actief folaat en 28 vitamines, mineralen en kruidenextracten. Van kinderwens tot en met borstvoeding, dus je hoeft onderweg niet te wisselen.\n\nPuur, vegan en zonder toevoegingen. 🌿',
+  why:'Gevoel eerst, dan de oplossing: de opbouw die bij MOM PWDR 140 dagen bleef draaien. Het rustige ochtendbeeld laat haar zichzelf herkennen.'},
+ {v:3,type:'Product Demonstration',img:'1-3',on:'Door de bomen het vitaminebos niet meer zien?',hl:'1 capsule per dag, voor elke fase',cta:'Meer informatie',
+  pt:'Door de bomen het vitaminebos niet meer zien? Je bent niet de enige. 🌿\n\nWij maakten het simpel: één potje voor de hele reis.\n✔️ Kinderwens\n✔️ Zwanger\n✔️ Borstvoeding\n\nElke dag 1 capsule, met actief folaat en 28 vitamines, mineralen en kruidenextracten. Zonder vulstoffen, zoetstoffen of kleurstoffen.\n\nBekijk wat erin zit 👇',
+  why:'Laat in één beeld zien dat ze niet hoeft te wisselen, zoals het fasegrid van Perelel dat nog altijd draait.'}
+ ]},
+{id:'zuiver',n:2,tag:'Zuiver',title:'Het beste voor je kindje begint al vóór de positieve test',
+ feel:'Vertrouwen. Ze kiest al bewust wat ze eet, en wil hetzelfde voor wat ze haar toekomstige kindje meegeeft.',
+ hyp:'Als we laten zien wat er níet in de Vega Mama Multi zit, dan raken we de vrouw met kinderwens die etiketten leest. Zij twijfelt al over wat er in supplementen zit en wil haar lichaam alleen geven wat erin hoort.',
+ proof:'Reviews van Laveen: "zonder rotzooi", "zonder poespas", "troepvrije supplementen". Op het forum: twijfel over toegevoegde vitamine A bij een concurrent.',
+ ads:[
+ {v:1,type:'Social proof',img:'2-1',on:'Zo omschrijven mama\'s hun Vega Mama Multi',hl:'Zonder rotzooi. Zonder poespas.',cta:'Nu kopen',
+  pt:'"Top multivitamine zonder rotzooi" ⭐⭐⭐⭐⭐ Nathalie W.\n\nZo omschrijven mama\'s hun Vega Mama Multi. 🤍\n\nLaveen begon toen Jo zelf zwanger was en suiker vond in een flesje vitamine D. Daarom zit er in de Vega Mama Multi alleen wat erin hoort:\n🌿 Actief folaat (5-MTHF)\n🌿 28 vitamines, mineralen en kruidenextracten\n🌿 Geen vulstoffen, zoetstoffen, kleurstoffen of suiker\n\nVegan gecertificeerd en B Corp.',
+  why:'De woorden van klanten zelf ("zonder rotzooi") zijn sterker dan elke claim van ons. Jo\'s verhaal geeft het merk een gezicht.'},
+ {v:2,type:'Lifestyle',img:'2-2b',on:'Het beste voor je kindje begint al vóór de positieve test.',hl:'Zuiver, al voordat je zwanger bent',cta:'Meer informatie',
+  pt:'Je let al op wat je eet. Op wat je drinkt. Op wat je op je huid smeert. 🤍\n\nDan wil je ook weten wat er in je vitamines zit.\n\nIn de Vega Mama Multi zit alleen wat erin hoort: actief folaat en 28 vitamines, mineralen en kruidenextracten. Geen vulstoffen, geen zoetstoffen, geen kleurstoffen.\n\nZo kies je vandaag al bewust, voor straks. 🌿',
+  why:'Ze zit met de potjes in haar hand en leest: precies het moment van de angle. Ze is niet zichtbaar zwanger, zodat de vrouw met kinderwens zich herkent.',
+  alt:true},
+ {v:3,type:'Product Demonstration',img:'2-3',on:'Check het etiket. Dit is alles wat erin zit.',hl:'Dit is alles wat erin zit',cta:'Meer informatie',
+  pt:'Lees jij ook altijd het etiket? 👀\n\nBij de Vega Mama Multi zie je precies wat erin zit. En wat er níet in zit.\n✔️ Actief folaat (5-MTHF)\n✔️ 28 vitamines, mineralen en kruidenextracten\n✔️ Vegan gecertificeerd\n✖️ Vulstoffen, zoetstoffen, kleurstoffen en suiker\n\nNiets meer, niets minder. 🌿',
+  why:'Voor de etiketlezer is het etiket zelf het bewijs. We zeggen niets over andere merken: zij vergelijkt zelf.'}
+ ]},
+{id:'slikken',n:3,tag:'Slikken',title:'Pillen slikken? Hoeft niet.',
+ feel:'Opluchting. Elke dag innemen zonder gedoe.',
+ hyp:'Als we laten zien dat de capsule open kan, door de yoghurt, dan kopen vrouwen die moeite hebben met pillen slikken of eerder afhaakten op grote tabletten. Elke dag volhouden is voor hen de echte drempel.',
+ proof:'Reviews van andere mama multi\'s: "erg groot om doorgeslikt te krijgen". Laveen review: "ik kan niet grote pillen slikken". Yummygums draait ruim vijftien varianten op "Geen grote pillen".',
+ ads:[
+ {v:1,type:'Social proof',img:'3-1',on:'Pillen slikken? Hoeft niet.',hl:'Pillen slikken? Hoeft niet.',cta:'Nu kopen',
+  pt:'"Ook heel fijn dat ik het door mijn yoghurt mag want ik kan niet grote pillen slikken en hier mag ik nog steeds mijn vitamines op een heel goede manier binnen krijgen." ⭐⭐⭐⭐⭐ Lígia S.\n\nMoeite met pillen slikken? Je bent niet de enige. 🤍\n\nDe capsule van de Vega Mama Multi kun je gewoon openmaken en door je yoghurt, smoothie of pap roeren. Zo neem je hem elke dag, zonder gedoe.\n\n1 capsule per dag · van kinderwens tot en met borstvoeding · 0% toevoegingen',
+  why:'Lígia zegt het mooier dan wij het kunnen. De headline belooft, haar review bewijst.'},
+ {v:2,type:'Lifestyle',img:'3-2',on:'Zo hou je het wél elke dag vol.',hl:'Zo hou je het wél vol',cta:'Meer informatie',
+  pt:'Het potje staat er wel. Maar elke ochtend weer die capsule… 😅\n\nHerkenbaar? Je bent niet de enige.\n\nDaarom kun je de capsule van de Vega Mama Multi ook openmaken en door je yoghurt of smoothie roeren. Liever slikken mag natuurlijk ook. Zo hou je het wél elke dag vol. 🌿\n\n1 capsule per dag, met actief folaat en 28 vitamines, mineralen en kruidenextracten.',
+  why:'Het echte probleem is niet slikken, maar stoppen: "ik had ze in huis maar nam ze niet in", schreef een moeder op een forum. Het ontbijtmoment maakt het concreet.'},
+ {v:3,type:'Product Demonstration',img:'3-3',on:'Moeite met slikken? Zo doe je het.',hl:'Open, roeren, klaar',cta:'Meer informatie',
+  pt:'Zo neem je de Vega Mama Multi zonder te slikken: 🥣\n1️⃣ Open de capsule\n2️⃣ Roer de inhoud door je yoghurt, smoothie of pap\n3️⃣ Klaar\n\nTip: niet door water of sap.\n\nLiever gewoon slikken? Ook prima. Jij kiest. 🤍',
+  why:'Haalt de drempel weg door te laten zien hoe makkelijk het is, in drie stappen.'}
+ ]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const crea=(a,x)=>{const name=`#${a.n}.${x.v} | ${a.tag} | Static | ${x.type} | PDP | Xavi`;return `
+<article class="crea">
+ <div class="post"><div class="ph"><span class="av" aria-hidden="true"></span><div><b>Laveen-NL</b><small>Gesponsord</small></div></div>
+  <div class="pt">${esc(x.pt)}</div><img src="/laveen-ircnsx/teststrategie/img/${x.img}.jpg" alt="${esc(name)}" loading="lazy">
+  <div class="pf"><div><small>LAVEEN.NL</small><b>${esc(x.hl)}</b></div><span class="cta">${x.cta}</span></div></div>
+ <div class="meta"><div class="name">${esc(name)}</div><h3>${esc(x.type)}</h3>
+  <dl><dt>Op de creative</dt><dd>${esc(x.on)}</dd><dt>Headline</dt><dd>${esc(x.hl)}</dd><dt>Knop</dt><dd>${x.cta}</dd><dt>Waarom</dt><dd>${esc(x.why)}</dd></dl>
+  <button class="copy" type="button" data-t="${esc(x.pt)}">Kopieer primary text</button>
+  ${x.alt?`<div class="alt"><figure><img src="/laveen-ircnsx/teststrategie/img/2-2b.jpg" alt="Gekozen versie"><figcaption>Gekozen: niet zichtbaar zwanger, leest het etiket</figcaption></figure><figure><img src="/laveen-ircnsx/teststrategie/img/2-2a.jpg" alt="Alternatief"><figcaption>Alternatief: hoogzwanger, past minder bij "vóór de positieve test"</figcaption></figure></div>`:''}
+ </div>
+</article>`};
+document.getElementById('angles').innerHTML=A.map(a=>`
+<section class="band angle" id="${a.id}"><div class="wrap">
+ <div class="akop"><div><span class="script">Angle ${a.n} · ${a.tag}</span><h2>${esc(a.title)}</h2><p><b style="color:var(--olive)">Gevoel:</b> ${esc(a.feel)}</p><p class="muted">${esc(a.proof)}</p></div>
+  <div class="hyp"><b>Hypothese</b><p>${esc(a.hyp)}</p></div></div>
+ <div class="creas">${a.ads.map(x=>crea(a,x)).join('')}</div>
+</div></section>`).join('');
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Gekopieerd'}catch(_){b.textContent='Kopiëren lukte niet, selecteer de tekst'}setTimeout(()=>b.textContent='Kopieer primary text',2000)});
+}
+</script>
+<script src="/_miju/feedback.js"></script>
+</body>
+</html>
