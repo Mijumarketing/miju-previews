@@ -6,4 +6,5 @@ module.exports = {
   "nordic-boost-6sjais": { naam: "Nordic Boost", lijst: "901219453645" },
   "studio-snoezig-9zqffw": { naam: "Studio Snoezig", lijst: "901220538461" },
   "laveen-ircnsx": { naam: "Laveen", lijst: "1500930000003276" },
+  "bhv-care-qpf8fr": { naam: "BHV.Care", lijst: "901218438501" },
 };
