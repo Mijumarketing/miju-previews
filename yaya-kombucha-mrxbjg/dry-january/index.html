@@ -193,7 +193,7 @@ textarea{width:100%;min-height:64px;font:15px Inter,sans-serif;border:2px solid 
 .thema-kop .knoppen button{width:38px;height:38px;border:2px solid #000;background:#fff;font-size:20px;line-height:1;cursor:pointer}
 .rij-bieb{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
 .kaart{flex:0 0 260px;scroll-snap-align:start;background:#fff;border:2px solid #000;display:flex;flex-direction:column}
-.kaart .beeld{aspect-ratio:4/5;position:relative;cursor:zoom-in;overflow:hidden;background:#111}
+.kaart .beeld{aspect-ratio:9/16;position:relative;cursor:zoom-in;overflow:hidden;background:#111}
 .kaart .beeld img,.kaart .beeld video{width:100%;height:100%;object-fit:cover;display:block}
 .kaart .leeg{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#000}
 .kaart .leeg b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;line-height:1}
@@ -207,8 +207,16 @@ textarea{width:100%;min-height:64px;font:15px Inter,sans-serif;border:2px solid 
 .stem input{position:absolute;opacity:0}
 .stem span{display:block;text-align:center;border:2px solid #000;padding:5px 0;font-size:12.5px;font-weight:700}
 .stem input:checked+span{background:#000;color:#fff}
-.stem input[value="Bruikbaar"]:checked+span{background:var(--groen);color:#000}
-.stem input[value="Niet bruikbaar"]:checked+span{background:var(--rood);color:#000}
+.stem input[value="Akkoord"]:checked+span{background:var(--groen);color:#000}
+.stem input[value="Niet akkoord"]:checked+span{background:var(--rood);color:#000}
+.kaart textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;border:2px solid #000;padding:8px 10px;min-height:56px;resize:vertical;background:#fff}
+.recept{background:var(--geel);border:2px solid #000;padding:26px 26px 22px;margin:0 0 34px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.recept h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,44px);line-height:1;margin:0 0 10px}
+.recept p{margin:0 0 10px;font-size:15.5px}
+.recept ul{margin:0;padding-left:18px;font-size:15px}
+.recept textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:2px solid #000;padding:12px;min-height:170px;background:#fff}
+.recept .klein{font-size:13px;margin-top:6px}
+@media (max-width:800px){.recept{grid-template-columns:1fr}}
 .stem input:focus-visible+span{outline:3px solid var(--oranje)}
 .kijker{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.97)}
 .kijker[hidden]{display:none}
@@ -272,7 +280,8 @@ footer{padding:28px 0;font-size:12.5px;color:#666}
   <a href="#kans">De kans</a>
   <a href="#plan">Het plan</a>
   <a href="#creatives">Creatives</a>
-  <a href="#sfeer">Bibliotheek</a>
+  <a href="#sfeer">Inspiratie</a>
+  <a href="#recepten">Mocktails</a>
   <a href="#budget">Budget</a>
   <a href="#akkoord">Akkoord</a>
 </div></nav>
@@ -360,16 +369,28 @@ footer{padding:28px 0;font-size:12.5px;color:#666}
 <section class="deel" id="creatives"><div class="wrap">
   <div class="label"><span class="nr">03</span>De creatives</div>
   <h2 class="kop">Zo ziet het eruit in de feed</h2>
-  <p class="intro">Elke creative zoals hij op Instagram verschijnt, met de copy die erbij hoort. Wissel tussen feed en stories, swipe door de carrousels en klik op "meer" voor de volledige tekst. Per creative geven jullie akkoord of feedback, onderaan stuur je alles in één keer naar ons.</p>
+  <p class="intro">Elke creative zoals hij op Instagram verschijnt, met de copy die erbij hoort. Wissel tussen feed en stories, swipe door de carrousels en klik op "meer" voor de volledige tekst. Per creative kiezen jullie akkoord, akkoord mits of niet akkoord, met ruimte voor feedback. Onderaan stuur je alles in één keer naar ons.</p>
   <div id="lijst"></div>
 </div></section>
 
 <!-- SFEERBATCH -->
 <section class="deel" id="sfeer"><div class="wrap">
-  <div class="label"><span class="nr">04</span>Content bibliotheek</div>
-  <h2 class="kop">Wat er nog meer kan</h2>
-  <p class="intro">Naast de twee angles maken we een losse batch die laat zien wat er mogelijk is: koude januaridagen, herkenbare Amsterdamse grachten, thuiswerken met een blikje naast de laptop. Swipe door de bibliotheek, tik op een beeld om het groot te bekijken en laat per beeld weten of het bruikbaar is. De beste ideeën nemen we mee in de volgende batch.</p>
-  <div class="regel"><b>Onze regel</b> Het blikje, de doos en het glas komen altijd uit jullie eigen fotografie. Alleen de omgeving mag gegenereerd zijn, en alleen als niets eraan vreemd oogt.</div>
+  <div class="label"><span class="nr">04</span>Inspiratie voor Dry January</div>
+  <h2 class="kop">Waar we aan denken</h2>
+  <p class="intro">Naast de twee angles hierboven laten we hier zien wat er allemaal kan. Herkenbare januarimomenten als static, mocktails, winter met YAYA, korte video's en UGC. Zie het als een ideeënbord: de UGC video's zijn voorbeelden van hoe het eruit kan zien, geen definitieve versies. Los hiervan staat er al genoeg content klaar die we sowieso live zetten in de campagne. Tik op een beeld om het groot te bekijken en laat per beeld weten wat jullie ervan vinden.</p>
+  <div class="recept" id="recepten">
+    <div>
+      <div class="label">Wat we van jullie nodig hebben</div>
+      <h3>Meer mocktailrecepten</h3>
+      <p>Mocktails zijn voor ons de sterkste lijn voor Dry January. Ze maken van niet drinken iets wat je doet in plaats van iets wat je laat, en recepten worden bewaard en gedeeld. Hoe meer goedgekeurde recepten we hebben, hoe meer content we ervan kunnen maken.</p>
+      <ul><li>Per smaak het liefst één of twee recepten</li><li>Welke ingrediënten en hoeveel</li><li>Een foto als die er is</li></ul>
+    </div>
+    <div>
+      <div class="label">Recepten of ideeën</div>
+      <textarea id="recepttekst" placeholder="Bijvoorbeeld: Yuzu, tonic en grapefruit. 1 blik Yuzu, een scheut tonic, een partje grapefruit, ijs."></textarea>
+      <p class="klein">Dit gaat mee als je onderaan op Verstuur naar MIJU klikt. Foto's mogen ook per mail.</p>
+    </div>
+  </div>
   <div class="filters" id="filters"></div>
   <div id="bieb"></div>
 </div></section>
@@ -393,7 +414,7 @@ footer{padding:28px 0;font-size:12.5px;color:#666}
       <ul>
         <li>Alle 9 creatives beoordeelbaar na <b>32 dagen</b></li>
         <li>Pas op 1 februari weten we wat werkt</li>
-        <li>Geen ruimte voor de sfeerbatch</li>
+        <li>Geen ruimte voor de extra content</li>
       </ul>
       <div class="oordeelregel">De campagne is voorbij voordat we kunnen opschalen.</div>
     </div>
@@ -413,7 +434,7 @@ footer{padding:28px 0;font-size:12.5px;color:#666}
       <ul>
         <li>Alle 9 creatives beoordeelbaar na <b>ongeveer 13 dagen</b></li>
         <li>Winnaars staan vóór Blue Monday klaar</li>
-        <li>Ruimte om de sfeerbatch mee te testen</li>
+        <li>Ruimte om de extra content mee te testen</li>
       </ul>
       <div class="oordeelregel">Haalt het meeste uit het moment.</div>
     </div>
@@ -425,7 +446,7 @@ footer{padding:28px 0;font-size:12.5px;color:#666}
 <section class="indienen" id="akkoord"><div class="wrap">
   <div class="label"><span class="nr">06</span>Akkoord</div>
   <h2 class="kop">Laat ons weten wat jullie vinden</h2>
-  <p style="max-width:60ch;margin:0 0 20px">Hieronder het budget en algemene opmerkingen. Je oordeel per creative hierboven gaat automatisch mee.</p>
+  <p style="max-width:60ch;margin:0 0 20px">Hieronder het budget en algemene opmerkingen. Je oordeel per creative, je reacties op de inspiratie en je mocktailrecepten gaan automatisch mee.</p>
   <div class="oordeel" style="background:#fff">
     <div class="label">Dagbudget voor januari</div>
     <div class="keuzes" id="budgetkeuze">
@@ -591,10 +612,10 @@ CREAS.forEach(c=>{
         <div class="label">Jullie oordeel op #${c.id}</div>
         <div class="keuzes">
           <label><input type="radio" name="o-${c.id}" value="Akkoord"><span>Akkoord</span></label>
-          <label><input type="radio" name="o-${c.id}" value="Akkoord met aanpassing"><span>Met aanpassing</span></label>
-          <label><input type="radio" name="o-${c.id}" value="Niet gebruiken"><span>Niet gebruiken</span></label>
+          <label><input type="radio" name="o-${c.id}" value="Akkoord mits"><span>Akkoord mits</span></label>
+          <label><input type="radio" name="o-${c.id}" value="Niet akkoord"><span>Niet akkoord</span></label>
         </div>
-        <textarea data-opm="${c.id}" placeholder="Opmerking over beeld of copy (optioneel)"></textarea>
+        <textarea data-opm="${c.id}" placeholder="Akkoord mits of niet akkoord? Vertel wat er anders moet aan beeld of copy"></textarea>
       </div>
     </div></article>`);
   const art=lijst.lastElementChild;
@@ -619,18 +640,36 @@ CREAS.forEach(c=>{
    Nieuwe content toevoegen: zet het bestand in img/bieb/ of vid/bieb/ en vul src in.
    soort: "beeld" of "video". Zonder src toont de kaart een tijdelijke plek. */
 const BIEB_THEMAS=[
- {id:"winter",naam:"Koude dagen binnen",uitleg:"Januari buiten, warm licht binnen. YAYA als het moment voor jezelf.",kleur:"#F494BE"},
- {id:"grachten",naam:"Grachten",uitleg:"Herkenbaar Amsterdam: waar YAYA in 2017 begon.",kleur:"#FFD937"},
- {id:"thuiswerken",naam:"Thuiswerken",uitleg:"Een blikje naast de laptop, of juist als de laptop dichtgaat.",kleur:"#00A152"},
- {id:"overig",naam:"Overige ideeën",uitleg:"Losse concepten die niet in een thema passen.",kleur:"#F36D21"}
+ {id:"dry",naam:"Dry January momenten",uitleg:"Herkenbare januarimomenten, van nieuwjaarsduik tot vrijdagmiddag.",kleur:"#FFD937"},
+ {id:"mocktails",naam:"Mocktails",uitleg:"YAYA als basis voor een mocktail. Hier willen we meer van maken.",kleur:"#F494BE"},
+ {id:"winter",naam:"Winter met YAYA",uitleg:"Sneeuw, ijs, grachten en thuiswerken. Koud buiten, kouder blik.",kleur:"#cfe3f1"},
+ {id:"video",naam:"Video",uitleg:"Korte video's die laten zien wat er in beweging kan.",kleur:"#F36D21"},
+ {id:"ugc",naam:"UGC voorbeelden",uitleg:"Voorbeelden van UGC voor Dry January met drie verschillende hooks. Geen definitieve versies.",kleur:"#00A152"}
 ];
 const BIEB=[
- {id:"B1",thema:"winter",titel:"Volgt",idee:"Sfeerbeeld voor de koude dagen.",src:null},
- {id:"B2",thema:"winter",titel:"Volgt",idee:"Sfeerbeeld voor de koude dagen.",src:null},
- {id:"B3",thema:"grachten",titel:"Volgt",idee:"Sfeerbeeld met de grachten.",src:null},
- {id:"B4",thema:"grachten",titel:"Volgt",idee:"Sfeerbeeld met de grachten.",src:null},
- {id:"B5",thema:"thuiswerken",titel:"Volgt",idee:"Sfeerbeeld thuiswerken.",src:null},
- {id:"B6",thema:"thuiswerken",titel:"Volgt",idee:"Sfeerbeeld thuiswerken.",src:null}
+ {id:"D2",thema:"dry",titel:"1 januari. Nieuwjaarsduik.",idee:"Eerst erin, dan Honeybush. Het eerste moment van het jaar.",src:"img/bieb/D2.jpg"},
+ {id:"D3",thema:"dry",titel:"Bubbels Yuzu om twaalf uur",idee:"Dry January begint op oudjaarsavond.",src:"img/bieb/D3.jpg"},
+ {id:"D4",thema:"dry",titel:"Dry January, volle koelkast",idee:"Een koelkastdeur vol smaken.",src:"img/bieb/D4.jpg"},
+ {id:"D5",thema:"dry",titel:"Zo kan jouw zaterdag in januari eruitzien",idee:"Eerst padel, dan Raspberry.",src:"img/bieb/D5.jpg"},
+ {id:"D6",thema:"dry",titel:"Goede voornemens, goede smaak",idee:"Eerst een rondje, dan Yuzu.",src:"img/bieb/D6.jpg"},
+ {id:"D7",thema:"dry",titel:"Dry January? De borrel blijft.",idee:"Vrijdagmiddag, gewoon met Maté.",src:"img/bieb/D7.jpg"},
+ {id:"W1",thema:"winter",titel:"Sneeuw is de nieuwe koelkast",idee:"Een blikje Yuzu koud in de sneeuw.",src:"img/bieb/W1.jpg"},
+ {id:"W2",thema:"winter",titel:"Koud buiten. Kouder blik.",idee:"Wanten om een ijskoud blik Yuzu.",src:"img/bieb/W2.jpg"},
+ {id:"W4",thema:"winter",titel:"POV: het ijs houdt eindelijk",idee:"Schaatsen op natuurijs, Raspberry erbij.",src:"img/bieb/W4.jpg"},
+ {id:"W5",thema:"winter",titel:"Wat wil jij onder de boom?",idee:"Een Ginger als cadeau in de vensterbank.",src:"img/bieb/W5.jpg"},
+ {id:"W6",thema:"winter",titel:"Hollands weer, yuzu-humeur",idee:"Regen aan de gracht, Yuzu op tafel.",src:"img/bieb/W6.jpg"},
+ {id:"W7",thema:"winter",titel:"Thuiswerken met Maté",idee:"Uitzicht op de gracht, Maté erbij.",src:"img/bieb/W7.jpg"},
+ {id:"W8",thema:"winter",titel:"Welke pak jij uit de sneeuw?",idee:"Zeven smaken, één winter.",src:"img/bieb/W8.jpg"},
+ {id:"M3",thema:"mocktails",titel:"The junior assistant",idee:"Inschenken met citroen en munt.",src:"img/bieb/M3.jpg"},
+ {id:"M6",thema:"mocktails",titel:"POV: jij maakt de mocktails",idee:"Schenken, snijden, proeven.",src:"img/bieb/M6.jpg"},
+ {id:"M7",thema:"mocktails",titel:"Eén bol ijs. Honeybush.",idee:"Warme fynbos-tonen, zachte karamel.",src:"img/bieb/M7.jpg"},
+ {id:"M8",thema:"mocktails",titel:"Vier smaken, vier mocktails",idee:"Raspberry, Yuzu, Ginger en Passionfruit.",src:"img/bieb/M8.jpg"},
+ {id:"V1",thema:"video",soort:"video",titel:"Strand winter: Dry January begint nat",idee:"Natte haren, droge januari. 12 seconden, 9:16.",src:"vid/bieb/strand-winter.mp4",poster:"vid/bieb/strand-winter.jpg"},
+ {id:"V2",thema:"video",soort:"video",titel:"Strand zomer: vier smaken",idee:"Zomers voorbeeld van hetzelfde format. 15 seconden.",src:"vid/bieb/strand-zomer.mp4",poster:"vid/bieb/strand-zomer.jpg"},
+ {id:"V3",thema:"video",soort:"video",titel:"Yuzu blik",idee:"Productvideo van het Yuzu blik. 10 seconden.",src:"vid/bieb/yuzu-blik.mp4",poster:"vid/bieb/yuzu-blik.jpg"},
+ {id:"U1",thema:"ugc",soort:"video",titel:"UGC Dry January, hook 1",idee:"Voorbeeld: dezelfde body met hook 1. 41 seconden, 9:16.",src:"vid/bieb/ugc-H1.mp4",poster:"vid/bieb/ugc-H1.jpg"},
+ {id:"U2",thema:"ugc",soort:"video",titel:"UGC Dry January, hook 2",idee:"Voorbeeld: dezelfde body met hook 2. 41 seconden, 9:16.",src:"vid/bieb/ugc-H2.mp4",poster:"vid/bieb/ugc-H2.jpg"},
+ {id:"U3",thema:"ugc",soort:"video",titel:"UGC Dry January, hook 3",idee:"Voorbeeld: dezelfde body met hook 3. 41 seconden, 9:16.",src:"vid/bieb/ugc-H3.mp4",poster:"vid/bieb/ugc-H3.jpg"}
 ];
 let biebFilter="alles";
 function biebMedia(b,groot){
@@ -651,13 +690,14 @@ function tekenBieb(){
     return `<div class="thema"><div class="thema-kop"><div><h3>${t.naam}</h3><p>${t.uitleg}</p></div><div class="knoppen"><button data-s="-1" aria-label="Terug">&#8249;</button><button data-s="1" aria-label="Verder">&#8250;</button></div></div>
     <div class="rij-bieb">${items.map(b=>`<div class="kaart"><div class="beeld" data-open="${b.id}">${b.src?`<span class="stempel">${b.id}</span>`:""}${biebMedia(b)}</div>
       <div class="info"><h4>${b.id} · ${esc(b.titel)}</h4><p>${esc(b.idee)}</p>
-      <div class="stem">${["Bruikbaar","Twijfel","Niet bruikbaar"].map(v=>`<label><input type="radio" name="b-${b.id}" value="${v}" ${stemmen[b.id]===v?"checked":""}><span>${v==="Niet bruikbaar"?"Niet":v}</span></label>`).join("")}</div></div></div>`).join("")}</div></div>`;
+      <div class="stem">${["Akkoord","Akkoord mits","Niet akkoord"].map(v=>`<label><input type="radio" name="b-${b.id}" value="${v}" ${stemmen[b.id]===v?"checked":""}><span>${v==="Niet akkoord"?"Niet":v==="Akkoord mits"?"Mits":v}</span></label>`).join("")}</div><textarea data-bopm="${b.id}" placeholder="Feedback (optioneel)">${esc(opmerk[b.id]||"")}</textarea></div></div>`).join("")}</div></div>`;
   }).join("");
   bieb.querySelectorAll(".thema").forEach(th=>{const r=th.querySelector(".rij-bieb");th.querySelectorAll("[data-s]").forEach(k=>k.onclick=()=>r.scrollBy({left:+k.dataset.s*(r.clientWidth*.8),behavior:"smooth"}))});
   bieb.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openKijker(el.dataset.open));
   bieb.querySelectorAll('.stem input').forEach(i=>i.onchange=()=>{stemmen[i.name.slice(2)]=i.value});
+  bieb.querySelectorAll('[data-bopm]').forEach(t=>t.oninput=()=>{opmerk[t.dataset.bopm]=t.value});
 }
-const stemmen={};
+const stemmen={},opmerk={};
 function bewaarStemmen(){document.querySelectorAll('.stem input:checked').forEach(i=>stemmen[i.name.slice(2)]=i.value)}
 const kijker=document.getElementById("kijker"),baan=document.getElementById("kkbaan"),kteller=document.getElementById("kkteller");
 let kkLijst=[];
@@ -692,9 +732,10 @@ window.mijuFeedbackTekst=function(){
   if(s)top.push("Start: "+s.value);
   if(a)top.push("Algemene opmerkingen: "+a);
   bewaarStemmen();
-  const bieb=BIEB.filter(b=>stemmen[b.id]).map(b=>`${b.id} ${b.titel} (${BIEB_THEMAS.find(t=>t.id===b.thema).naam}): ${stemmen[b.id]}`);
-  if(!regels.length&&!top.length&&!bieb.length)return "";
-  return [top.join("\n"),regels.length?"Per creative:\n"+regels.join("\n\n"):"",bieb.length?"Content bibliotheek:\n"+bieb.join("\n"):""].filter(Boolean).join("\n\n");
+  const bieb=BIEB.filter(b=>stemmen[b.id]||(opmerk[b.id]||"").trim()).map(b=>`${b.id} ${b.titel} (${BIEB_THEMAS.find(t=>t.id===b.thema).naam}): ${stemmen[b.id]||"geen keuze"}${(opmerk[b.id]||"").trim()?"\n  Feedback: "+opmerk[b.id].trim():""}`);
+  const rec=(document.getElementById("recepttekst").value||"").trim();
+  if(!regels.length&&!top.length&&!bieb.length&&!rec)return "";
+  return [top.join("\n"),regels.length?"Per creative:\n"+regels.join("\n\n"):"",bieb.length?"Inspiratie Dry January:\n"+bieb.join("\n"):"",rec?"Mocktailrecepten:\n"+rec:""].filter(Boolean).join("\n\n");
 };
 </script>
 <script src="/_miju/feedback.js"></script>
