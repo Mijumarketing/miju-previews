@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>YAYA Kombucha · Dry January campagne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--geel:#FFD937;--groen:#00A152;--rood:#F05365;--roze:#F494BE;--oranje:#F36D21;--paars:#B772B0;--rubine:#C7295F;--zwart:#000;--wit:#fff;--papier:#FBF8F1;--lijn:#E7E1D3;--grijs:#6B665C;--igline:#DBDBDB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:#000;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.kop{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.005em;line-height:.98;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.blok{display:inline-block;background:#000;color:#fff;padding:.12em .3em .06em}
+.blok.geel{background:var(--geel);color:#000}
+.label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:#000;color:#fff}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:56px;overflow-x:auto;scrollbar-width:none}
+nav.top img{height:26px;flex:none}
+nav.top a{color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap;opacity:.75}
+nav.top a:hover{opacity:1}
+nav.top .sep{flex:1}
+
+/* hero */
+.hero{background:var(--geel);padding:76px 0 64px;border-bottom:3px solid #000}
+.hero .label{margin-bottom:22px}
+.hero h1{font-size:clamp(54px,10vw,128px)}
+.hero p.lede{font-size:clamp(18px,2.1vw,22px);max-width:46ch;margin:28px 0 0;font-weight:500}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.hero .meta span{border:2px solid #000;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+
+section.deel{padding:88px 0;border-bottom:1px solid var(--lijn)}
+section.deel h2{font-size:clamp(40px,6vw,72px);margin-bottom:18px}
+.intro{font-size:19px;max-width:62ch;color:#222;margin:0 0 40px}
+.nr{font-family:Anton,Impact,sans-serif;font-size:15px;background:#000;color:#fff;padding:3px 9px;margin-right:10px;vertical-align:middle}
+
+/* kansen */
+.cijfers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cijfer{background:#fff;border:2px solid #000;padding:26px 24px 22px}
+.cijfer b{display:block;font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;font-weight:400;margin-bottom:12px}
+.cijfer:nth-child(1){background:var(--geel)}
+.cijfer:nth-child(2){background:var(--roze)}
+.cijfer:nth-child(3){background:#fff}
+.cijfer:nth-child(4){background:var(--groen);color:#000}
+.cijfer p{margin:0;font-size:15.5px}
+.cijfer small{display:block;margin-top:12px;font-size:12px;opacity:.7}
+.waarom{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:48px}
+.waarom h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:0 0 8px}
+.waarom p{margin:0;color:#222}
+
+/* strategie */
+.angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.angle{background:#fff;border:2px solid #000;display:flex;flex-direction:column}
+.angle .top{padding:24px 24px 20px;border-bottom:2px solid #000}
+.angle.a6 .top{background:var(--roze)}
+.angle.a18 .top{background:var(--geel)}
+.angle .top h3{font-size:34px;margin:8px 0 6px}
+.angle .body{padding:20px 24px 24px}
+.angle dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:15px}
+.angle dt{font-weight:700}
+.angle dd{margin:0}
+.data{margin-top:26px;background:#000;color:#fff;padding:24px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.data b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;display:block;line-height:1;color:var(--geel)}
+.data span{font-size:14px;opacity:.85}
+.data .bron{grid-column:1/-1;font-size:12px;opacity:.6;margin:0}
+.tijdlijn{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:2px solid #000;background:#fff}
+.fase{padding:20px 20px 22px;border-right:2px solid #000}
+.fase:last-child{border-right:0}
+.fase .label{display:inline-block;background:#000;color:#fff;padding:3px 8px;margin-bottom:12px;letter-spacing:.08em}
+.fase h4{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin:0 0 8px;line-height:1.05}
+.fase p{margin:0;font-size:14.5px;color:#222}
+.opzet{margin-top:40px;background:#fff;border:2px solid #000;padding:22px 24px;font-size:14.5px;overflow-x:auto}
+.opzet table{border-collapse:collapse;width:100%;min-width:620px}
+.opzet th,.opzet td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--lijn);vertical-align:top}
+.opzet th{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.opzet code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--papier);padding:2px 6px}
+
+/* creatives */
+.angle-kop{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:70px 0 10px;padding-bottom:16px;border-bottom:3px solid #000}
+.angle-kop:first-of-type{margin-top:20px}
+.angle-kop h3{font-size:clamp(34px,4.6vw,54px)}
+.angle-kop p{margin:0 0 4px;color:#333;max-width:52ch}
+.crea{display:grid;grid-template-columns:400px 1fr;gap:44px;padding:48px 0;border-bottom:1px solid var(--lijn);align-items:start}
+.crea:last-child{border-bottom:0}
+.links{position:sticky;top:76px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:600 13px Inter,sans-serif;border:2px solid #000;background:#fff;padding:6px 12px;border-radius:999px;cursor:pointer}
+.tabs button.aan{background:#000;color:#fff}
+
+/* instagram feed */
+.ig{width:100%;max-width:400px;background:#fff;border:1px solid var(--igline);border-radius:10px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.ig-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ig-av{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#F9CE34,#EE2A7B,#6228D7,#F9CE34);flex:none}
+.ig-av img{width:100%;height:100%;border-radius:50%;border:2px solid #fff;display:block;object-fit:cover}
+.ig-naam{line-height:1.2;flex:1}
+.ig-naam b{font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px}
+.ig-naam span{font-size:12px;color:#262626}
+.ig-dots{font-size:18px;letter-spacing:1px;font-weight:700;line-height:1}
+.ig-media{position:relative;background:#111;overflow:hidden}
+.ig-media img,.ig-media video{display:block;width:100%;height:100%;object-fit:cover}
+.r11{aspect-ratio:1/1}.r45{aspect-ratio:4/5}
+.ig-cta{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;font-size:14px;font-weight:600;border-bottom:1px solid #EFEFEF;transition:background .5s,color .5s}
+.ig-cta.blauw{background:#0095F6;color:#fff}
+.ig-acties{display:flex;align-items:center;gap:14px;padding:10px 12px 6px}
+.ig-acties svg{width:24px;height:24px}
+.ig-acties .rechts{margin-left:auto}
+.ig-likes{padding:0 12px;font-size:14px;font-weight:600}
+.ig-tekst{padding:4px 12px 4px;font-size:14px;line-height:1.4;white-space:pre-line}
+.ig-tekst b{font-weight:600}
+.ig-tekst .meer{color:#737373;cursor:pointer}
+.ig-tijd{padding:4px 12px 14px;font-size:11px;color:#737373;text-transform:uppercase;letter-spacing:.02em}
+
+/* carrousel */
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.slider::-webkit-scrollbar{display:none}
+.slider img{flex:0 0 100%;scroll-snap-align:start;width:100%;height:100%;object-fit:cover}
+.teller{position:absolute;top:12px;right:12px;background:rgba(18,18,18,.72);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pijl{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pijl.l{left:10px}.pijl.r{right:10px}
+.pijl[hidden]{display:none}
+.stipjes{display:flex;justify-content:center;gap:4px;position:absolute;left:0;right:0;bottom:-26px}
+.stipjes i{width:6px;height:6px;border-radius:50%;background:#C7C7C7}
+.stipjes i.aan{background:#0095F6}
+.carr .ig-acties{position:relative}
+.carr .ig-acties .stipjes{position:absolute;bottom:auto;top:19px;left:0;right:0}
+
+/* stories */
+.story{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:#000;box-shadow:0 22px 50px -24px rgba(0,0,0,.55);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.story img,.story video{width:100%;height:100%;object-fit:cover;display:block}
+.story .balk{position:absolute;top:10px;left:10px;right:10px;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.story .balk i{display:block;height:100%;width:0;background:#fff;animation:vol 8s linear infinite}
+@keyframes vol{to{width:100%}}
+.story .sh{position:absolute;top:20px;left:12px;right:12px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.story .sh img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.story .sh span{font-weight:400;opacity:.9}
+.story .sb{position:absolute;bottom:18px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+.story .sb svg{width:18px;height:18px}
+.story .sb b{background:#fff;color:#000;font-size:14px;font-weight:600;padding:8px 18px;border-radius:999px}
+
+/* rechterkolom */
+.rechts-kol h4{font-size:30px;margin:6px 0 4px}
+.naam{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#fff;border:1px solid var(--lijn);padding:5px 9px;display:inline-block;margin:10px 0 18px;word-break:break-word}
+.hyp{border-left:5px solid var(--geel);padding:4px 0 4px 16px;margin:0 0 24px;font-size:15.5px}
+.hyp b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.copy{background:#fff;border:2px solid #000;margin-bottom:18px}
+.copy .rij{padding:14px 18px;border-bottom:1px solid var(--lijn)}
+.copy .rij:last-child{border-bottom:0}
+.copy .rij .label{color:var(--grijs);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.copy .rij p{margin:0;white-space:pre-line;font-size:15px}
+.copy .velden{display:grid;grid-template-columns:1fr 1fr 1fr}
+.copy .velden .rij{border-right:1px solid var(--lijn);border-bottom:0}
+.copy .velden .rij:last-child{border-right:0}
+.kopieer{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid #000;background:#fff;padding:3px 8px;cursor:pointer}
+.wissel{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid #000;background:var(--geel);padding:3px 8px;cursor:pointer;margin-left:6px}
+
+.oordeel{background:var(--papier);border:2px dashed #000;padding:16px 18px}
+.oordeel .label{margin-bottom:10px}
+.keuzes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.keuzes label{cursor:pointer}
+.keuzes input{position:absolute;opacity:0}
+.keuzes span{display:inline-block;border:2px solid #000;padding:6px 13px;font-size:14px;font-weight:600;background:#fff}
+.keuzes input:checked+span{background:#000;color:#fff}
+.keuzes input:focus-visible+span{outline:3px solid var(--oranje)}
+textarea{width:100%;min-height:64px;font:15px Inter,sans-serif;border:2px solid #000;padding:9px 11px;resize:vertical;background:#fff}
+
+/* ai batch */
+.ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:10px}
+.ai div{border:2px solid #000;padding:22px;background:#fff}
+.ai div:first-child{background:#000;color:#fff}
+.ai h4{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;margin:0 0 8px}
+.ai p{margin:0;font-size:15px}
+.ai ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+
+/* budget */
+.budget{background:#000;color:#fff;border-bottom:0}
+.budget .intro{color:#ddd}
+.budget h2 .blok{background:var(--geel);color:#000}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.sc{border:2px solid #fff;padding:26px 24px}
+.sc.mid{background:var(--geel);color:#000;border-color:var(--geel)}
+.sc .label{opacity:.8}
+.sc b.groot{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:64px;display:block;line-height:1;margin:10px 0 2px}
+.sc ul{list-style:none;padding:0;margin:18px 0 0;font-size:15px}
+.sc li{padding:8px 0;border-top:1px solid rgba(255,255,255,.25)}
+.sc.mid li{border-top-color:rgba(0,0,0,.2)}
+.sc .oordeelregel{margin-top:16px;font-weight:700}
+.reken{margin-top:30px;font-size:14px;color:#bbb;max-width:80ch}
+.reken b{color:#fff}
+.vraag{margin-top:40px;background:#fff;color:#000;padding:26px 26px 22px}
+.vraag h3{font-size:30px;margin-bottom:12px}
+
+/* indienen */
+.indienen{padding:70px 0 90px;background:var(--geel)}
+.indienen h2{font-size:clamp(38px,5vw,60px);margin-bottom:14px}
+.knop{font:700 16px Inter,sans-serif;background:#000;color:#fff;border:0;padding:16px 28px;cursor:pointer;margin-top:18px}
+.knop:hover{background:#222}
+.status{margin-top:12px;font-weight:600;min-height:1.4em}
+.bronnen{font-size:12.5px;color:#555;margin-top:34px}
+.bronnen a{color:inherit}
+footer{padding:28px 0;font-size:12.5px;color:#666}
+
+@media (max-width:900px){
+  .crea{grid-template-columns:1fr;gap:28px}
+  .links{position:static}
+  .scen{grid-template-columns:1fr}
+  .copy .velden{grid-template-columns:1fr}
+  .copy .velden .rij{border-right:0;border-bottom:1px solid var(--lijn)}
+  .fase{border-right:0;border-bottom:2px solid #000}
+}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <img src="/yaya-kombucha-mrxbjg/dry-january/img/logo-wit.png" alt="YAYA Kombucha">
+  <span class="sep"></span>
+  <a href="#kans">De kans</a>
+  <a href="#plan">Het plan</a>
+  <a href="#creatives">Creatives</a>
+  <a href="#sfeer">Sfeerbatch</a>
+  <a href="#budget">Budget</a>
+  <a href="#akkoord">Akkoord</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="label">Campagnepreview · Meta · januari 2027</div>
+    <h1 class="kop"><span class="blok">Januari.</span><br>Maar dan lekker.</h1>
+    <p class="lede">In januari zoeken ruim een miljoen Nederlanders iets lekkers om in te schenken. Dit is hoe we YAYA daar neerzetten: twee angles, negen creatives, de copy die erbij hoort en wat er nodig is om het goed te testen.</p>
+    <div class="meta"><span>Start 1 januari</span><span>Mix &amp; Match</span><span>Gratis verzending · code DRYJAN</span><span>Angle #6 en #18</span></div>
+  </div>
+</header>
+
+<!-- KANS -->
+<section class="deel" id="kans"><div class="wrap">
+  <div class="label"><span class="nr">01</span>De kans</div>
+  <h2 class="kop">Waarom januari van ons is</h2>
+  <p class="intro">Januari is de maand waarin mensen bewust kiezen wat ze drinken. Ze zijn niet op zoek naar een alternatief dat net zo goed is, maar naar iets wat ze echt lekker vinden. Daar past YAYA precies in.</p>
+  <div class="cijfers">
+    <div class="cijfer"><b>1,2 mln</b><p>Nederlanders doen naar schatting mee aan Dry January.</p><small>IkPas, januari 2026</small></div>
+    <div class="cijfer"><b>1 jan</b><p>De meeste deelnemers beslissen pas op de dag zelf. Dus we staan vanaf dag één live.</p><small>IkPas campagneleider</small></div>
+    <div class="cijfer"><b>30%</b><p>haalt het einde van de maand niet. Halverwege januari is het moment om ze te helpen volhouden.</p><small>Hart van Nederland, dec 2025</small></div>
+    <div class="cijfer"><b>77%</b><p>van de kombuchadrinkers drinkt thuis, vooral 's middags en 's avonds. Precies het moment dat in januari leeg valt.</p><small>Shopperonderzoek YAYA, nov 2024</small></div>
+  </div>
+  <div class="waarom">
+    <div><h3>Zeven smaken</h3><p>Een maand is lang. Met Yuzu, Ginger, Pink Elderflower, Mate, Passionfruit, Raspberry en Honeybush wordt het nooit hetzelfde blikje.</p></div>
+    <div><h3>Mocktails in twee minuten</h3><p>Een blikje, wat munt, wat limoen. Het voelt als iets maken in plaats van iets laten. Dat is ons sterkste januariverhaal.</p></div>
+    <div><h3>De vervanger is nu nog saai</h3><p>Wie meedoet aan Dry January pakt volgens NielsenIQ meestal water met een smaakje of frisdrank. Daar is ruimte voor iets met karakter.</p></div>
+  </div>
+</div></section>
+
+<!-- PLAN -->
+<section class="deel" id="plan"><div class="wrap">
+  <div class="label"><span class="nr">02</span>Het plan</div>
+  <h2 class="kop">Twee angles, één maand</h2>
+  <p class="intro">We bouwen januari op twee sporen. Het ene vertelt wat kombucha is, want dat werkt aantoonbaar het best bij mensen die YAYA nog niet kennen. Het andere pakt het moment. Elke angle krijgt een eigen ad set, zodat we per boodschap kunnen zien wat werkt.</p>
+
+  <div class="angles">
+    <div class="angle a6">
+      <div class="top"><div class="label">Angle #6 · iteratie op data</div><h3 class="kop">Wat is kombucha eigenlijk?</h3>Uitleg: thee, tijd, echt fruit.</div>
+      <div class="body"><dl>
+        <dt>Voor wie</dt><dd>Nieuwe mensen die kombucha wel eens zien staan maar niet weten wat het is.</dd>
+        <dt>Waarom nu</dt><dd>Beste signaal in het account. Werkt het hele jaar, in januari met extra zoekende mensen.</dd>
+        <dt>Creatives</dt><dd>#6.7 static, #6.8 carrousel, #6.9 static, #6.10 bewegend</dd>
+        <dt>Format</dt><dd>Gebouwd op Ingredients, het best presterende format tot nu toe.</dd>
+      </dl></div>
+    </div>
+    <div class="angle a18">
+      <div class="top"><div class="label">Angle #18 · nieuw</div><h3 class="kop">Dry January</h3>Januari, maar dan lekker.</div>
+      <div class="body"><dl>
+        <dt>Voor wie</dt><dd>Mensen die een maand niet drinken en hun avondmoment niet willen inleveren.</dd>
+        <dt>Waarom nu</dt><dd>Eén maand per jaar waarin deze vraag massaal speelt.</dd>
+        <dt>Creatives</dt><dd>#18.1 statement, #18.2 lifestyle, #18.3 social proof, #18.4 mocktail carrousel, #18.5 bewegend aanbod</dd>
+        <dt>Aanbod</dt><dd>Gratis verzending vanaf 6 blikjes met code DRYJAN</dd>
+      </dl></div>
+    </div>
+  </div>
+
+  <div class="data">
+    <div><b>1,77</b><span>ROAS angle #6, tegen een break even van 1,47. De enige angle erboven.</span></div>
+    <div><b>5,05</b><span>ROAS van de beste ad in het account: Ingredients op een echte foto.</span></div>
+    <div><b>0,59</b><span>ROAS van Social Proof met sterren. Daarom #18.3 met een echte klantzin.</span></div>
+    <p class="bron">Lifetime cijfers uit Ads Manager, conversiecampagnes, peildatum eind september 2026.</p>
+  </div>
+
+  <div class="tijdlijn">
+    <div class="fase"><span class="label">27 t/m 31 dec</span><h4>Inslaan</h4><p>Optioneel vroeg starten met #18.5 en #18.4: sla in voor januari. Bestellen voor de feestdagen voorbij zijn.</p></div>
+    <div class="fase"><span class="label">1 t/m 11 jan</span><h4>Launch</h4><p>Alle creatives live, beide ad sets. Maximaal bereik op het moment dat mensen beslissen.</p></div>
+    <div class="fase"><span class="label">12 t/m 25 jan</span><h4>Volhouden</h4><p>Winnaars opschalen, mocktails vooruit. Rond Blue Monday (19 jan) haakt een deel af. Wij geven ze iets lekkers.</p></div>
+    <div class="fase"><span class="label">26 t/m 31 jan</span><h4>Doorpakken</h4><p>Wie nu besteld heeft, bestelt opnieuw. Winnende #6 creatives lopen door in februari.</p></div>
+  </div>
+
+  <div class="opzet">
+    <div class="label" style="margin-bottom:10px">Opzet in Ads Manager</div>
+    <table>
+      <tr><th>Niveau</th><th>Naam</th><th>Inhoud</th></tr>
+      <tr><td>Campagne</td><td><code>0XX | MI | Mix &amp; Match | 01-01-27</code></td><td>Conversie, ABO, Mix &amp; Match landingspagina</td></tr>
+      <tr><td>Ad set</td><td><code>18 | Dry January | NEW | Mix | DRYJAN | 01-01-27</code></td><td>#18.1 t/m #18.5</td></tr>
+      <tr><td>Ad set</td><td><code>06 | Uitleg | IT | Mix | Gratis verzending | 01-01-27</code></td><td>#6.7 t/m #6.10</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<!-- CREATIVES -->
+<section class="deel" id="creatives"><div class="wrap">
+  <div class="label"><span class="nr">03</span>De creatives</div>
+  <h2 class="kop">Zo ziet het eruit in de feed</h2>
+  <p class="intro">Elke creative zoals hij op Instagram verschijnt, met de copy die erbij hoort. Wissel tussen feed en stories, swipe door de carrousels en klik op "meer" voor de volledige tekst. Per creative geven jullie akkoord of feedback, onderaan stuur je alles in één keer naar ons.</p>
+  <div id="lijst"></div>
+</div></section>
+
+<!-- SFEERBATCH -->
+<section class="deel" id="sfeer"><div class="wrap">
+  <div class="label"><span class="nr">04</span>Sfeerbatch</div>
+  <h2 class="kop">Wat er nog meer kan</h2>
+  <p class="intro">Naast deze twee angles maken we een losse batch die vooral laat zien wat er mogelijk is: winterse sfeer, herkenbare Amsterdamse grachten, thuiswerken met een blikje naast de laptop. Die batch wordt nu afgerond en voegen we hier toe zodra hij klaar is.</p>
+  <div class="ai">
+    <div><h4>Het doel</h4><p>Ontdekken welke settings bij jullie doelgroep aanslaan, zodat we de beste kunnen doorzetten in de vaste angles.</p></div>
+    <div><h4>De scènes</h4><ul><li>Koude januaridagen binnen</li><li>Grachten en Amsterdamse straten</li><li>Thuiswerken, laptop dicht</li></ul></div>
+    <div><h4>Onze regel</h4><p>Het blikje, de doos en het glas komen altijd uit jullie eigen fotografie. Alleen de omgeving mag gegenereerd zijn, en alleen als niets eraan vreemd oogt.</p></div>
+    <div><h4>Jullie oordeel</h4><p>Bij de sfeerbatch vragen we vooral: wat voelt als YAYA, en wat niet? Dat bepaalt wat we gaan testen.</p></div>
+  </div>
+</div></section>
+
+<!-- BUDGET -->
+<section class="deel budget" id="budget"><div class="wrap">
+  <div class="label" style="color:var(--geel)"><span class="nr" style="background:var(--geel);color:#000">05</span>Budget</div>
+  <h2 class="kop"><span class="blok">Januari wacht niet</span></h2>
+  <p class="intro">Dry January duurt 31 dagen en komt pas volgend jaar terug. Om te weten welke creative werkt, heeft elke ad ongeveer €108 tot €180 aan spend nodig: drie tot vijf keer de kosten van een aankoop die we ons kunnen veroorloven. Met negen creatives in twee ad sets is de vraag dus niet of we leren, maar wanneer.</p>
+  <div class="scen">
+    <div class="sc">
+      <div class="label">Nu</div>
+      <b class="groot">€30</b>per dag · €930 in januari
+      <ul>
+        <li>Alle 9 creatives beoordeelbaar na <b>32 dagen</b></li>
+        <li>Pas op 1 februari weten we wat werkt</li>
+        <li>Geen ruimte voor de sfeerbatch</li>
+      </ul>
+      <div class="oordeelregel">De campagne is voorbij voordat we kunnen opschalen.</div>
+    </div>
+    <div class="sc mid">
+      <div class="label">Minimaal nodig</div>
+      <b class="groot">€50</b>per dag · €1.550 in januari
+      <ul>
+        <li>Alle 9 creatives beoordeelbaar na <b>ongeveer 19 dagen</b></li>
+        <li>Rond 20 januari schalen we de winnaars op</li>
+        <li>De laatste tien dagen draaien op wat werkt</li>
+      </ul>
+      <div class="oordeelregel">Ons advies voor januari en daarna als vast niveau.</div>
+    </div>
+    <div class="sc">
+      <div class="label">Ideaal voor januari</div>
+      <b class="groot">€75</b>per dag · €2.325 in januari
+      <ul>
+        <li>Alle 9 creatives beoordeelbaar na <b>ongeveer 13 dagen</b></li>
+        <li>Winnaars staan vóór Blue Monday klaar</li>
+        <li>Ruimte om de sfeerbatch mee te testen</li>
+      </ul>
+      <div class="oordeelregel">Haalt het meeste uit het moment.</div>
+    </div>
+  </div>
+  <p class="reken"><b>Zo rekenen we.</b> Break even ROAS is 1,47, dat geeft een betaalbare kosten per aankoop van €35,92. Een ad is beoordeelbaar bij drie tot vijf keer dat bedrag (€108 tot €180). Negen creatives maal €108 is €972 aan minimale spend. Gedeeld door het dagbudget geeft dat het aantal dagen tot we iets kunnen zeggen. Dit is de ondergrens: bij €180 per ad duurt het langer.</p>
+</div></section>
+
+<!-- AKKOORD -->
+<section class="indienen" id="akkoord"><div class="wrap">
+  <div class="label"><span class="nr">06</span>Akkoord</div>
+  <h2 class="kop">Laat ons weten wat jullie vinden</h2>
+  <p style="max-width:60ch;margin:0 0 20px">Hieronder het budget en algemene opmerkingen. Je oordeel per creative hierboven gaat automatisch mee.</p>
+  <div class="oordeel" style="background:#fff">
+    <div class="label">Dagbudget voor januari</div>
+    <div class="keuzes" id="budgetkeuze">
+      <label><input type="radio" name="budget" value="€30 per dag"><span>€30 per dag</span></label>
+      <label><input type="radio" name="budget" value="€50 per dag"><span>€50 per dag</span></label>
+      <label><input type="radio" name="budget" value="€75 per dag"><span>€75 per dag</span></label>
+      <label><input type="radio" name="budget" value="Liever even bellen"><span>Liever even bellen</span></label>
+    </div>
+    <div class="keuzes" id="startkeuze">
+      <label><input type="radio" name="start" value="Start 27 december (inslaan)"><span>Start 27 december</span></label>
+      <label><input type="radio" name="start" value="Start 1 januari"><span>Start 1 januari</span></label>
+    </div>
+    <div class="label" style="margin-top:8px">Algemene opmerkingen</div>
+    <textarea id="algemeen" placeholder="Alles wat je kwijt wilt over de campagne"></textarea>
+  </div>
+  <button class="knop" data-miju-verstuur>Verstuur naar MIJU</button>
+  <div class="status" data-miju-status></div>
+  <p class="bronnen">Bronnen: <a href="https://www.welingelichtekringen.nl/gezondheid/ruim-miljoen-deelnemers-dry-january-groot-percentage-slaagt-niet-hier-een-aantal-tips" target="_blank" rel="noopener">IkPas via Welingelichte Kringen</a> · <a href="https://www.hartvannederland.nl/milieu-gezondheid/ontspanning/artikelen/dry-january-volhouden-eigen-houtje-kans-kleiner-haalt" target="_blank" rel="noopener">Hart van Nederland</a> · <a href="https://nielseniq.com/global/nl/news-center/2026/nederland-drinkt-wederom-meer-alcoholvrije-dranken-tijdens-dry-january/" target="_blank" rel="noopener">NielsenIQ</a> · Shopperonderzoek YAYA (Lightbulb, nov 2024) · Ads Manager YAYA</p>
+</div></section>
+
+<footer><div class="wrap">MIJU Marketing · voor YAYA Kombucha · december 2026</div></footer>
+
+<script>
+const P="/yaya-kombucha-mrxbjg/dry-january/";
+const AV=P+"img/avatar.png";
+const MIX="Gratis verzending op de Mix & Match";
+const DJ="Gratis verzending met code DRYJAN";
+
+const CREAS=[
+{angle:"6",titel:"Wat is kombucha eigenlijk?",sub:"Iteratie op de best presterende angle. Alles draait om uitleg: wat zit erin en hoe ontstaat het."},
+{id:"6.7",soort:"static",bron:"6-7",naam:"#6.7 | Uitleg | Static | Ingredients | Mix & Match | Xavi",kop:"Waar komt jouw kombucha vandaan?",
+ hyp:"Het Ingredients format won al met een lijstje. Hier wijzen de labels naar de herkomst. Als herkomst nog beter werkt dan ingrediënten, zien we dat aan een hogere CTR dan #3.6.1.",
+ pt:["Kombucha zie je steeds vaker staan. Maar waar komt het eigenlijk vandaan?\n\nBij YAYA begint het met biologische groene en zwarte thee. Die brouwen we ongeveer twaalf weken, en pas daarna komt de smaak erbij. Yuzu rechtstreeks van boeren in Japan, gember uit Peru, maté uit Brazilië.\n\nBegonnen in Amsterdam, in 2017. Nog steeds op dezelfde manier gemaakt.\n\nStel je eigen mix samen uit zeven smaken. Verzending is gratis.",
+     "Biologische thee. Twaalf weken brouwen. Yuzu van boeren in Japan.\n\nZo simpel is een blikje YAYA. Stel je eigen mix samen uit zeven smaken, verzending is gratis."],
+ hl:"Waar komt jouw kombucha vandaan?",ds:MIX,cta:"Nu winkelen"},
+{id:"6.8",soort:"carrousel",bron:"6-8",slides:5,naam:"#6.8 | Uitleg | Carrousel | Ingredients | Mix & Match | Xavi",kop:"Kombucha? Zo ontstaat het.",
+ hyp:"Een carrousel laat mensen zelf het proces doorlopen. Wie tot slide 5 swipet, is warm. We verwachten een lagere CPA dan op een static omdat de uitleg vollediger is.",
+ pt:["Kombucha. Je hebt het vast al eens zien staan, maar hoe ontstaat het nou eigenlijk? Swipe even mee.\n\nHet begint met biologische groene en zwarte thee. Dan: tijd. Een kombuchacultuur en ongeveer twaalf weken geduld. Pas daarna komt de smaak, met yuzu uit Japan, gember uit Peru en maté uit Brazilië.\n\nMeer is het niet. Stel je eigen mix samen uit zeven smaken, verzending is gratis.",
+     "Thee. Tijd. Dan pas de smaak.\n\nIn vijf slides zie je hoe een blikje YAYA ontstaat. Stel daarna je eigen mix samen, verzending is gratis."],
+ hl:"Zo ontstaat YAYA",ds:MIX,cta:"Nu winkelen"},
+{id:"6.9",soort:"static",bron:"6-9",naam:"#6.9 | Uitleg | Static | Statement | Mix & Match | Xavi",kop:"Yuzu, rechtstreeks van boeren in Japan.",
+ hyp:"Eén smaak, één verhaal. Yuzu is de smaak die klanten het vaakst noemen in reviews. Als een concrete smaak beter converteert dan de hele range, wordt dit het startpunt voor nieuwe klanten.",
+ pt:["Yuzu. Een citrusvrucht uit Japan, ergens tussen citroen, mandarijn en grapefruit in.\n\nWe halen hem rechtstreeks bij boeren in Japan en voegen hem pas toe na twaalf weken brouwen op biologische thee. Fris, een beetje zuur, niet te zoet.\n\nDe smaak die klanten in hun reviews het vaakst noemen. Begin ermee, of stel je eigen mix samen uit zeven smaken. Verzending is gratis.",
+     "Yuzu, rechtstreeks van boeren in Japan. Daar begint je YAYA.\n\nProbeer hem in je eigen mix van zeven smaken, verzending is gratis."],
+ hl:"Begin met Yuzu",ds:MIX,cta:"Nu winkelen"},
+{id:"6.10",soort:"video",bron:"6-10",naam:"#6.10 | Uitleg | Bewegend | Ingredients | Mix & Match | Xavi",kop:"Kombucha. Waar is dat eigenlijk van gemaakt?",
+ hyp:"Dezelfde winnende boodschap als #3.6.1, nu in beweging. Bewegend beeld haalt in de feed meer aandacht vast. We vergelijken de CTR en CPA direct met de statics in deze ad set.",
+ pt:["Kombucha. Waar is dat eigenlijk van gemaakt?\n\nWater, biologische rietsuiker, groene en zwarte thee, een kombuchacultuur en echt fruit. Ongeveer twaalf weken brouwen, en de belletjes ontstaan vanzelf.\n\nDat is het. Zeven smaken, stel je eigen mix samen. Verzending is gratis.",
+     "Water. Thee. Tijd. Echt fruit.\n\nMeer zit er niet in een blikje YAYA. Stel je eigen mix samen, verzending is gratis."],
+ hl:"Dit zit erin",ds:MIX,cta:"Nu winkelen"},
+
+{angle:"18",titel:"Dry January",sub:"Nieuwe angle voor januari. We claimen het moment, niet wat YAYA vervangt. Overal: gratis verzending vanaf 6 blikjes met code DRYJAN."},
+{id:"18.1",soort:"static",bron:"18-1",naam:"#18.1 | Dry January | Static | Statement | Mix & Match | Xavi",kop:"Januari. Maar dan lekker.",
+ hyp:"De hoofdboodschap van de campagne. Een statement op een echt schenkmoment. Dit is onze controle binnen de ad set, waar de andere vier tegen afgezet worden.",
+ pt:["Januari. Nieuwe maand, nieuwe plannen. En een maand niks drinken staat er misschien ook op.\n\nDan wil je wel iets in je glas dat ergens naar smaakt. YAYA is kombucha van biologische thee, twaalf weken gebrouwen, met echt fruit. Fris, vol karakter en met minder suiker.\n\nZeven smaken, dus de hele maand iets anders. Gratis verzending vanaf 6 blikjes met code DRYJAN.",
+     "Een maand zonder alcohol hoeft niet saai te smaken.\n\nZeven smaken YAYA, van Yuzu tot Ginger. Gratis verzending vanaf 6 blikjes met code DRYJAN."],
+ hl:"Januari, maar dan lekker",ds:DJ,cta:"Nu winkelen"},
+{id:"18.2",soort:"static",bron:"18-2",naam:"#18.2 | Dry January | Static | Lifestyle | Mix & Match | Xavi",kop:"Je avondmoment blijft gewoon.",
+ hyp:"77% drinkt kombucha thuis, vooral 's avonds. Een herkenbaar moment bij de koelkast moet een hogere CTR geven dan het statement, omdat mensen zichzelf erin zien.",
+ pt:["Laptop dicht, koelkast open. Dat moment hoef je in januari niet over te slaan.\n\nZet een paar blikjes YAYA koud en je avond voelt nog steeds als jouw avond. Zeven smaken, van fris tot pittig, van Yuzu tot Ginger.\n\nStel je eigen mix samen. Met code DRYJAN is verzending gratis vanaf 6 blikjes.",
+     "Je avondmoment blijft gewoon. Alleen staat er nu YAYA in de koelkast.\n\nGratis verzending vanaf 6 blikjes met code DRYJAN."],
+ hl:"Je avondmoment blijft gewoon",ds:DJ,cta:"Nu winkelen"},
+{id:"18.3",soort:"static",bron:"18-3",naam:"#18.3 | Dry January | Static | Social Proof | Mix & Match | Xavi",kop:"Niet te zoet. Niet te zuur.",
+ hyp:"Sterren alleen converteerden slecht (0,59). Een echte klantzin over smaak neemt de grootste twijfel weg bij wie kombucha nog niet kent. We verwachten een lagere CPA dan eerdere Social Proof.",
+ pt:["\"Niet zoet maar ook niet te zuur.\" Zo omschrijft Jorinde YAYA op Trustpilot. Gemiddeld geven klanten ons een 4,3 uit 5.\n\nGebrouwen van biologische thee, ongeveer twaalf weken, met echt fruit erbij. Zeven smaken naast elkaar in de koelkast, dus januari wordt niet saai.\n\nGratis verzending vanaf 6 blikjes met code DRYJAN.",
+     "Niet te zoet. Niet te zuur. Een goede dorstlesser, aldus Jorinde.\n\nProbeer het zelf in januari. Gratis verzending vanaf 6 blikjes met code DRYJAN."],
+ hl:"Niet te zoet. Niet te zuur.",ds:"4,3 uit 5 op Trustpilot",cta:"Nu winkelen"},
+{id:"18.4",soort:"carrousel",bron:"18-4",slides:5,naam:"#18.4 | Dry January | Carrousel | Lifestyle | Mix & Match | Xavi",kop:"Dry January? Dit schenk je in.",
+ hyp:"Mocktails maken van niet drinken iets wat je doet in plaats van iets wat je laat. Recepten worden bewaard en gedeeld, dus we verwachten meer saves en een sterke CTR in de tweede helft van januari.",
+ pt:["Dry January? Dan mag je glas best iets meer zijn dan water met een schijfje citroen.\n\nDrie mocktails met YAYA, klaar in twee minuten:\n• Raspberry, munt en limoen\n• Yuzu, tonic en grapefruit\n• Ginger, limoen en munt\n\nSwipe voor de recepten. Sla in voor januari: met code DRYJAN is verzending gratis vanaf 6 blikjes.",
+     "Drie mocktails met YAYA. Klaar in twee minuten, swipe voor de recepten.\n\nGratis verzending vanaf 6 blikjes met code DRYJAN."],
+ hl:"3 mocktails in 2 minuten",ds:DJ,cta:"Nu winkelen"},
+{id:"18.5",soort:"video",bron:"18-5",naam:"#18.5 | Dry January | Bewegend | Offer | Mix & Match | Xavi",kop:"6 blikjes.",
+ hyp:"Het aanbod in één oogopslag, zonder verhaal eromheen. Werkt vooral bij mensen die YAYA al kennen of al eerder op een ad klikten. Dit is ook de creative voor de inslaanweek eind december.",
+ pt:["Zes blikjes, meer hoeft niet. Vanaf daar is verzending gratis met code DRYJAN.\n\nKies zelf je smaken uit zeven, van Yuzu tot Ginger, en zet ze alvast koud voor januari.",
+     "Gratis verzending vanaf 6 blikjes. Code DRYJAN.\n\nStel je eigen mix samen uit zeven smaken."],
+ hl:"Gratis verzending vanaf 6 blikjes",ds:"Code DRYJAN",cta:"Nu winkelen"}
+];
+
+const svgHart='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9"><path d="M16.8 3.5c-2 0-3.6 1.1-4.8 2.8-1.2-1.7-2.8-2.8-4.8-2.8C4.3 3.5 2 5.9 2 9c0 5.4 7.9 10.6 10 11.5 2.1-.9 10-6.1 10-11.5 0-3.1-2.3-5.5-5.2-5.5z"/></svg>';
+const svgReactie='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9"><path d="M20.7 16.9A9.6 9.6 0 1 0 17 20.6L22 22z" stroke-linejoin="round"/></svg>';
+const svgDeel='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linejoin="round"><path d="M22 3 9.2 10.1M22 3l-7 18-3.8-10.9L2 7z"/></svg>';
+const svgBewaar='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linejoin="round"><path d="M20 21 12 14 4 21V3h16z"/></svg>';
+const pijlR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 5 7 7-7 7"/></svg>';
+const pijlL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 5-7 7 7 7"/></svg>';
+const pijlO='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m5 15 7-7 7 7"/></svg>';
+const vink='<svg width="13" height="13" viewBox="0 0 40 40"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="m17.2 27.6-6.5-6.4 2.5-2.5 4 4 9.3-9.3 2.5 2.5z"/></svg>';
+
+const staat={};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+function media(c,vorm){
+  if(c.soort==="carrousel"){
+    let imgs="";for(let i=1;i<=c.slides;i++)imgs+=`<img src="${P}img/${c.bron}-s${i}-1x1.jpg" alt="Creative ${c.id} slide ${i}" loading="lazy">`;
+    return `<div class="ig-media r11"><div class="slider">${imgs}</div><span class="teller">1/${c.slides}</span><button class="pijl l" hidden aria-label="Vorige">${pijlL}</button><button class="pijl r" aria-label="Volgende">${pijlR}</button></div>`;
+  }
+  const r=vorm==="1x1"?"r11":"r45";
+  if(c.soort==="video") return `<div class="ig-media ${r}"><video src="${P}vid/${c.bron}-${vorm}.mp4" poster="${P}img/${c.bron}-${vorm}-poster.jpg" autoplay muted loop playsinline></video></div>`;
+  return `<div class="ig-media ${r}"><img src="${P}img/${c.bron}-${vorm}.jpg" alt="Creative ${c.id} ${vorm}" loading="lazy"></div>`;
+}
+function feed(c,vorm){
+  const v=staat[c.id].variant, tekst=c.pt[v];
+  const kort=tekst.split("\n")[0].slice(0,90);
+  const isCarr=c.soort==="carrousel";
+  let stip="";if(isCarr){stip='<div class="stipjes">';for(let i=0;i<c.slides;i++)stip+=`<i class="${i?"":"aan"}"></i>`;stip+="</div>";}
+  return `<div class="ig ${isCarr?"carr":""}">
+   <div class="ig-head"><div class="ig-av"><img src="${AV}" alt=""></div><div class="ig-naam"><b>yayakombucha ${vink}</b><span>Gesponsord</span></div><div class="ig-dots">···</div></div>
+   ${media(c,vorm)}
+   <div class="ig-cta"><span>${c.cta}</span>${pijlR}</div>
+   <div class="ig-acties">${svgHart}${svgReactie}${svgDeel}${stip}<span class="rechts">${svgBewaar}</span></div>
+   <div class="ig-likes">1.284 vind-ik-leuks</div>
+   <div class="ig-tekst"><b>yayakombucha</b> <span class="t">${esc(kort)}${tekst.length>kort.length?'… <span class="meer">meer</span>':""}</span></div>
+   <div class="ig-tijd">Bekijk alle 23 reacties</div>
+  </div>`;
+}
+function story(c){
+  const m=c.soort==="video"?`<video src="${P}vid/${c.bron}-9x16.mp4" poster="${P}img/${c.bron}-9x16-poster.jpg" autoplay muted loop playsinline></video>`:`<img src="${P}img/${c.bron}-9x16.jpg" alt="Creative ${c.id} 9:16">`;
+  return `<div class="story">${m}<div class="balk"><i></i></div><div class="sh"><img src="${AV}" alt="">yayakombucha <span>Gesponsord</span></div><div class="sb">${pijlO}<b>${c.cta}</b></div></div>`;
+}
+function tekenMock(c){
+  const el=document.querySelector(`[data-mock="${c.id}"]`);
+  const vorm=staat[c.id].vorm;
+  el.innerHTML=vorm==="story"?story(c):feed(c,vorm);
+  koppelMock(el,c);
+}
+function koppelMock(el,c){
+  const meer=el.querySelector(".meer");
+  if(meer)meer.onclick=()=>{el.querySelector(".t").textContent=c.pt[staat[c.id].variant]};
+  const cta=el.querySelector(".ig-cta");
+  if(cta)setTimeout(()=>cta.classList.add("blauw"),2200);
+  const sl=el.querySelector(".slider");
+  if(sl){
+    const n=c.slides,t=el.querySelector(".teller"),l=el.querySelector(".pijl.l"),r=el.querySelector(".pijl.r"),st=el.querySelectorAll(".stipjes i");
+    const upd=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);t.textContent=(i+1)+"/"+n;l.hidden=i===0;r.hidden=i===n-1;st.forEach((s,k)=>s.classList.toggle("aan",k===i))};
+    sl.addEventListener("scroll",()=>requestAnimationFrame(upd));
+    l.onclick=()=>sl.scrollBy({left:-sl.clientWidth,behavior:"smooth"});
+    r.onclick=()=>sl.scrollBy({left:sl.clientWidth,behavior:"smooth"});
+  }
+}
+
+const lijst=document.getElementById("lijst");
+CREAS.forEach(c=>{
+  if(c.angle){lijst.insertAdjacentHTML("beforeend",`<div class="angle-kop"><h3 class="kop"><span class="blok ${c.angle==="18"?"geel":""}">#${c.angle}</span> ${c.titel}</h3><p>${c.sub}</p></div>`);return}
+  staat[c.id]={vorm:c.soort==="carrousel"?"1x1":"4x5",variant:0};
+  const tabs=c.soort==="carrousel"?`<button class="aan">Feed 1:1</button>`:
+    `<button data-v="4x5" class="aan">Feed 4:5</button><button data-v="1x1">Feed 1:1</button><button data-v="story">Stories 9:16</button>`;
+  const ptRows=c.pt.map((p,i)=>`<div class="rij" data-pt="${i}"><div class="label">Primary text ${String.fromCharCode(65+i)} ${i===0?"· lang":"· kort"}<span><button class="kopieer" data-k>Kopieer</button><button class="wissel" data-w="${i}">Toon in preview</button></span></div><p>${esc(p)}</p></div>`).join("");
+  lijst.insertAdjacentHTML("beforeend",`<article class="crea" data-id="${c.id}">
+    <div class="links"><div class="tabs">${tabs}</div><div data-mock="${c.id}"></div></div>
+    <div class="rechts-kol">
+      <div class="label">${c.soort==="static"?"Static":c.soort==="carrousel"?"Carrousel · 5 slides":"Bewegend · 8 sec"}</div>
+      <h4 class="kop">${c.kop}</h4>
+      <div class="naam">${esc(c.naam)}</div>
+      <p class="hyp"><b>Wat we testen</b>${c.hyp}</p>
+      <div class="copy">${ptRows}
+        <div class="velden">
+          <div class="rij"><div class="label">Headline</div><p>${esc(c.hl)}</p></div>
+          <div class="rij"><div class="label">Beschrijving</div><p>${esc(c.ds)}</p></div>
+          <div class="rij"><div class="label">Knop</div><p>${c.cta}</p></div>
+        </div>
+      </div>
+      <div class="oordeel">
+        <div class="label">Jullie oordeel op #${c.id}</div>
+        <div class="keuzes">
+          <label><input type="radio" name="o-${c.id}" value="Akkoord"><span>Akkoord</span></label>
+          <label><input type="radio" name="o-${c.id}" value="Akkoord met aanpassing"><span>Met aanpassing</span></label>
+          <label><input type="radio" name="o-${c.id}" value="Niet gebruiken"><span>Niet gebruiken</span></label>
+        </div>
+        <textarea data-opm="${c.id}" placeholder="Opmerking over beeld of copy (optioneel)"></textarea>
+      </div>
+    </div></article>`);
+  const art=lijst.lastElementChild;
+  tekenMock(c);
+  art.querySelectorAll(".tabs button[data-v]").forEach(b=>b.onclick=()=>{
+    art.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("aan"));b.classList.add("aan");
+    staat[c.id].vorm=b.dataset.v;tekenMock(c);
+  });
+  art.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
+    staat[c.id].variant=+b.dataset.w;
+    if(staat[c.id].vorm==="story"){staat[c.id].vorm=c.soort==="carrousel"?"1x1":"4x5";art.querySelectorAll(".tabs button").forEach((x,k)=>x.classList.toggle("aan",k===0))}
+    tekenMock(c);art.querySelector("[data-mock]").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  art.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+    const p=b.closest(".rij").querySelector("p").textContent;
+    navigator.clipboard&&navigator.clipboard.writeText(p).then(()=>{b.textContent="Gekopieerd";setTimeout(()=>b.textContent="Kopieer",1400)});
+  });
+});
+
+window.mijuFeedbackTekst=function(){
+  const regels=[];
+  CREAS.filter(c=>c.id).forEach(c=>{
+    const k=document.querySelector(`input[name="o-${c.id}"]:checked`);
+    const o=document.querySelector(`[data-opm="${c.id}"]`).value.trim();
+    if(k||o)regels.push(`#${c.id} ${c.kop}\n  Oordeel: ${k?k.value:"geen keuze"}${o?"\n  Opmerking: "+o:""}`);
+  });
+  const b=document.querySelector('input[name="budget"]:checked');
+  const s=document.querySelector('input[name="start"]:checked');
+  const a=document.getElementById("algemeen").value.trim();
+  const top=[];
+  if(b)top.push("Budget: "+b.value);
+  if(s)top.push("Start: "+s.value);
+  if(a)top.push("Algemene opmerkingen: "+a);
+  if(!regels.length&&!top.length)return "";
+  return [top.join("\n"),regels.length?"Per creative:\n"+regels.join("\n\n"):""].filter(Boolean).join("\n\n");
+};
+</script>
+<script src="/_miju/feedback.js"></script>
+</body>
+</html>

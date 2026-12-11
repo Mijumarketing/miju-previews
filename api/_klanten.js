@@ -7,4 +7,5 @@ module.exports = {
   "studio-snoezig-9zqffw": { naam: "Studio Snoezig", lijst: "901220538461" },
   "laveen-ircnsx": { naam: "Laveen", lijst: "1500930000003276" },
   "bhv-care-qpf8fr": { naam: "BHV.Care", lijst: "901218438501" },
+  "yaya-kombucha-mrxbjg": { naam: "YAYA Kombucha", lijst: "901218438757" },
 };
