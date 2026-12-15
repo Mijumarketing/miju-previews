@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groeiplan Pawty & MIJU Marketing</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26285a;--brand:#4b4fa6;--sky:#9dd0e3;--skyl:#e3f2f8;--cream:#f7f5ee;--paper:#fff;--muted:#676b82;--kraft:#c89b6d;--line:#e6e2d6;--good:#2f8a5b;--warn:#c0573f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 16px/1.65 Lexend,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.top{background:var(--sky);padding:14px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:14px}
+.logo{font-weight:700;font-size:22px;color:var(--brand);letter-spacing:-.5px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:600;margin:.2em 0 .5em;color:var(--brand)}
+.eyebrow{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--muted)}
+.hero p{font-size:18px;color:var(--ink)}
+.hero img{width:100%;border-radius:22px;box-shadow:0 18px 40px rgba(38,40,90,.15)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:600;color:var(--brand);margin:0 0 .4em;line-height:1.2}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--sky);color:var(--ink);font-size:17px;margin-right:10px;vertical-align:3px}
+h3{font-size:19px;font-weight:600;margin:1.4em 0 .4em}
+.lead{font-size:18px;max-width:760px}
+.tldr{background:var(--paper);border-radius:20px;padding:26px 28px;border:1px solid var(--line)}
+.tldr li{margin:.45em 0}
+ul{padding-left:1.2em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tile b{display:block;font-size:28px;font-weight:600;color:var(--brand);line-height:1.1}
+.tile small{color:var(--muted);font-size:13.5px;display:block;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin-top:0}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:16px;overflow:hidden;font-size:15px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--skyl);font-weight:500;font-size:13.5px}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.hl td{background:#fff7ec}
+.barcell{width:34%}
+.bar{height:10px;border-radius:6px;background:var(--sky)}
+.bar.bad{background:#f0b9a8}.bar.good{background:#9fd8b8}
+.note{font-size:13.5px;color:var(--muted);margin-top:8px}
+.pill{display:inline-block;font-size:12.5px;font-weight:500;border-radius:999px;padding:2px 10px}
+.pill.g{background:#e3f4ea;color:var(--good)}.pill.r{background:#fbe7e1;color:var(--warn)}
+.quote{border-left:4px solid var(--sky);padding:6px 0 6px 18px;margin:18px 0;font-size:17px}
+.shot{width:100%;border-radius:16px;border:1px solid var(--line);margin-top:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0}
+.steps li{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 64px;margin-bottom:12px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.steps b{display:block;font-weight:600}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.focus .card{padding:18px}
+.focus .card b{display:block;font-weight:600;margin-bottom:4px}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.opt{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:26px;position:relative}
+.opt.rec{border-color:var(--brand);box-shadow:0 14px 34px rgba(75,79,166,.15)}
+.tag{position:absolute;top:-13px;left:22px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 12px}
+.price{font-size:38px;font-weight:600;color:var(--brand);line-height:1}
+.price s{font-size:20px;color:var(--muted);font-weight:400;margin-left:8px}
+.opt small{color:var(--muted)}
+.gift{background:var(--brand);color:#fff;border-radius:22px;padding:26px 28px;margin-top:6px}
+.gift h3{margin:0 0 .3em;font-size:22px}
+footer{padding:36px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.two,.offer{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.focus{grid-template-columns:1fr}.hero{padding-top:32px}.barcell{display:none}th,td{padding:9px 8px;font-size:14px}}
+</style>
+</head>
+<body data-miju-geen-feedback>
+<div class="top"><div class="wrap"><span class="logo">Pawty</span><span>Pawty &amp; MIJU Marketing</span></div></div>
+
+<div class="wrap">
+<div class="hero">
+  <div>
+    <span class="eyebrow">Groeiplan, 15 december 2026</span>
+    <h1>Waar Pawty nu staat en hoe we samen verder groeien</h1>
+    <p>Je gaf aan dat je de kosten scherp moet houden. Dat snappen we. Daarom hebben we alles op een rij gezet: wat e-mail en Meta nu opleveren, waar de kansen liggen en een aanbod waarbij wij het risico dragen.</p>
+  </div>
+  <img src="/pawty-qfmvvq/groeiplan/img/doos.jpg" alt="Pawty Mix snackbox">
+</div>
+
+<div class="tldr">
+  <h3 style="margin-top:0">In het kort</h3>
+  <ul>
+    <li><b>E-mail werkt al:</b> in twee maanden is Klaviyo gegroeid naar circa 28% van je omzet, met de nieuwe flows pas sinds 30 november live.</li>
+    <li><b>Meta werkt ook:</b> sinds je zelf stuurt kost een aankoop circa €11, ruim onder jouw grens van €13,50. Je account scoort beter dan 2 op de 3 vergelijkbare adverteerders.</li>
+    <li><b>De rem zit aan de voorkant:</b> je totale omzet groeit niet mee, omdat er te weinig nieuwe klanten bijkomen. Daar ligt de grootste kans.</li>
+    <li><b>Ons aanbod:</b> de eerste 4 weken op onze kosten. Jij focust op inkoop en product, wij op groei.</li>
+  </ul>
+</div>
+</div>
+
+<section><div class="wrap">
+  <h2><span class="n">1</span>E-mail: wat er in 8 weken staat</h2>
+  <p class="lead">Voor de start kwam alle e-mailomzet uit één welkomstflow en was er nog nooit een campagne verstuurd. Dit staat er nu.</p>
+  <div class="tiles">
+    <div class="tile"><b>28%</b><small>van de omzet komt uit Klaviyo (was 19%)</small></div>
+    <div class="tile"><b>€22.900</b><small>uit flows sinds 1 oktober, 455 bestellingen</small></div>
+    <div class="tile"><b>€4.539</b><small>uit 4 campagnes, waarvan €2.696 uit Black Friday</small></div>
+    <div class="tile"><b>33 tot 39%</b><small>open rate per campagne, stabiel</small></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>Gebouwd en live</h3>
+      <ul>
+        <li>Welkomstflow van 3 naar 8 mails, met jouw verhaal</li>
+        <li>Post-purchase van 1 naar 6 mails</li>
+        <li>Abandoned cart nieuw, abandoned checkout uitgebreid</li>
+        <li>Refill flow op het moment dat de doos leeg raakt</li>
+        <li>Nieuw aanmeldformulier met hond of kat, naam en verjaardag</li>
+        <li>Circa 3.000 klanten weer mailbaar gemaakt</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Staat klaar voor januari</h3>
+      <ul>
+        <li>Alle campagnes voor januari ontworpen</li>
+        <li>Q1-planning samen doorgenomen en akkoord</li>
+        <li>Kraslot-test op het formulier loopt tot half januari</li>
+        <li>De nieuwe flows bouwen nu pas data op: de welkomstflow levert al €3,30 per ontvanger</li>
+      </ul>
+      <p class="note">De grootste opbrengst van flows komt pas na een paar maanden, als de refill- en post-purchase-mails bij steeds meer klanten lopen.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">2</span>Meta: jouw account in cijfers</h2>
+  <p class="lead">We hebben je advertentieaccount doorgelicht, van juni tot nu. Het beeld is duidelijk: sinds je het zelf weer oppakt, is het rendement sterk verbeterd.</p>
+  <table>
+    <tr><th>Maand</th><th class="num">Budget</th><th class="num">ROAS</th><th class="num">Per aankoop</th><th class="barcell">Kosten per aankoop</th></tr>
+    <tr><td>Juni</td><td class="num">€809</td><td class="num">4,0</td><td class="num">€12,83</td><td class="barcell"><div class="bar" style="width:70%"></div></td></tr>
+    <tr><td>Juli</td><td class="num">€1.942</td><td class="num">3,3</td><td class="num">€12,86</td><td class="barcell"><div class="bar" style="width:71%"></div></td></tr>
+    <tr><td>Augustus</td><td class="num">€4.081</td><td class="num">3,6</td><td class="num">€12,18</td><td class="barcell"><div class="bar" style="width:67%"></div></td></tr>
+    <tr><td>September</td><td class="num">€6.254</td><td class="num">3,4</td><td class="num">€13,39</td><td class="barcell"><div class="bar" style="width:74%"></div></td></tr>
+    <tr class="hl"><td>Oktober <span class="pill r">vorig bureau</span></td><td class="num">€7.915</td><td class="num">2,8</td><td class="num">€18,11</td><td class="barcell"><div class="bar bad" style="width:100%"></div></td></tr>
+    <tr><td>November <span class="pill g">zelf</span></td><td class="num">€3.291</td><td class="num">5,1</td><td class="num">€10,58</td><td class="barcell"><div class="bar good" style="width:58%"></div></td></tr>
+    <tr><td>December t/m 14e</td><td class="num">€2.260</td><td class="num">4,6</td><td class="num">€11,77</td><td class="barcell"><div class="bar good" style="width:65%"></div></td></tr>
+  </table>
+  <p class="note">Bron: Meta Ads Manager, account Pawty NL. ROAS en aankopen zoals Meta ze meet (7 dagen na klik, 1 dag na weergave).</p>
+
+  <h3>Wat dit laat zien</h3>
+  <ul>
+    <li><b>In augustus en september draaide je al €4.000 tot €6.000 per maand</b> rond €12 tot €13 per aankoop. Opschalen binnen jouw grens is dus haalbaar, dat heb je zelf al bewezen.</li>
+    <li><b>Vergeleken met vergelijkbare adverteerders in Nederland en België</b> zitten je kosten per aankoop 37 tot 44% onder de mediaan en je ROAS rond 5, beter dan 2 op de 3.</li>
+  </ul>
+
+  <h3>Wat werkt en wat niet</h3>
+  <table>
+    <tr><th>Creative (laatste 30 dagen)</th><th class="num">Budget</th><th class="num">ROAS</th><th class="num">Per aankoop</th></tr>
+    <tr><td>Video met creator (Manouk)</td><td class="num">€234</td><td class="num">6,8</td><td class="num">€8,07</td></tr>
+    <tr><td>Bomvolle doos, origineel</td><td class="num">€869</td><td class="num">5,5</td><td class="num">€9,76</td></tr>
+    <tr><td>Founder story</td><td class="num">€903</td><td class="num">5,1</td><td class="num">€10,63</td></tr>
+    <tr><td>Doos van boven</td><td class="num">€1.212</td><td class="num">4,4</td><td class="num">€12,36</td></tr>
+    <tr class="hl"><td>Statics schuldgevoel, rustmoment en Sinterklaas</td><td class="num">€436</td><td class="num">1,0 tot 3,4</td><td class="num">€16 tot €47</td></tr>
+  </table>
+  <ul>
+    <li><b>Echte beelden winnen:</b> de doos, jouw verhaal en een creator. De beste video kreeg maar €234 budget, terwijl hij het goedkoopst verkoopt.</li>
+    <li><b>Je winnaars raken op:</b> de bomvolle doos wordt gemiddeld al 3 keer gezien en de nieuwste variant verloor de helft van zijn klikratio. Zonder nieuwe content stijgen de kosten.</li>
+    <li><b>Op de site lekt het tussen winkelwagen en checkout:</b> bij retargeting start maar 14% van de winkelwagens een checkout, lager dan 85% van vergelijkbare adverteerders. Dat is direct winst via CRO.</li>
+  </ul>
+  <img class="shot" src="/pawty-qfmvvq/groeiplan/img/creatives.jpg" alt="Huidige creatives van Pawty">
+
+  <h3>De blinde vlek: wat is een nieuwe klant echt?</h3>
+  <p>Jouw grens is €13,50 per <b>nieuwe</b> klant. Meta telt bestaande klanten en mensen die de advertentie alleen zagen ook mee. Hoeveel van die €11 dus echt nieuwe klanten zijn, weet nu niemand. Met server-side tracking (ProfitMetrics) zie je winst per campagne en het verschil tussen nieuwe en terugkerende klanten. Pas dan kun je met een gerust hart opschalen.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">3</span>Waar de groei zit</h2>
+  <p class="lead">E-mail haalt meer uit je bestaande klanten. Maar zolang er niet genoeg nieuwe klanten instromen, blijft je totale omzet gelijk. Daarom horen voorkant en achterkant bij elkaar.</p>
+  <div class="quote">Meta brengt nieuwe klanten binnen, Klaviyo zorgt dat ze de tweede, derde en vierde doos bestellen.</div>
+  <div class="card">
+    <h3>Rekenvoorbeeld</h3>
+    <p>Stel: van €160 naar €200 per dag, bij €12 per aankoop zoals in augustus en september.</p>
+    <ul>
+      <li>€6.000 per maand aan Meta levert circa 500 aankopen</li>
+      <li>Bij een gemiddelde bestelling van €48 is dat circa €24.000 omzet via Meta</li>
+      <li>Elke nieuwe klant komt in de welkomst-, refill- en post-purchaseflow. Bij een doos die 6 tot 8 weken meegaat, betaal je die klant één keer en verdien je er daarna aan via e-mail</li>
+    </ul>
+    <p class="note">Dit is een voorbeeld, geen belofte. We bepalen het doel samen op basis van je marge en de tracking.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">4</span>Het plan voor de komende 8 weken</h2>
+  <ol class="steps">
+    <li><b>Week 1: meten wat echt telt</b>ProfitMetrics live, en samen de grens per nieuwe klant vastleggen op basis van je marge en inkoop.</li>
+    <li><b>Week 1 en 2: meer van wat werkt</b>Nieuwe varianten van je winnaars: de doos, jouw founder story en creator-video's. Budget verschuiven naar wat het goedkoopst verkoopt.</li>
+    <li><b>Week 2 tot 8: de creative strategy testen</b>De vijf invalshoeken uit de research die al klaarligt, elk in drie formats. Wat werkt, trekken we door naar video.</li>
+    <li><b>Doorlopend: opschalen op winst</b>Iets boven doel: budget plus 20%. Ruim boven doel: plus 50%. Eronder: bijsturen.</li>
+    <li><b>Doorlopend: e-mail en site</b>Januari-campagnes live, flows verder uitbouwen en het lek tussen winkelwagen en checkout dichten.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">5</span>Jouw tijd, waar die het meeste oplevert</h2>
+  <p class="lead">Met AI kun je veel zelf. De vraag is of dat jouw beste uren zijn. Dit zijn de dingen die alleen jij kunt doen en die je marge direct verbeteren:</p>
+  <div class="focus">
+    <div class="card"><b>Directe inkoop in India</b>Rechtstreeks inkopen in plaats van via België. Elke euro lagere inkoopprijs is per doos direct marge.</div>
+    <div class="card"><b>Drie varianten Pawty Mix</b>Klein en zacht, medium en XL. Meer keuze, betere match met de hond en een hogere orderwaarde.</div>
+    <div class="card"><b>Abonnement</b>Een vaste doos om de 6 tot 8 weken via Appstle. Voorspelbare omzet en minder afhankelijk van campagnes.</div>
+    <div class="card"><b>Verzendkosten</b>Tarieven opnieuw onderhandelen of een andere vervoerder. Dit raakt elke bestelling.</div>
+    <div class="card"><b>B2B en groothandel</b>Heldere voorwaarden en minimale marges per afnemer, zodat korting geen marge meer weglekt.</div>
+    <div class="card"><b>Voorraad en cashflow</b>Inkoop plannen op de verwachte groei, zodat opschalen niet stokt op voorraad of cash.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">6</span>Ons aanbod</h2>
+  <div class="gift">
+    <h3>De eerste 4 weken op onze kosten</h3>
+    Wij zien veel potentie in Pawty en willen dat laten zien met cijfers, niet met beloftes. Daarom investeren we zelf mee: je betaalt 4 weken en krijgt er 8.
+  </div>
+  <div class="offer">
+    <div class="opt">
+      <small>Optie 1</small>
+      <h3 style="margin-top:4px">Klaviyo</h3>
+      <div class="price">€2.000<s>€4.000</s></div>
+      <small>voor 8 weken, excl. btw</small>
+      <ul>
+        <li>Flows, campagnes en formulieren</li>
+        <li>Januari-campagnes en Q1-planning live</li>
+        <li>Maandrapportage en wekelijkse update</li>
+      </ul>
+    </div>
+    <div class="opt rec">
+      <span class="tag">Ons advies</span>
+      <small>Optie 2</small>
+      <h3 style="margin-top:4px">Klaviyo, Meta en CRO</h3>
+      <div class="price">€4.000<s>€8.000</s></div>
+      <small>voor 8 weken, excl. btw</small>
+      <ul>
+        <li>Alles uit optie 1</li>
+        <li>Meta: creative strategy, content en media buying</li>
+        <li>CRO: het lek tussen winkelwagen en checkout</li>
+        <li>Geen commissie over je advertentiebudget</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Niet inbegrepen: advertentiebudget en ProfitMetrics (via ons de eerste 3 maanden 50% korting). Na 8 weken beslis je op basis van de cijfers.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">7</span>Volgende stap</h2>
+  <ul>
+    <li>Je kiest voor optie 1 of 2</li>
+    <li>Wij zetten ProfitMetrics in gang en plannen een korte kick-off</li>
+    <li>De januari-campagnes gaan direct live</li>
+  </ul>
+  <p>Vragen tussendoor? Bel of app Micah gerust.</p>
+</div></section>
+
+<footer><div class="wrap">Pawty &amp; MIJU Marketing, december 2026</div></footer>
+</body>
+</html>
