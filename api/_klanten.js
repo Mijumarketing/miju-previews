@@ -8,4 +8,5 @@ module.exports = {
   "laveen-ircnsx": { naam: "Laveen", lijst: "1500930000003276" },
   "bhv-care-qpf8fr": { naam: "BHV.Care", lijst: "901218438501" },
   "yaya-kombucha-mrxbjg": { naam: "YAYA Kombucha", lijst: "901218438757" },
+  "mosz-3shb5q": { naam: "MŌSZ", lijst: "1500930000002629" },
 };
